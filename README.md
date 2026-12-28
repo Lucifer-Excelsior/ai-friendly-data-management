@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | 了解全书范围 | [六篇二十四章](book/README.md)与[第 01 章初稿](book/ch-01.md) | 目录建议＋第 01 章初稿待审 |
 | 了解宣言与首篇文章 | [《AI友好的数据管理：宣言》初稿](articles/01-manifesto.md)（[编辑提纲](articles/README.md)） | 初稿待审，未正式发布 |
-| 查看实验设计 | [项目级记忆治理的行为验证](experiments/memory-scope.md)（[实验目录](experiments/README.md)） | 预实验方案初稿 |
+| 查看实验设计 | [项目级记忆治理的行为验证](experiments/memory-scope.md)（[可复现套件](experiments/memory-scope/README.md)） | 已完成首轮单模型探索性实测（含原始日志） |
 | 组织一条记忆 | [记忆条目模板](templates/memory-entry.md) | 可改填的设计示例 |
 | 保留决定及其依据 | [决策记录模板](templates/decision-record.md) | 可改填的设计示例 |
 | 准备任务上下文 | [上下文清单](templates/context-pack.md) | 可改填的设计示例 |

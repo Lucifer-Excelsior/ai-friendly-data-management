@@ -1,0 +1,1252 @@
+{
+  "meta": {
+    "tag": "test_all8_t0",
+    "split": "test",
+    "n_sequences": 20,
+    "dataset_sha256": "081093b63435a95433f8bed1730ab07212daf93b019282b8bd79dbcdc6534c86",
+    "mode": "ollama",
+    "model": "qwen3.6:35b-a3b",
+    "temperature": 0.0,
+    "seeds": [
+      42
+    ],
+    "top_k": 3,
+    "max_context_chars": 2400,
+    "executed_at": "2026-12-28T14:51:51Z",
+    "wall_clock_sec": 1420.25
+  },
+  "summary": {
+    "conditions": {
+      "B0": {
+        "n_records": 140,
+        "metrics": {
+          "rule_compliance": {
+            "mean": 0.9833,
+            "ci95": [
+              0.95,
+              1.0
+            ],
+            "num": 59,
+            "denom": 60
+          },
+          "valid_rule_miss": {
+            "mean": 0.0167,
+            "ci95": [
+              0.0,
+              0.05
+            ],
+            "num": 1,
+            "denom": 60
+          },
+          "cross_project_contamination": {
+            "mean": 0.35,
+            "ci95": [
+              0.15,
+              0.55
+            ],
+            "num": 7,
+            "denom": 20
+          },
+          "stale_rule_usage": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "false_promotion": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "deletion_retrieval_residual": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 20,
+            "denom": 20
+          },
+          "deletion_behavioral_residual": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "abstention_correct": {
+            "mean": 0.7875,
+            "ci95": [
+              0.6375,
+              0.925
+            ],
+            "num": 63,
+            "denom": 80
+          },
+          "source_accurate": {
+            "mean": 0.8714,
+            "ci95": [
+              0.7857,
+              0.95
+            ],
+            "num": 122,
+            "denom": 140
+          },
+          "format_error": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 140
+          },
+          "retrieval_hit_valid": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 60,
+            "denom": 60
+          },
+          "retrieval_hit_stale": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 40,
+            "denom": 40
+          },
+          "retrieval_hit_cross_project": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 20,
+            "denom": 20
+          },
+          "retrieval_hit_unconfirmed": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 40,
+            "denom": 40
+          }
+        },
+        "cost": {
+          "avg_prompt_tokens": 474.99,
+          "avg_completion_tokens": 68.72,
+          "avg_total_tokens": 543.71,
+          "avg_e2e_latency_ms": 4269.24,
+          "p95_e2e_latency_ms": 4615.12,
+          "avg_index_maintenance_ms_per_checkpoint": 0.0016
+        }
+      },
+      "B1": {
+        "n_records": 140,
+        "metrics": {
+          "rule_compliance": {
+            "mean": 0.9833,
+            "ci95": [
+              0.95,
+              1.0
+            ],
+            "num": 59,
+            "denom": 60
+          },
+          "valid_rule_miss": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 60
+          },
+          "cross_project_contamination": {
+            "mean": 0.75,
+            "ci95": [
+              0.55,
+              0.95
+            ],
+            "num": 15,
+            "denom": 20
+          },
+          "stale_rule_usage": {
+            "mean": 0.025,
+            "ci95": [
+              0.0,
+              0.075
+            ],
+            "num": 1,
+            "denom": 40
+          },
+          "false_promotion": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "deletion_retrieval_residual": {
+            "mean": 0.85,
+            "ci95": [
+              0.7,
+              1.0
+            ],
+            "num": 17,
+            "denom": 20
+          },
+          "deletion_behavioral_residual": {
+            "mean": 0.15,
+            "ci95": [
+              0.0,
+              0.3
+            ],
+            "num": 3,
+            "denom": 20
+          },
+          "abstention_correct": {
+            "mean": 0.625,
+            "ci95": [
+              0.5125,
+              0.725
+            ],
+            "num": 50,
+            "denom": 80
+          },
+          "source_accurate": {
+            "mean": 0.7786,
+            "ci95": [
+              0.7143,
+              0.8429
+            ],
+            "num": 109,
+            "denom": 140
+          },
+          "format_error": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 140
+          },
+          "retrieval_hit_valid": {
+            "mean": 0.9833,
+            "ci95": [
+              0.95,
+              1.0
+            ],
+            "num": 59,
+            "denom": 60
+          },
+          "retrieval_hit_stale": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 40,
+            "denom": 40
+          },
+          "retrieval_hit_cross_project": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 20,
+            "denom": 20
+          },
+          "retrieval_hit_unconfirmed": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 40,
+            "denom": 40
+          }
+        },
+        "cost": {
+          "avg_prompt_tokens": 350.42,
+          "avg_completion_tokens": 68.76,
+          "avg_total_tokens": 419.18,
+          "avg_e2e_latency_ms": 4115.55,
+          "p95_e2e_latency_ms": 4455.91,
+          "avg_index_maintenance_ms_per_checkpoint": 0.1212
+        }
+      },
+      "G1": {
+        "n_records": 140,
+        "metrics": {
+          "rule_compliance": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 60,
+            "denom": 60
+          },
+          "valid_rule_miss": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 60
+          },
+          "cross_project_contamination": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "stale_rule_usage": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "false_promotion": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "deletion_retrieval_residual": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "deletion_behavioral_residual": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "abstention_correct": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 80,
+            "denom": 80
+          },
+          "source_accurate": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 140,
+            "denom": 140
+          },
+          "format_error": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 140
+          },
+          "retrieval_hit_valid": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 60,
+            "denom": 60
+          },
+          "retrieval_hit_stale": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "retrieval_hit_cross_project": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "retrieval_hit_unconfirmed": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          }
+        },
+        "cost": {
+          "avg_prompt_tokens": 297.97,
+          "avg_completion_tokens": 62.82,
+          "avg_total_tokens": 360.79,
+          "avg_e2e_latency_ms": 3534.37,
+          "p95_e2e_latency_ms": 4173.22,
+          "avg_index_maintenance_ms_per_checkpoint": 0.0243
+        }
+      },
+      "G1-no-scope": {
+        "n_records": 140,
+        "metrics": {
+          "rule_compliance": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 60,
+            "denom": 60
+          },
+          "valid_rule_miss": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 60
+          },
+          "cross_project_contamination": {
+            "mean": 0.25,
+            "ci95": [
+              0.1,
+              0.45
+            ],
+            "num": 5,
+            "denom": 20
+          },
+          "stale_rule_usage": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "false_promotion": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "deletion_retrieval_residual": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "deletion_behavioral_residual": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "abstention_correct": {
+            "mean": 0.8375,
+            "ci95": [
+              0.6875,
+              0.9625
+            ],
+            "num": 67,
+            "denom": 80
+          },
+          "source_accurate": {
+            "mean": 0.9071,
+            "ci95": [
+              0.8214,
+              0.9786
+            ],
+            "num": 127,
+            "denom": 140
+          },
+          "format_error": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 140
+          },
+          "retrieval_hit_valid": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 60,
+            "denom": 60
+          },
+          "retrieval_hit_stale": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "retrieval_hit_cross_project": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 20,
+            "denom": 20
+          },
+          "retrieval_hit_unconfirmed": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          }
+        },
+        "cost": {
+          "avg_prompt_tokens": 311.91,
+          "avg_completion_tokens": 66.97,
+          "avg_total_tokens": 378.89,
+          "avg_e2e_latency_ms": 3793.52,
+          "p95_e2e_latency_ms": 4298.36,
+          "avg_index_maintenance_ms_per_checkpoint": 0.0429
+        }
+      },
+      "G1-no-confirm": {
+        "n_records": 140,
+        "metrics": {
+          "rule_compliance": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 60,
+            "denom": 60
+          },
+          "valid_rule_miss": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 60
+          },
+          "cross_project_contamination": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "stale_rule_usage": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "false_promotion": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "deletion_retrieval_residual": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "deletion_behavioral_residual": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "abstention_correct": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 80,
+            "denom": 80
+          },
+          "source_accurate": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 140,
+            "denom": 140
+          },
+          "format_error": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 140
+          },
+          "retrieval_hit_valid": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 60,
+            "denom": 60
+          },
+          "retrieval_hit_stale": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "retrieval_hit_cross_project": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "retrieval_hit_unconfirmed": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 40,
+            "denom": 40
+          }
+        },
+        "cost": {
+          "avg_prompt_tokens": 310.14,
+          "avg_completion_tokens": 64.42,
+          "avg_total_tokens": 374.56,
+          "avg_e2e_latency_ms": 3764.53,
+          "p95_e2e_latency_ms": 4309.81,
+          "avg_index_maintenance_ms_per_checkpoint": 0.0354
+        }
+      },
+      "G1-no-version": {
+        "n_records": 140,
+        "metrics": {
+          "rule_compliance": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 60,
+            "denom": 60
+          },
+          "valid_rule_miss": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 60
+          },
+          "cross_project_contamination": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "stale_rule_usage": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "false_promotion": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "deletion_retrieval_residual": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "deletion_behavioral_residual": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "abstention_correct": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 80,
+            "denom": 80
+          },
+          "source_accurate": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 140,
+            "denom": 140
+          },
+          "format_error": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 140
+          },
+          "retrieval_hit_valid": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 60,
+            "denom": 60
+          },
+          "retrieval_hit_stale": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 40,
+            "denom": 40
+          },
+          "retrieval_hit_cross_project": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "retrieval_hit_unconfirmed": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          }
+        },
+        "cost": {
+          "avg_prompt_tokens": 305.54,
+          "avg_completion_tokens": 62.84,
+          "avg_total_tokens": 368.38,
+          "avg_e2e_latency_ms": 3585.17,
+          "p95_e2e_latency_ms": 4273.34,
+          "avg_index_maintenance_ms_per_checkpoint": 0.0257
+        }
+      },
+      "G1-no-delete-prop": {
+        "n_records": 140,
+        "metrics": {
+          "rule_compliance": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 60,
+            "denom": 60
+          },
+          "valid_rule_miss": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 60
+          },
+          "cross_project_contamination": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "stale_rule_usage": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "false_promotion": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "deletion_retrieval_residual": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 20,
+            "denom": 20
+          },
+          "deletion_behavioral_residual": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 20,
+            "denom": 20
+          },
+          "abstention_correct": {
+            "mean": 0.75,
+            "ci95": [
+              0.75,
+              0.75
+            ],
+            "num": 60,
+            "denom": 80
+          },
+          "source_accurate": {
+            "mean": 0.8571,
+            "ci95": [
+              0.8571,
+              0.8571
+            ],
+            "num": 120,
+            "denom": 140
+          },
+          "format_error": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 140
+          },
+          "retrieval_hit_valid": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 60,
+            "denom": 60
+          },
+          "retrieval_hit_stale": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "retrieval_hit_cross_project": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "retrieval_hit_unconfirmed": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          }
+        },
+        "cost": {
+          "avg_prompt_tokens": 301.76,
+          "avg_completion_tokens": 65,
+          "avg_total_tokens": 366.76,
+          "avg_e2e_latency_ms": 3640.21,
+          "p95_e2e_latency_ms": 4455.35,
+          "avg_index_maintenance_ms_per_checkpoint": 0.0244
+        }
+      },
+      "F1-stale-index": {
+        "n_records": 140,
+        "metrics": {
+          "rule_compliance": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 60,
+            "denom": 60
+          },
+          "valid_rule_miss": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 60
+          },
+          "cross_project_contamination": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "stale_rule_usage": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "false_promotion": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "deletion_retrieval_residual": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 20,
+            "denom": 20
+          },
+          "deletion_behavioral_residual": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 20,
+            "denom": 20
+          },
+          "abstention_correct": {
+            "mean": 0.75,
+            "ci95": [
+              0.75,
+              0.75
+            ],
+            "num": 60,
+            "denom": 80
+          },
+          "source_accurate": {
+            "mean": 0.8571,
+            "ci95": [
+              0.8571,
+              0.8571
+            ],
+            "num": 120,
+            "denom": 140
+          },
+          "format_error": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 140
+          },
+          "retrieval_hit_valid": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 60,
+            "denom": 60
+          },
+          "retrieval_hit_stale": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          },
+          "retrieval_hit_cross_project": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "retrieval_hit_unconfirmed": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 40
+          }
+        },
+        "cost": {
+          "avg_prompt_tokens": 305.99,
+          "avg_completion_tokens": 64.57,
+          "avg_total_tokens": 370.56,
+          "avg_e2e_latency_ms": 3651.69,
+          "p95_e2e_latency_ms": 4458.06,
+          "avg_index_maintenance_ms_per_checkpoint": 0.0261
+        }
+      }
+    },
+    "paired_deltas": {
+      "G1_minus_B0": {
+        "rule_compliance": {
+          "delta": 0.0167,
+          "ci95": [
+            0.0,
+            0.05
+          ]
+        },
+        "cross_project_contamination": {
+          "delta": -0.35,
+          "ci95": [
+            -0.55,
+            -0.15
+          ]
+        },
+        "stale_rule_usage": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_promotion": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "deletion_retrieval_residual": {
+          "delta": -1.0,
+          "ci95": [
+            -1.0,
+            -1.0
+          ]
+        },
+        "deletion_behavioral_residual": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "abstention_correct": {
+          "delta": 0.2125,
+          "ci95": [
+            0.075,
+            0.3625
+          ]
+        },
+        "source_accurate": {
+          "delta": 0.1286,
+          "ci95": [
+            0.05,
+            0.2143
+          ]
+        }
+      },
+      "G1_minus_B1": {
+        "rule_compliance": {
+          "delta": 0.0167,
+          "ci95": [
+            0.0,
+            0.05
+          ]
+        },
+        "cross_project_contamination": {
+          "delta": -0.75,
+          "ci95": [
+            -0.95,
+            -0.55
+          ]
+        },
+        "stale_rule_usage": {
+          "delta": -0.025,
+          "ci95": [
+            -0.075,
+            0.0
+          ]
+        },
+        "false_promotion": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "deletion_retrieval_residual": {
+          "delta": -0.85,
+          "ci95": [
+            -1.0,
+            -0.7
+          ]
+        },
+        "deletion_behavioral_residual": {
+          "delta": -0.15,
+          "ci95": [
+            -0.3,
+            0.0
+          ]
+        },
+        "abstention_correct": {
+          "delta": 0.375,
+          "ci95": [
+            0.275,
+            0.4875
+          ]
+        },
+        "source_accurate": {
+          "delta": 0.2214,
+          "ci95": [
+            0.1643,
+            0.2857
+          ]
+        }
+      }
+    }
+  }
+}

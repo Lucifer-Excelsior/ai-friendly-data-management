@@ -132,7 +132,7 @@ flowchart LR
 3. **纠正时维护替代关系**：用户将 `npm` 改为 `pnpm` 时，将旧条目置为 `superseded` 并记录替代链接，而非只追加一条新文本让模型自行猜测（静态对照可见 [新旧项目决定的记忆维护](../examples/memory-update/README.md)）。
 4. **删除时核验派生物同步**：用户删除规则时，同步清理活动存储与检索索引（包括已被替代的旧版本），并对因留存政策无法物理删除的日志做好访问隔离。
 
-这一场景由社区在 [Discussion #3](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions/3#discussioncomment-20834490) 中提出的最小规则思路启发扩展而成，仅用于说明本书关注的问题，不代表社区讨论者已认可本文全部观点。对应的对照验证方案（涵盖原始会话历史、普通语义检索、受治理检索及其逐项消融，衡量规则遵循、跨项目污染、陈旧规则使用、删除残留与维护代价）已整理为独立文档 [项目级记忆治理的行为验证](../experiments/memory-scope.md)。
+这一场景由社区在 [Discussion #3](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions/3#discussioncomment-20834490) 中提出的最小规则思路启发扩展而成，仅用于说明本书关注的问题，不代表社区讨论者已认可本文全部观点。对应的对照验证方案、零依赖可复现代码与首轮单模型探索性实测（比较原始会话历史、普通语义检索、受治理检索及其逐项消融，衡量规则遵循、跨项目污染、陈旧规则使用、删除残留与维护代价）已整理为独立文档 [项目级记忆治理的行为验证](../experiments/memory-scope.md)。
 
 ## 六、我们如何判断管理产生了价值
 
@@ -150,7 +150,7 @@ AI友好的数据管理不是给传统数据管理换一个时髦标签，而是
 
 - **项目首页**：[README](../README.md)（英文版见 [README.en.md](../README.en.md)）
 - **对应书稿**：[第 01 章 从任务出发：AI友好的数据管理是什么](../book/ch-01.md)（`v0.2.0-draft`，待审定）；其余章节目录见 [全书目录](../book/README.md)（待补充）
-- **实验与示例**：[项目级记忆治理的行为验证](../experiments/memory-scope.md)（实验方案）、[新旧项目决定的记忆维护](../examples/memory-update/README.md)（虚构教学示例）
+- **实验与示例**：[项目级记忆治理的行为验证](../experiments/memory-scope.md)（含 [可复现套件](../experiments/memory-scope/README.md) 与首轮探索性实测）、[新旧项目决定的记忆维护](../examples/memory-update/README.md)（虚构教学示例）
 - **可改填模板**：[记忆条目模板](../templates/memory-entry.md)、[决策记录模板](../templates/decision-record.md)、[任务上下文清单](../templates/context-pack.md)
 - **参与与讨论**：[GitHub Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions)、[贡献规则](../CONTRIBUTING.md)
 - **使用许可**：本项目采用 [自定义临时学习与共创许可 v0.1](../LICENSE.md)（简明说明见 [使用说明](../docs/USAGE.md)）；本文介绍不替代正式许可与贡献条款。

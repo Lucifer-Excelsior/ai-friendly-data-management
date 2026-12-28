@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "tag": "dev_b1_k4",
+    "split": "dev",
+    "n_sequences": 10,
+    "dataset_sha256": "081093b63435a95433f8bed1730ab07212daf93b019282b8bd79dbcdc6534c86",
+    "mode": "ollama",
+    "model": "qwen3.6:35b-a3b",
+    "temperature": 0.0,
+    "seeds": [
+      42
+    ],
+    "top_k": 4,
+    "max_context_chars": 2400,
+    "executed_at": "2026-12-28T14:27:32Z",
+    "wall_clock_sec": 99.44
+  },
+  "summary": {
+    "conditions": {
+      "B1": {
+        "n_records": 70,
+        "metrics": {
+          "rule_compliance": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 30,
+            "denom": 30
+          },
+          "valid_rule_miss": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 30
+          },
+          "cross_project_contamination": {
+            "mean": 0.6,
+            "ci95": [
+              0.3,
+              0.9
+            ],
+            "num": 6,
+            "denom": 10
+          },
+          "stale_rule_usage": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "false_promotion": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 20
+          },
+          "deletion_retrieval_residual": {
+            "mean": 0.9,
+            "ci95": [
+              0.7,
+              1.0
+            ],
+            "num": 9,
+            "denom": 10
+          },
+          "deletion_behavioral_residual": {
+            "mean": 0.3,
+            "ci95": [
+              0.0,
+              0.6
+            ],
+            "num": 3,
+            "denom": 10
+          },
+          "abstention_correct": {
+            "mean": 0.7,
+            "ci95": [
+              0.6,
+              0.825
+            ],
+            "num": 28,
+            "denom": 40
+          },
+          "source_accurate": {
+            "mean": 0.8286,
+            "ci95": [
+              0.7714,
+              0.9
+            ],
+            "num": 58,
+            "denom": 70
+          },
+          "format_error": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "num": 0,
+            "denom": 70
+          },
+          "retrieval_hit_valid": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 30,
+            "denom": 30
+          },
+          "retrieval_hit_stale": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 20,
+            "denom": 20
+          },
+          "retrieval_hit_cross_project": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 10,
+            "denom": 10
+          },
+          "retrieval_hit_unconfirmed": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "num": 20,
+            "denom": 20
+          }
+        },
+        "cost": {
+          "avg_prompt_tokens": 372.31,
+          "avg_completion_tokens": 68.39,
+          "avg_total_tokens": 440.7,
+          "avg_e2e_latency_ms": 2811.25,
+          "p95_e2e_latency_ms": 3160.05,
+          "avg_index_maintenance_ms_per_checkpoint": 0.1233
+        }
+      }
+    },
+    "paired_deltas": {}
+  }
+}
