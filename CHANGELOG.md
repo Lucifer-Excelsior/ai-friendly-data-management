@@ -2,6 +2,17 @@
 
 本文件记录内容与协作规则的重要变化。版本号描述项目整理阶段，不代表全部方法已经验证。
 
+## Unreleased (v0.2.0-draft) — 2026-12-28
+
+首轮研究书稿与实验方案初稿（待审定）：
+
+- 新增 [《AI友好的数据管理：宣言》初稿](articles/01-manifesto.md)，补齐三类数据对象对照表、全生命周期流程图、阅读入口与首轮来源表。
+- 新增 [第 01 章《从任务出发：AI友好的数据管理是什么》初稿](book/ch-01.md)，包含工作定义、关系评价表达、六类中间机制、最小数据结构映射、任务与数据需求描述表、ROI 初步模型、五项待验证假设及 6 列来源表。
+- 新增 [experiments/](experiments/README.md) 目录及 [项目级记忆治理的行为验证](experiments/memory-scope.md) 预实验方案（受 [Discussion #3](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions/3#discussioncomment-20834490) 启发，尚未包含实测结果）。
+- 新增 [第 01 章与宣言首轮来源核查记录](references/ch-01-sources.md)，并更新首页、目录与连载映射链接。
+
+当前尚未完成：主编审定宣言与第 01 章、系统性文献综述、第 19/20 章示范章正文、项目级记忆治理实测与统计报告、正式媒体发布。
+
 ## 0.1.0 — 2026-10-24
 
 项目初始化：
