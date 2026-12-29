@@ -2,7 +2,7 @@
 
 [中文](README.md) · **English**
 
-> Status: Proposed six-part, 24-chapter outline open for editorial and community review. Currently **11 of 24 chapters** are available as bilingual working drafts (`v0.2.0-draft`, English & Chinese): Part I ([01](ch-01.en.md)–[04](ch-04.en.md)), Part II ([06](ch-06.en.md)), complete Part IV ([13](ch-13.en.md)–[16](ch-16.en.md)), and Part V Memory Demonstration ([19](ch-19.en.md)–[20](ch-20.en.md)). The remaining 13 chapters are being drafted in sequential batches.
+> Status: Proposed six-part, 24-chapter outline open for editorial and community review. Currently **16 of 24 chapters** are available as bilingual working drafts (`v0.2.0-draft`, English & Chinese): complete Part I ([01](ch-01.en.md)–[04](ch-04.en.md)), complete Part II ([05](ch-05.en.md)–[08](ch-08.en.md)), complete Part IV ([13](ch-13.en.md)–[16](ch-16.en.md)), and complete Part V ([17](ch-17.en.md)–[20](ch-20.en.md)). The remaining 8 chapters (Parts III and VI) are in progress.
 
 This book addresses one central question for practitioners and data leaders alike: **How should organizations organize, supply, update, and retire data and its runtime derivatives so AI systems deliver verifiable task performance, controlled risk, and reasonable lifecycle cost?**
 
@@ -21,10 +21,10 @@ The outline serves both frontline practitioners (model developers, AI applicatio
 
 | Ch. | Proposed Chapter Title | Core Question Addressed | Planned Deliverables |
 | --- | --- | --- | --- |
-| 05 | Data Acquisition and Provenance Registration | How do business, public, and human-curated inputs preserve source, usage terms, and applicability? | Provenance registry template, ingestion log, onboarding checklist |
+| 05 | [Data Acquisition and Provenance Registration](ch-05.en.md) *(draft · [中文](ch-05.md))* | How do business, public, and human-curated inputs preserve source, usage terms, and applicability? | Provenance registry template, ingestion log, onboarding checklist |
 | 06 | [Semantics and Structure for Comprehension and Use](ch-06.en.md) *(draft · [中文](ch-06.md))* | How should entities, relations, terminology, scopes, rules, and exceptions be represented for reliable citation? | Document vs. structured comparisons, semantic spec template, structuring principles |
-| 07 | Multimodal Linking and Alignment | How do text, images, audio, video, and time-series data retain shared identifiers, spatial coordinates, and timestamps? | Multimodal linkage examples, alignment records, quality checks |
-| 08 | Runtime Data Governance | How do quality, permissions, lineage, and versions stay synchronized across source data and derivatives? | Governance checklist, change-impact log, permission & ownership patterns |
+| 07 | [Multimodal Linking and Alignment](ch-07.en.md) *(draft · [中文](ch-07.md))* | How do text, images, audio, video, and time-series data retain shared identifiers, spatial coordinates, and timestamps? | Multimodal linkage examples, alignment records, quality checks |
+| 08 | [Runtime Data Governance](ch-08.en.md) *(draft · [中文](ch-08.md))* | How do quality, permissions, lineage, and versions stay synchronized across source data and derivatives? | Governance checklist, change-impact log, permission & ownership patterns |
 
 ## Part III: Training, Adaptation, and Evaluation Data
 
@@ -50,8 +50,8 @@ Chapter 12 focuses on building and governing evaluation datasets as assets; Chap
 
 | Ch. | Proposed Chapter Title | Core Question Addressed | Planned Deliverables |
 | --- | --- | --- | --- |
-| 17 | Agent Task State and Collaboration Data | How should goals, plans, progress, dependencies, and handoffs be structured for sustained execution? | Task state schema, handoff records, multi-agent boundary & conflict examples |
-| 18 | Tool Calls, Observations, and Execution Logs | How are tool inputs, outputs, side effects, and failures recorded and verified? | Tool data contracts, auditable execution logs, retry & anomaly checklist |
+| 17 | [Agent Task State and Collaboration Data](ch-17.en.md) *(draft · [中文](ch-17.md))* | How should goals, plans, progress, dependencies, and handoffs be structured for sustained execution? | Task state schema, handoff records, multi-agent boundary & conflict examples |
+| 18 | [Tool Calls, Observations, and Execution Logs](ch-18.en.md) *(draft · [中文](ch-18.md))* | How are tool inputs, outputs, side effects, and failures recorded and verified? | Tool data contracts, auditable execution logs, retry & anomaly checklist |
 | 19 | [Memory Content and Layered Organization](ch-19.en.md) *(demo draft · [中文](ch-19.md))* | What merits retention, and how should facts, preferences, events, lessons, and working state be separated? | Memory taxonomy & flexible layering patterns, Markdown/structured schemas, access scoping |
 | 20 | [Memory Writing, Updating, Conflict Resolution, and Forgetting](ch-20.en.md) *(demo draft · [中文](ch-20.md))* | How does new information enter memory, and how are outdated entries superseded, resolved, or removed? | Lifecycle state machine, deterministic conflict arbitration, lineage-aware deletion & `exp-memory-01` forensics |
 
