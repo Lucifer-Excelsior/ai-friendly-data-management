@@ -1,53 +1,47 @@
 # AI-Friendly Data Management
 
-**Principles, methods and practices across the lifecycle of training, inference and AI agents**
+**Engineering, governance, and empirical verification across the lifecycle of training, inference, and AI agents**
 
-[中文](README.md) · [Book outline](book/README.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [License](LICENSE.md)
+[中文](README.md) · [Book outline](book/README.md) · [Manifesto draft](articles/01-manifesto.md) · [Chapter 1](book/ch-01.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [License](LICENSE.md)
 
-> **v0.1.0 released / v0.2.0-draft in progress.** This repository contains a proposed six-part, 24-chapter outline, editorial guidance, serialization plan, illustrative templates, and initial drafts pending review ([Manifesto draft](articles/01-manifesto.md), [Chapter 1 draft](book/ch-01.md), and [Memory-scope experiment protocol](experiments/memory-scope.md)). The outline and drafts are not finalized, and illustrative examples are not evidence of measured performance improvements.
+> **v0.1.0 released / v0.2.0-draft in progress.** This repository hosts a proposed six-part, 24-chapter book outline, editorial guidelines, starter templates, and first-round drafts pending review ([Manifesto](articles/01-manifesto.md), [Chapter 1](book/ch-01.md), and the reproducible [memory-scope experiment](experiments/memory-scope.md)). Remaining chapters are planned, and single-model exploratory results are not universal performance guarantees.
 
-## Purpose
+## Why this book exists
 
-How should data be organized, described, supplied, updated and retired so that AI can understand tasks and perform useful work more reliably, with appropriate costs and maintenance effort?
+Anyone who has built a RAG pipeline or a long-running agent has hit the same failure mode: the underlying records are factually accurate and the model is capable, yet the system applies an outdated policy, leaks Project A's rules into Project B, or resurrects deleted memories from a vector index.
 
-This publicly developed book welcomes AI enthusiasts, practitioners, data professionals and researchers worldwide. It considers both data consumed by AI and data produced for subsequent use: training examples, knowledge units, context, tool observations, task state, memory and feedback.
+In our first controlled local experiment ([exp-memory-01](experiments/memory-scope.md)), putting conversation events into a flat vector store (`B1`) actually *increased* cross-project rule contamination from 35% (raw chat history) to 75% on a 35B model under the exact same system prompt—while adding scope, confirmation, version, and lineage-deletion filters before retrieval (`G1`) dropped contamination and deletion residuals to 0% and cut total tokens by 33.6% vs raw history.
+
+This project explores how to organize, supply, update, and retire data—and its runtime derivatives (chunks, vector indexes, context packs, tool observations, task state, and long-term memory)—so AI systems act reliably within authorization boundaries and remain worth their maintenance cost.
 
 ## Proposed scope
 
-1. Definitions, principles and a lifecycle reference framework.
-2. Data acquisition, organization and governance.
-3. Data for training, adaptation and evaluation.
-4. Retrieval, inference and context management.
+1. Definitions, principles, and a lifecycle reference framework.
+2. Data acquisition, organization, and governance.
+3. Data for training, adaptation, and evaluation.
+4. Retrieval, inference, and context management.
 5. Agents and layered memory.
-6. Continuous improvement, retirement and implementation.
+6. Continuous improvement, retirement, and implementation.
 
-See the [full proposed outline](book/README.md). Chapters are currently planned, not completed. Applications using an existing model do not have to include a training stage. Quality, provenance, permissions, versioning, responsibility and cost should be considered across the chosen activities.
+See the [full proposed outline](book/README.md). Teams using off-the-shelf models can skip training; quality, provenance, permissions, versioning, accountability, and cost cut across every stage.
 
 ## Available materials
 
-- [Manifesto draft](articles/01-manifesto.md) and [Chapter 1 draft](book/ch-01.md) (`v0.2.0-draft`, pending review; Chinese).
-- [Memory-scope verification experiment](experiments/memory-scope.md) ([reproducible suite](experiments/memory-scope/README.md), initial single-model exploratory run completed).
-- [Initial source verification ledger for Chapter 1 and Manifesto](references/ch-01-sources.md).
-- [Memory entry template](templates/memory-entry.md).
-- [Decision record template](templates/decision-record.md).
-- [Context preparation template](templates/context-pack.md).
+- [Manifesto draft](articles/01-manifesto.md) and [Chapter 1 draft](book/ch-01.md) (`v0.2.0-draft`, Chinese, pending review).
+- [Memory-scope verification experiment](experiments/memory-scope.md) ([zero-dependency code and raw logs](experiments/memory-scope/README.md), initial single-model exploratory run completed).
+- [Initial source verification ledger](references/ch-01-sources.md).
+- Starter templates: [memory entry](templates/memory-entry.md), [decision record](templates/decision-record.md), [context pack](templates/context-pack.md).
 - [Illustrative memory update example](examples/memory-update/README.md).
-- [Editorial guide](docs/WRITING_GUIDE.md), [roadmap](docs/ROADMAP.md) and [article plan](articles/README.md).
-
-Most materials initially use Chinese. English contributions are welcome. Templates are design starting points; they are not a standard schema or a guarantee of effectiveness.
+- [Editorial guide](docs/WRITING_GUIDE.md), [roadmap](docs/ROADMAP.md), and [serialization plan](articles/README.md).
 
 ## Collaboration and publication
 
-GitHub hosts the complete evolving manuscript, examples, templates, sources and revision history. Articles published through designated media will provide a complete method or example and link back to the relevant material.
-
-Use [Issues](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/issues) for actionable corrections and [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) for questions, counterexamples and proposals. Chinese and English are both welcome. Read the [contribution terms](CONTRIBUTING.md) before submitting material for inclusion. No external chat server or media account has yet been designated.
+GitHub hosts the full manuscript, templates, reproducible experiments, source ledgers, and revision history. Use [Issues](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/issues) for concrete fixes and [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) for counterexamples, failure stories, and design debates (Chinese and English both welcome). Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
 
 ## Permissions
 
-The project uses a **custom, noncommercial Learning and Contribution License v0.1**, pending professional legal review. It allows reading, downloading, qualifying unchanged noncommercial sharing, and changes for contributing to this project. Commercial exploitation and certain reuse of protected expression in independent publications require separate permission where the law requires it. Statutory exceptions, appropriate quotation and independent research remain unaffected.
+This repository uses a **custom, noncommercial Learning and Contribution License v0.1**, pending professional legal review. It permits reading, downloading, qualifying unchanged noncommercial sharing, and contributions to this project. Commercial exploitation and certain reuse of protected expression in independent publications require separate permission where the law requires it. Statutory exceptions, appropriate quotation, and independent research remain unaffected.
 
-This is not an OSI-approved open-source license or a Creative Commons license. Contributors retain their rights. Third-party material keeps its own terms. Read the [Chinese license and English summary](LICENSE.md) and the [usage guide](docs/USAGE.md); this README is only an introduction.
-
-Please cite the version or commit used, with the metadata in [CITATION.cff](CITATION.cff). Citation is not a substitute for required permission.
+This is not an OSI-approved open-source license or a Creative Commons license. Contributors retain their rights, and third-party materials keep their own terms. See [LICENSE.md](LICENSE.md) and [docs/USAGE.md](docs/USAGE.md). Citation metadata is in [CITATION.cff](CITATION.cff).
 
 Maintained by [Lucifer-Excelsior](https://github.com/Lucifer-Excelsior).

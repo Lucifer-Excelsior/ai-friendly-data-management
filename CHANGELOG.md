@@ -2,14 +2,14 @@
 
 本文件记录内容与协作规则的重要变化。版本号描述项目整理阶段，不代表全部方法已经验证。
 
-## Unreleased (v0.2.0-draft) — 2026-12-28
+## Unreleased (v0.2.0-draft) — 2026-12-28 / 2026-12-29
 
-首轮研究书稿与实验方案初稿（待审定）：
+首轮研究书稿、实验实测与文风重塑（待审定）：
 
-- 新增 [《AI友好的数据管理：宣言》初稿](articles/01-manifesto.md)，补齐三类数据对象对照表、全生命周期流程图、阅读入口与首轮来源表。
-- 新增 [第 01 章《从任务出发：AI友好的数据管理是什么》初稿](book/ch-01.md)，包含工作定义、关系评价表达、六类中间机制、最小数据结构映射、任务与数据需求描述表、ROI 初步模型、五项待验证假设及 6 列来源表。
+- 新增并重塑 [《AI友好的数据管理：宣言》初稿](articles/01-manifesto.md) 与 [第 01 章《从任务出发：AI友好的数据管理是什么》初稿](book/ch-01.md)：去除模板化免责印章、空心符号公式与抽象套话，改以 `exp-memory-01` 真实翻车记录开篇，保留任务与数据需求描述表、最小数据结构映射、五项待验假设、诚实边界说明及 6 列来源表。
 - 新增 [experiments/](experiments/README.md) 目录及 [项目级记忆治理的行为验证](experiments/memory-scope.md)（受 [Discussion #3](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions/3#discussioncomment-20834490) 启发），并配套零依赖可复现实验套件 [experiments/memory-scope/](experiments/memory-scope/README.md)（冻结 10 开发 + 20 测试多项目序列数据集、8 组对照/消融/故障注入实现、在本地 `qwen3.6:35b-a3b` 上完成 1,575 次推理的首轮探索性实测与原始日志归档）。
-- 新增 [第 01 章与宣言首轮来源核查记录](references/ch-01-sources.md)，并更新首页、目录与连载映射链接。
+- 修订 [写作指南](docs/WRITING_GUIDE.md) 第 4 节，明确用自然行文区分证据、判断、假设与示例，避免段首机械印章和空心包装。
+- 新增 [第 01 章与宣言首轮来源核查记录](references/ch-01-sources.md)，并统一更新中英文首页、目录与连载映射。
 
 当前尚未完成：主编审定宣言与第 01 章、系统性文献综述、第 19/20 章示范章正文、跨多模型与稠密检索器的复验实验、正式媒体发布。
 
