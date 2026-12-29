@@ -2,7 +2,7 @@
 
 [中文](README.md) · **English**
 
-> Status: Proposed six-part, 24-chapter outline open for editorial and community review. Currently **16 of 24 chapters** are available as bilingual working drafts (`v0.2.0-draft`, English & Chinese): complete Part I ([01](ch-01.en.md)–[04](ch-04.en.md)), complete Part II ([05](ch-05.en.md)–[08](ch-08.en.md)), complete Part IV ([13](ch-13.en.md)–[16](ch-16.en.md)), and complete Part V ([17](ch-17.en.md)–[20](ch-20.en.md)). The remaining 8 chapters (Parts III and VI) are in progress.
+> Status: Proposed six-part, 24-chapter outline open for editorial and community review. Currently **20 of 24 chapters** are available as bilingual working drafts (`v0.2.0-draft`, English & Chinese): Parts I through V ([01](ch-01.en.md)–[20](ch-20.en.md)) are complete. Only the final four chapters (Part VI, Ch. 21–24) remain in progress.
 
 This book addresses one central question for practitioners and data leaders alike: **How should organizations organize, supply, update, and retire data and its runtime derivatives so AI systems deliver verifiable task performance, controlled risk, and reasonable lifecycle cost?**
 
@@ -30,10 +30,10 @@ The outline serves both frontline practitioners (model developers, AI applicatio
 
 | Ch. | Proposed Chapter Title | Core Question Addressed | Planned Deliverables |
 | --- | --- | --- | --- |
-| 09 | Data Preparation for Pre-Training and Continued Pre-Training | How do teams govern corpus composition, deduplication, quality filtering, and auditable data recipes? | Corpus recipe spec, filtering/dedup workflow, dataset version log |
-| 10 | Data Design for SFT and Task Adaptation | How are real business workflows turned into stable, inspectable training examples? | Task sample templates, annotation guidelines, positive/negative checks |
-| 11 | Preference, Feedback, and Synthetic Training Data | How do we govern preference criteria and synthesis pipelines so errors and biases are not amplified? | Preference log template, synthesis acceptance record, human review design |
-| 12 | Building and Maintaining Evaluation Datasets | How do we cover real tasks, prevent train/eval leakage, and keep benchmarks valid over time? | Eval set spec, split & contamination checklist, freeze/update rules |
+| 09 | [Data Preparation for Pre-Training and Continued Pre-Training](ch-09.en.md) *(draft · [中文](ch-09.md))* | How do teams govern corpus composition, deduplication, quality filtering, and auditable data recipes? | Corpus recipe spec, filtering/dedup workflow, dataset version log |
+| 10 | [Data Design for SFT and Task Adaptation](ch-10.en.md) *(draft · [中文](ch-10.md))* | How are real business workflows turned into stable, inspectable training examples? | Task sample templates, annotation guidelines, positive/negative checks |
+| 11 | [Preference, Feedback, and Synthetic Training Data](ch-11.en.md) *(draft · [中文](ch-11.md))* | How do we govern preference criteria and synthesis pipelines so errors and biases are not amplified? | Preference log template, synthesis acceptance record, human review design |
+| 12 | [Building and Maintaining Evaluation Datasets](ch-12.en.md) *(draft · [中文](ch-12.md))* | How do we cover real tasks, prevent train/eval leakage, and keep benchmarks valid over time? | Eval set spec, split & contamination checklist, freeze/update rules |
 
 Chapter 12 focuses on building and governing evaluation datasets as assets; Chapter 04 covers general metrics and comparison methodology; Chapter 22 covers rollout validation and regression decisions.
 
