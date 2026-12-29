@@ -1,18 +1,21 @@
 # AI-Friendly Data Management
 
-**Engineering, governance, and empirical verification across the lifecycle of training, inference, and AI agents**
+**Engineering, governance, and organizational guidance across the lifecycle of training, inference, and AI agents**
 
 [中文](README.md) · [Book outline](book/README.md) · [Manifesto draft](articles/01-manifesto.md) · [Chapter 1](book/ch-01.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [License](LICENSE.md)
 
-> **v0.1.0 released / v0.2.0-draft in progress.** This repository hosts a proposed six-part, 24-chapter book outline, editorial guidelines, starter templates, and first-round drafts pending review ([Manifesto](articles/01-manifesto.md), [Chapter 1](book/ch-01.md), and the reproducible [memory-scope experiment](experiments/memory-scope.md)). Remaining chapters are planned, and single-model exploratory results are not universal performance guarantees.
+> **v0.1.0 released / v0.2.0-draft in progress.** This repository hosts a proposed six-part, 24-chapter book outline, editorial guidelines, starter templates, and first-round drafts pending review ([Manifesto](articles/01-manifesto.md), [Chapter 1](book/ch-01.md), and the reproducible [memory-scope experiment](experiments/memory-scope.md)). Remaining chapters are planned, and single-model exploratory findings are not universal performance guarantees.
 
-## Why this book exists
+## Purpose and audience
 
-Anyone who has built a RAG pipeline or a long-running agent has hit the same failure mode: the underlying records are factually accurate and the model is capable, yet the system applies an outdated policy, leaks Project A's rules into Project B, or resurrects deleted memories from a vector index.
+Across enterprise RAG and agent deployments, accurate source records do not automatically guarantee reliable AI execution. Unpropagated policy revisions, chunked documents stripped of metric scope, cross-project rule leakage, and unpurged vector indexes are recurring failure points.
 
-In our first controlled local experiment ([exp-memory-01](experiments/memory-scope.md)), putting conversation events into a flat vector store (`B1`) actually *increased* cross-project rule contamination from 35% (raw chat history) to 75% on a 35B model under the exact same system prompt—while adding scope, confirmation, version, and lineage-deletion filters before retrieval (`G1`) dropped contamination and deletion residuals to 0% and cut total tokens by 33.6% vs raw history.
+In our controlled local experiment ([exp-memory-01](experiments/memory-scope.md)), flat vector retrieval (`B1`) actually increased cross-project rule contamination from 35.0% (raw history) to 75.0% on a 35B model under the exact same system prompt; enforcing scope, confirmation, versioning, and lineage-deletion filters prior to retrieval (`G1`) reduced contamination and deletion residuals to 0.0% while cutting total tokens by 33.6% compared to raw history.
 
-This project explores how to organize, supply, update, and retire data—and its runtime derivatives (chunks, vector indexes, context packs, tool observations, task state, and long-term memory)—so AI systems act reliably within authorization boundaries and remain worth their maintenance cost.
+This book is written as a practical guide for two complementary audiences:
+
+- **Practitioners (engineers, data specialists, product teams):** concrete metadata schemas, failure-attribution workflows, fair evaluation baselines, and pre-launch checklists.
+- **Data and AI leaders (CDOs, CTOs, governance owners):** how to extend enterprise data governance to runtime AI derivatives (chunks, indexes, context packs, long-term memory), prioritize investment by reuse and risk, enforce permissions at the platform layer, and evaluate lifecycle cost alongside quality.
 
 ## Proposed scope
 
@@ -21,9 +24,9 @@ This project explores how to organize, supply, update, and retire data—and its
 3. Data for training, adaptation, and evaluation.
 4. Retrieval, inference, and context management.
 5. Agents and layered memory.
-6. Continuous improvement, retirement, and implementation.
+6. Continuous improvement, retirement, and organizational implementation.
 
-See the [full proposed outline](book/README.md). Teams using off-the-shelf models can skip training; quality, provenance, permissions, versioning, accountability, and cost cut across every stage.
+See the [full proposed outline](book/README.md). Organizations using off-the-shelf models may skip the training stage; quality, provenance, permissions, versioning, accountability, and cost apply across every active stage.
 
 ## Available materials
 
@@ -36,7 +39,7 @@ See the [full proposed outline](book/README.md). Teams using off-the-shelf model
 
 ## Collaboration and publication
 
-GitHub hosts the full manuscript, templates, reproducible experiments, source ledgers, and revision history. Use [Issues](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/issues) for concrete fixes and [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) for counterexamples, failure stories, and design debates (Chinese and English both welcome). Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
+GitHub maintains the complete manuscript, templates, reproducible experiments, source ledgers, and revision history. Use [Issues](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/issues) for concrete corrections and [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) for architecture questions, counterexamples, and governance practices (Chinese and English both welcome). Review [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request.
 
 ## Permissions
 
