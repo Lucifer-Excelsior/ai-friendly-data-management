@@ -4,7 +4,7 @@
 
 [中文](README.md) · [Book outline](book/README.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [License](LICENSE.md)
 
-> **v0.1.0 — project initialization.** This repository currently contains a proposed six-part, 24-chapter outline, editorial guidance, a serialization plan and illustrative templates. The book and manifesto are being developed. The outline has not been finalized, and the examples are not evidence of measured performance improvements.
+> **v0.1.0 released / v0.2.0-draft in progress.** This repository contains a proposed six-part, 24-chapter outline, editorial guidance, serialization plan, illustrative templates, and initial drafts pending review ([Manifesto draft](articles/01-manifesto.md), [Chapter 1 draft](book/ch-01.md), and [Memory-scope experiment protocol](experiments/memory-scope.md)). The outline and drafts are not finalized, and illustrative examples are not evidence of measured performance improvements.
 
 ## Purpose
 
@@ -25,6 +25,9 @@ See the [full proposed outline](book/README.md). Chapters are currently planned,
 
 ## Available materials
 
+- [Manifesto draft](articles/01-manifesto.md) and [Chapter 1 draft](book/ch-01.md) (`v0.2.0-draft`, pending review; Chinese).
+- [Memory-scope verification experiment](experiments/memory-scope.md) ([reproducible suite](experiments/memory-scope/README.md), initial single-model exploratory run completed).
+- [Initial source verification ledger for Chapter 1 and Manifesto](references/ch-01-sources.md).
 - [Memory entry template](templates/memory-entry.md).
 - [Decision record template](templates/decision-record.md).
 - [Context preparation template](templates/context-pack.md).

@@ -5,8 +5,8 @@
 
 [English](README.en.md) · [全书目录](book/README.md) · [连载计划](articles/README.md) · [参与共创](CONTRIBUTING.md) · [讨论区](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions)
 
-> **项目初始化 v0.1.0｜公开共创｜非商业学习许可**  
-> 当前提供项目规则、六篇二十四章的目录建议、写作规范、连载提纲和示例模板。章节正文与宣言仍在编写；目录和候选观点待主编审定。这里没有已经完成的全书或已验证的通用性能承诺。
+> **v0.2.0-draft（持续撰写中）｜公开共创｜非商业学习许可**  
+> 当前已提供项目规则、六篇二十四章目录建议、写作规范、示例模板，以及首轮待审初稿（[宣言初稿](articles/01-manifesto.md)、[第 01 章初稿](book/ch-01.md)与[项目级记忆治理实验方案](experiments/memory-scope.md)）。其余章节仍在规划与编写；目录和初稿待主编审定，这里没有已经完成的全书或未经实测的通用性能承诺。
 
 ## 为什么发起这个项目
 
@@ -20,8 +20,9 @@
 
 | 你的目标 | 阅读入口 | 当前状态 |
 | --- | --- | --- |
-| 了解全书范围 | [六篇二十四章](book/README.md) | 初始目录建议 |
-| 了解宣言与首篇文章 | [《AI友好的数据管理：宣言》编辑提纲](articles/README.md) | 待撰写与审定 |
+| 了解全书范围 | [六篇二十四章](book/README.md)与[第 01 章初稿](book/ch-01.md) | 目录建议＋第 01 章初稿待审 |
+| 了解宣言与首篇文章 | [《AI友好的数据管理：宣言》初稿](articles/01-manifesto.md)（[编辑提纲](articles/README.md)） | 初稿待审，未正式发布 |
+| 查看实验设计 | [项目级记忆治理的行为验证](experiments/memory-scope.md)（[可复现套件](experiments/memory-scope/README.md)） | 已完成首轮单模型探索性实测（含原始日志） |
 | 组织一条记忆 | [记忆条目模板](templates/memory-entry.md) | 可改填的设计示例 |
 | 保留决定及其依据 | [决策记录模板](templates/decision-record.md) | 可改填的设计示例 |
 | 准备任务上下文 | [上下文清单](templates/context-pack.md) | 可改填的设计示例 |
@@ -52,7 +53,7 @@
 
 GitHub 持续维护完整书稿、模板、示例、依据和变更记录。公众号等媒体围绕具体问题提供独立完整的方法文章，并链接到对应章节与材料。
 
-首篇拟为 **《AI友好的数据管理：宣言》**，依次说明目的与价值、工作定义、价值主张、全生命周期参考框架、全书更新计划。当前仅有[编辑提纲](articles/README.md)，未作为审定文章发表。官方公众号和其他媒体入口确认后再登记，当前不提供未经核实的账号或邀请链接。
+首篇拟为 **《AI友好的数据管理：宣言》**，依次说明目的与价值、工作定义、价值主张、全生命周期参考框架、全书更新计划。当前已有[编辑提纲](articles/README.md)与[待审初稿](articles/01-manifesto.md)，尚未作为审定文章发表。官方公众号和其他媒体入口确认后再登记，当前不提供未经核实的账号或邀请链接。
 
 ## 参与共创
 
@@ -71,7 +72,7 @@ GitHub 持续维护完整书稿、模板、示例、依据和变更记录。公�
 
 ## 项目状态与引用
 
-- 当前版本：**v0.1.0，项目初始化**。
+- 当前版本：**v0.1.0 已发布，v0.2.0-draft 撰稿进行中**。
 - 写作路线：[ROADMAP](docs/ROADMAP.md)。
 - 重要变更：[CHANGELOG](CHANGELOG.md)。
 - 贡献记录：[CONTRIBUTORS](CONTRIBUTORS.md)。
