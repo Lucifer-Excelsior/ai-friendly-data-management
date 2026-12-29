@@ -2,7 +2,7 @@
 
 [中文](README.md) · **English**
 
-> Status: Proposed six-part, 24-chapter outline open for editorial and community review. Currently **6 of 24 chapters** are available as bilingual working drafts (`v0.2.0-draft`, English & Chinese): all four Part I chapters ([01](ch-01.en.md)–[04](ch-04.en.md)) and Part V's two memory demonstration chapters ([19](ch-19.en.md)–[20](ch-20.en.md)). The remaining 18 chapters are planned and in progress.
+> Status: Proposed six-part, 24-chapter outline open for editorial and community review. Currently **11 of 24 chapters** are available as bilingual working drafts (`v0.2.0-draft`, English & Chinese): Part I ([01](ch-01.en.md)–[04](ch-04.en.md)), Part II ([06](ch-06.en.md)), complete Part IV ([13](ch-13.en.md)–[16](ch-16.en.md)), and Part V Memory Demonstration ([19](ch-19.en.md)–[20](ch-20.en.md)). The remaining 13 chapters are being drafted in sequential batches.
 
 This book addresses one central question for practitioners and data leaders alike: **How should organizations organize, supply, update, and retire data and its runtime derivatives so AI systems deliver verifiable task performance, controlled risk, and reasonable lifecycle cost?**
 
@@ -22,7 +22,7 @@ The outline serves both frontline practitioners (model developers, AI applicatio
 | Ch. | Proposed Chapter Title | Core Question Addressed | Planned Deliverables |
 | --- | --- | --- | --- |
 | 05 | Data Acquisition and Provenance Registration | How do business, public, and human-curated inputs preserve source, usage terms, and applicability? | Provenance registry template, ingestion log, onboarding checklist |
-| 06 | Semantics and Structure for Comprehension and Use | How should entities, relations, terminology, scopes, rules, and exceptions be represented for reliable citation? | Document vs. structured comparisons, semantic spec template, structuring principles |
+| 06 | [Semantics and Structure for Comprehension and Use](ch-06.en.md) *(draft · [中文](ch-06.md))* | How should entities, relations, terminology, scopes, rules, and exceptions be represented for reliable citation? | Document vs. structured comparisons, semantic spec template, structuring principles |
 | 07 | Multimodal Linking and Alignment | How do text, images, audio, video, and time-series data retain shared identifiers, spatial coordinates, and timestamps? | Multimodal linkage examples, alignment records, quality checks |
 | 08 | Runtime Data Governance | How do quality, permissions, lineage, and versions stay synchronized across source data and derivatives? | Governance checklist, change-impact log, permission & ownership patterns |
 
@@ -41,10 +41,10 @@ Chapter 12 focuses on building and governing evaluation datasets as assets; Chap
 
 | Ch. | Proposed Chapter Title | Core Question Addressed | Planned Deliverables |
 | --- | --- | --- | --- |
-| 13 | Knowledge Preparation for Retrieval | How do raw materials become searchable, locatable, updatable knowledge units? | Parsing/chunking examples, knowledge-unit schema, source-anchor & update patterns |
-| 14 | Task-Oriented Retrieval and Evidence Supply | How should query formulation, deterministic filtering, ranking, and evidence packaging serve the active task? | Retrieval diagnostic checklist, evidence pack examples, coverage & relevance checks |
-| 15 | Inference Inputs, Outputs, and Data Contracts | How do we specify input semantics, hard constraints, and strict output schemas—and catch conflicts or missing data? | I/O data contracts, structured output examples, validation & exception checklist |
-| 16 | Context Selection, Assembly, and Compression | Within a bounded budget, what belongs in context, in what order, and how should it be updated or compressed? | Context pack checklist, budget allocation patterns, compression fidelity checks |
+| 13 | [Knowledge Preparation for Retrieval](ch-13.en.md) *(draft · [中文](ch-13.md))* | How do raw materials become searchable, locatable, updatable knowledge units? | Parsing/chunking examples, knowledge-unit schema, source-anchor & update patterns |
+| 14 | [Task-Oriented Retrieval and Evidence Supply](ch-14.en.md) *(draft · [中文](ch-14.md))* | How should query formulation, deterministic filtering, ranking, and evidence packaging serve the active task? | Retrieval diagnostic checklist, evidence pack examples, coverage & relevance checks |
+| 15 | [Inference Inputs, Outputs, and Data Contracts](ch-15.en.md) *(draft · [中文](ch-15.md))* | How do we specify input semantics, hard constraints, and strict output schemas—and catch conflicts or missing data? | I/O data contracts, structured output examples, validation & exception checklist |
+| 16 | [Context Selection, Assembly, and Compression](ch-16.en.md) *(draft · [中文](ch-16.md))* | Within a bounded budget, what belongs in context, in what order, and how should it be updated or compressed? | Context pack checklist, budget allocation patterns, compression fidelity checks |
 
 ## Part V: Agents and Layered Memory
 
