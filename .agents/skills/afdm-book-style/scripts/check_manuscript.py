@@ -10,18 +10,15 @@ import pathlib
 import re
 import sys
 
-CORE_ZH_DOCS = [
+CORE_ZH_STATIC = [
     "README.md",
     "book/README.md",
-    "book/ch-01.md",
     "articles/README.md",
     "articles/01-manifesto.md",
     "experiments/memory-scope.md",
 ]
 
-FRONTMATTER_DOCS = [
-    "book/ch-01.md",
-    "book/ch-01.en.md",
+FRONTMATTER_STATIC = [
     "articles/01-manifesto.md",
     "articles/01-manifesto.en.md",
     "experiments/memory-scope.md",
@@ -115,8 +112,20 @@ def main() -> int:
                 if token in text:
                     errors.append(f"Disallowed token {token!r} in {rel}")
 
+    # Dynamically discover all chapter files (ch-01..ch-24, zh & en)
+    zh_chapters = sorted(
+        p.relative_to(root).as_posix()
+        for p in (root / "book").glob("ch-[0-9][0-9].md")
+    )
+    en_chapters = sorted(
+        p.relative_to(root).as_posix()
+        for p in (root / "book").glob("ch-[0-9][0-9].en.md")
+    )
+    frontmatter_docs = FRONTMATTER_STATIC + zh_chapters + en_chapters
+    core_zh_docs = CORE_ZH_STATIC + zh_chapters
+
     # Front matter title == H1 check
-    for rel in FRONTMATTER_DOCS:
+    for rel in frontmatter_docs:
         path = root / rel
         if not path.exists():
             continue
@@ -137,7 +146,7 @@ def main() -> int:
                 errors.append(f"Title mismatch in {rel}: frontmatter={fm_title!r} vs H1={h1_title!r}")
 
     # Dual-tone check on core Chinese manuscripts
-    for rel in CORE_ZH_DOCS:
+    for rel in core_zh_docs:
         path = root / rel
         if not path.exists():
             continue

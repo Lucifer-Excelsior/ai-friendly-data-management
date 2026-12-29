@@ -4,7 +4,7 @@
 
 [中文](README.md) · [Book outline](book/README.en.md) · [Manifesto draft](articles/01-manifesto.en.md) · [Chapter 1](book/ch-01.en.md) · [Experiment](experiments/memory-scope.en.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [License](LICENSE.md)
 
-> **v0.1.0 released / v0.2.0-draft in progress.** This repository hosts a proposed six-part, 24-chapter book outline, editorial guidelines, starter templates, and first-round drafts open for international review ([Manifesto](articles/01-manifesto.en.md), [Chapter 1](book/ch-01.en.md), and the reproducible [memory-scope experiment](experiments/memory-scope.en.md), available in both English and Chinese). Remaining chapters are planned, and single-model exploratory findings are not universal performance guarantees.
+> **v0.1.0 released / v0.2.0-draft in progress.** This repository hosts a proposed six-part, 24-chapter book outline, editorial guidelines, starter templates, and **6 bilingual working chapters** open for international review ([Manifesto](articles/01-manifesto.en.md), complete Part I [Chapters 01](book/ch-01.en.md)–[04](book/ch-04.en.md), Part V Memory Demonstration [Chapters 19](book/ch-19.en.md)–[20](book/ch-20.en.md), and the reproducible [memory-scope experiment](experiments/memory-scope.en.md), available in both English and Chinese). The remaining 18 chapters are being drafted in audited batches, and single-model exploratory findings are not universal performance guarantees.
 
 ## Purpose and audience
 
@@ -33,9 +33,12 @@ See the [full proposed outline](book/README.en.md). Organizations using off-the-
 - **Full English & Chinese drafts (`v0.2.0-draft`, open for review)**:
   - [Book Outline (English)](book/README.en.md) · [中文目录](book/README.md)
   - [Manifesto (English)](articles/01-manifesto.en.md) · [中文宣言](articles/01-manifesto.md)
-  - [Chapter 1: Start from the Task (English)](book/ch-01.en.md) · [中文第 01 章](book/ch-01.md)
+  - **Part I — Definitions, Principles, Framework & Evaluation**:
+    - [Ch. 01: Start from the Task](book/ch-01.en.md) ([中文](book/ch-01.md)) · [Ch. 02: Manifesto and Core Operating Principles](book/ch-02.en.md) ([中文](book/ch-02.md)) · [Ch. 03: Full-Lifecycle Reference Framework](book/ch-03.en.md) ([中文](book/ch-03.md)) · [Ch. 04: Evaluating AI-Friendliness](book/ch-04.en.md) ([中文](book/ch-04.md))
+  - **Part V — Memory Demonstration Chapters**:
+    - [Ch. 19: Memory Content and Layered Organization](book/ch-19.en.md) ([中文](book/ch-19.md)) · [Ch. 20: Memory Writing, Updating, Conflict Resolution, and Forgetting](book/ch-20.en.md) ([中文](book/ch-20.md))
   - [Memory-Scope Verification Experiment (English)](experiments/memory-scope.en.md) · [中文实验报告](experiments/memory-scope.md) · [Reproducible Code & Logs](experiments/memory-scope/README.en.md)
-- [Initial source verification ledger](references/ch-01-sources.md).
+- [Verified chapter source ledgers](references/README.md) (`ch-01`–`ch-04`, `ch-19`–`ch-20`).
 - Starter templates (Chinese; English contributions welcome): [memory entry](templates/memory-entry.md), [decision record](templates/decision-record.md), [context pack](templates/context-pack.md).
 - [Illustrative memory update example](examples/memory-update/README.md).
 - [Editorial guide](docs/WRITING_GUIDE.md), [roadmap](docs/ROADMAP.md), and [serialization plan](articles/README.md).

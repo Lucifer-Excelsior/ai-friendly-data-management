@@ -1,0 +1,15 @@
+# 第 19 章首轮来源核查记录
+
+> 状态：首轮公开资料核查（`v0.2.0-draft`），对应 [第 19 章：记忆内容与分层组织](../book/ch-19.md)。本表按 [references/README.md](README.md) 规范记录公开摘要、核心架构概述与官方风险目录概览核查结果，不代表已完成全文逐节系统性文献综述。
+
+| reference_id | title / author / date | url / identifier | accessed_at | supports | locator | evidence_type | limitations | reuse_terms |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| S1 | *Cognitive Architectures for Language Agents* / Theodore R. Sumers, Shunyu Yao, Karthik Narasimhan, Thomas L. Griffiths / 2023-09 (arXiv), 2024-02-22 (TMLR) | https://arxiv.org/abs/2309.02427 ; https://openreview.net/forum?id=1i6ZCvflQJ | 2026-12-29 | `ch-19` §19.1 与 §19.3：语言智能体模块化记忆划分（工作记忆与语义、情景、程序性长期记忆）的理论背景说明 | 摘要与核心框架概述（未逐节复核全文综述表） | 学术论文（期刊，TMLR Survey） | 属于受认知科学与符号 AI 启发的概念组织框架，不直接规定企业生产环境的固定记忆层数、多租户访问控制或合规留存与删除流程 | 仅作学术引述与元数据著录，未复制论文正文 |
+| S2 | *MemGPT: Towards LLMs as Operating Systems* / Charles Packer, Sarah Wooders, Kevin Lin, Vivian Fang, Shishir G. Patil, Ion Stoica, Joseph E. Gonzalez / 2023-10-12 (arXiv v1) | https://arxiv.org/abs/2310.08560 | 2026-12-29 | `ch-19` §19.1 与 §19.5：借用操作系统分层内存分页实现虚拟上下文管理（上下文内主记忆与外部召回/归档存储调度）及模型外部记忆接口需受信任分区策略约束的讨论 | 摘要与核心机制概述（虚拟上下文管理、分层记忆与函数调用控制流，未逐表复核全文实验） | 学术论文（arXiv 预印本） | 原论文主要在长文档分析与多轮连续对话场景验证机制可行性；在企业多租户生产系统中，若缺乏外部权限校验与信任分区隔离，模型自主改写核心记忆可能放大污染与越权风险 | 仅作学术引述与元数据著录，未复制论文正文 |
+| S3 | *Generative Agents: Interactive Simulacra of Human Behavior* / Joon Sung Park, Joseph C. O'Brien, Carrie J. Cai, Meredith Ringel Morris, Percy Liang, Michael S. Bernstein / 2023-10 (ACM UIST 2023), 2023-04 (arXiv) | https://arxiv.org/abs/2304.03442 ; DOI: 10.1145/3586183.3606763 | 2026-12-29 | `ch-19` §19.1、§19.3 与 §19.8：时间戳记忆流、结合近因/重要性/相关性的检索机制及周期性反思抽象的架构背景，以及反思直接回写机制在企业严肃流程中的适用边界讨论 | 摘要与核心架构概述（记忆流、三维检索评分与反思树机制，未逐节复核全文评估） | 学术论文（会议，ACM UIST 2023） | 实验环境为 25 个虚拟角色组成的沙盒社会模拟（Smallville）；将模型生成的反思直接回写同一记忆流适合开放式角色模拟，不能直接等同于企业级“已确认规则/事实”与“未确认推断”分离的治理要求 | 仅作学术引述与元数据著录，未复制论文正文 |
+| S4 | *OWASP Top 10 for Large Language Model Applications (2025)* / OWASP GenAI Security Project / 2024-11-18 | https://genai.owasp.org/llm-top-10/ | 2026-12-29 | `ch-19` §19.1、§19.2、§19.4、§19.5、§19.7 与 §19.8：直接与间接提示注入（LLM01）、敏感信息泄露（LLM02）、过度代理（LLM06）及向量与嵌入存储越权/跨租户泄漏/RAG 投毒（LLM08）的安全风险依据 | 2025 版官方风险目录概览（LLM01:2025、LLM02:2025、LLM06:2025、LLM08:2025） | 开放行业安全规范与风险目录 | 目录提供通用威胁分类与原则性缓解方向，不替代企业具体的身份鉴权架构设计、数据留存合规评估及生产渗透验证；版本随社区迭代可能更新，须记录核查版本与日期 | 仅作规范概览引述与风险条目著录，未复制规范原文 |
+
+## 本项目内部实证与模板对照（非外部学术来源）
+
+- **单模型受控实验 `exp-memory-01`**：[项目级记忆治理的行为验证](../experiments/memory-scope.md)（可复现代码与原始 JSONL 日志见 [experiments/memory-scope/README.md](../experiments/memory-scope/README.md)）。支撑第 19 章 §19.1 引用的平铺检索跨项目污染对照（`B1` 75.0% vs `G1` 0.0%）与强模型补偿边界说明，以及 §19.4 引用的派生索引失步故障诊断（`F1-stale-index` 100.0% 已删规则静默回流）；完整指标与逐项消融见 [第 01 章](../book/ch-01.md) 1.7 节与 [第 20 章](../book/ch-20.md) 20.6 节。仅适用于本地 `qwen3.6:35b-a3b` 与合成英文短句配置，不作跨模型泛化承诺。
+- **静态数据结构与标准模板**：[新旧项目决定的记忆维护](../examples/memory-update/README.md)（虚构项目 Atlas 教学对照）、[记忆条目模板](../templates/memory-entry.md)、[决策记录模板](../templates/decision-record.md) 与 [任务上下文清单](../templates/context-pack.md)。支撑第 19 章 §19.3、§19.5 与 §19.6 的规范基础元数据结构、与 [第 20 章](../book/ch-20.md) 20.2 节的扩展字段衔接边界及三模板字段逐项对齐。

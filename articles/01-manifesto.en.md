@@ -129,7 +129,7 @@ flowchart LR
 | 6. Evaluation & Feedback | Evaluation suites, failure taxonomy, user feedback, controlled tests | Isolate data-layer root causes, verify gains, and catch regressions | Parts I, III & VI (Ch. 04, 12, 21–22) |
 | 7. Updating & Retirement | Source records plus derived indexes, caches, summaries, and memories | Prevent expired or deleted records from re-entering active decisions | Part VI (Ch. 23–24) |
 
-See the complete six-part, 24-chapter proposed outline in [book/README.en.md](../book/README.en.md) (Chapter 01 is available as a working draft; remaining chapters are in development).
+See the complete six-part, 24-chapter proposed outline in [book/README.en.md](../book/README.en.md) (Part I Chapters 01–04 and Part V Memory Demonstration Chapters 19–20 are available as bilingual working drafts; remaining chapters are in development).
 
 ## 5. Getting Started: Frontline Execution and CDO Layout
 
@@ -170,7 +170,7 @@ AI-friendly data management is not a rebranding of traditional data governance�
 ### Resources and Ways to Participate
 
 - **Repository Home**: [README.en.md](../README.en.md) ([中文 README](../README.md))
-- **Book Draft & Outline**: [Chapter 01: Start from the Task](../book/ch-01.en.md) (`v0.2.0-draft`) · [24-Chapter Proposed Outline](../book/README.en.md)
+- **Book Drafts & Outline**: Part I complete (`v0.2.0-draft`: [Ch. 01](../book/ch-01.en.md) · [Ch. 02](../book/ch-02.en.md) · [Ch. 03](../book/ch-03.en.md) · [Ch. 04](../book/ch-04.en.md)) & Memory Demonstration Chapters ([Ch. 19](../book/ch-19.en.md) · [Ch. 20](../book/ch-20.en.md)) · [24-Chapter Proposed Outline](../book/README.en.md)
 - **Reproducible Experiments & Examples**: [Project-Scoped Memory Governance (`exp-memory-01`)](../experiments/memory-scope.en.md) ([Code & Raw Logs](../experiments/memory-scope/README.en.md)) · [Memory Update Example](../examples/memory-update/README.md)
 - **Starter Templates**: [Memory Entry](../templates/memory-entry.md) · [Decision Record](../templates/decision-record.md) · [Context Pack](../templates/context-pack.md)
 - **Discuss & Contribute**: [GitHub Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [Contribution Terms](../CONTRIBUTING.md) · [Custom Learning & Contribution License v0.1](../LICENSE.md) (plain-language overview in [docs/USAGE.md](../docs/USAGE.md); this article does not supersede formal terms)

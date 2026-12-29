@@ -2,7 +2,7 @@
 
 [中文](README.md) · **English**
 
-> Status: Proposed six-part, 24-chapter outline open for editorial and community review. Currently [Chapter 01](ch-01.en.md) is available as a working draft (`v0.2.0-draft`, Chinese & English); the remaining 23 chapters are planned and not yet written.
+> Status: Proposed six-part, 24-chapter outline open for editorial and community review. Currently **6 of 24 chapters** are available as bilingual working drafts (`v0.2.0-draft`, English & Chinese): all four Part I chapters ([01](ch-01.en.md)–[04](ch-04.en.md)) and Part V's two memory demonstration chapters ([19](ch-19.en.md)–[20](ch-20.en.md)). The remaining 18 chapters are planned and in progress.
 
 This book addresses one central question for practitioners and data leaders alike: **How should organizations organize, supply, update, and retire data and its runtime derivatives so AI systems deliver verifiable task performance, controlled risk, and reasonable lifecycle cost?**
 
@@ -12,10 +12,10 @@ The outline serves both frontline practitioners (model developers, AI applicatio
 
 | Ch. | Proposed Chapter Title | Core Question Addressed | Planned Deliverables |
 | --- | --- | --- | --- |
-| 01 | [Start from the Task: What Is AI-Friendly Data Management?](ch-01.en.md) *(draft)* | Who is "friendliness" for, under what task and constraints, and how does it connect to existing governance? | Working definition, conceptual boundaries, task & data requirements sheet, practitioner/CDO rollout guide |
-| 02 | Manifesto and Core Principles | How do value priorities translate into actionable, inspectable engineering and governance rules? | Manifesto draft, principle specs, operating conditions, counterexamples |
-| 03 | Full-Lifecycle Reference Framework | How does data flow across training, inference, and agent loops—and get updated and retired afterward? | Lifecycle reference model, primary data objects, RACI role mapping |
-| 04 | Evaluating AI-Friendliness | How do we jointly measure task quality, latency, total cost, risk, and maintenance burden? | Metric selection method, fair baselines, task-level evaluation scorecard |
+| 01 | [Start from the Task: What Is AI-Friendly Data Management?](ch-01.en.md) *(draft · [中文](ch-01.md))* | Who is "friendliness" for, under what task and constraints, and how does it connect to existing governance? | Working definition, conceptual boundaries, task & data requirements sheet, practitioner/CDO rollout guide |
+| 02 | [Manifesto and Core Operating Principles](ch-02.en.md) *(draft · [中文](ch-02.md))* | How do value priorities translate into actionable, inspectable engineering and governance rules? | Inspectable P1–P6 rules, conflict trade-off matrix, waiver schema, counterexamples |
+| 03 | [Full-Lifecycle Reference Framework](ch-03.en.md) *(draft · [中文](ch-03.md))* | How does data flow across training, inference, and agent loops—and get updated and retired afterward? | 7-stage lifecycle model, cross-stage state transitions, 5-role enterprise RACI matrix |
+| 04 | [Evaluating AI-Friendliness](ch-04.en.md) *(draft · [中文](ch-04.md))* | How do we jointly measure task quality, latency, total cost, risk, and maintenance burden? | 5-dimensional metric catalog, fair baseline rules, task-level evaluation scorecard |
 
 ## Part II: Data Acquisition, Organization, and Governance
 
@@ -52,8 +52,8 @@ Chapter 12 focuses on building and governing evaluation datasets as assets; Chap
 | --- | --- | --- | --- |
 | 17 | Agent Task State and Collaboration Data | How should goals, plans, progress, dependencies, and handoffs be structured for sustained execution? | Task state schema, handoff records, multi-agent boundary & conflict examples |
 | 18 | Tool Calls, Observations, and Execution Logs | How are tool inputs, outputs, side effects, and failures recorded and verified? | Tool data contracts, auditable execution logs, retry & anomaly checklist |
-| 19 | Memory Content and Layered Organization | What merits retention, and how should facts, preferences, events, lessons, and working state be separated? | Memory taxonomy & layering patterns, Markdown/structured schemas, access scoping |
-| 20 | Memory Writing, Updating, Conflict Resolution, and Forgetting | How does new information enter memory, and how are outdated entries superseded, resolved, or removed? | Memory maintenance workflows, superseding records, update & deletion verification cases |
+| 19 | [Memory Content and Layered Organization](ch-19.en.md) *(demo draft · [中文](ch-19.md))* | What merits retention, and how should facts, preferences, events, lessons, and working state be separated? | Memory taxonomy & flexible layering patterns, Markdown/structured schemas, access scoping |
+| 20 | [Memory Writing, Updating, Conflict Resolution, and Forgetting](ch-20.en.md) *(demo draft · [中文](ch-20.md))* | How does new information enter memory, and how are outdated entries superseded, resolved, or removed? | Lifecycle state machine, deterministic conflict arbitration, lineage-aware deletion & `exp-memory-01` forensics |
 
 Layered memory is studied as an architectural pattern without prescribing a fixed number of layers or a single storage format. Authority and access rules must always remain separated from ordinary memory content.
 
@@ -70,9 +70,9 @@ Chapter 20 covers day-to-day maintenance of memory entries; Chapter 23 covers cr
 
 ## Suggested Reading Paths & Feedback
 
-- **Executive / Full Overview**: Start with Part I ([Chapter 01](ch-01.en.md) and the [Manifesto](../articles/01-manifesto.en.md)), then review Chapter 24.
-- **Enterprise QA & RAG Systems**: Focus on Parts II and IV, paired with Chapters 04, 21, and 22.
-- **Long-Running Agents**: Focus on Parts IV, V, and VI, plus [exp-memory-01](../experiments/memory-scope.en.md).
-- **Training & Evaluation Pipelines**: Focus on Parts II and III, paired with Chapters 04, 22, and 23.
+- **Executive / Full Overview**: Start with Part I ([Chapters 01](ch-01.en.md)–[04](ch-04.en.md) and the [Manifesto](../articles/01-manifesto.en.md)), then review Chapter 24.
+- **Enterprise QA & RAG Systems**: Focus on Parts II and IV, paired with [Chapter 04](ch-04.en.md), 21, and 22.
+- **Long-Running Agents**: Focus on Part IV, [Chapters 19](ch-19.en.md)–[20](ch-20.en.md), Part VI, plus [exp-memory-01](../experiments/memory-scope.en.md).
+- **Training & Evaluation Pipelines**: Focus on Parts II and III, paired with [Chapter 04](ch-04.en.md), 22, and 23.
 
 Suggestions on chapter ordering, missing enterprise topics, or counterexamples are very welcome in [GitHub Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) or via [Issues](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/issues).

@@ -12,7 +12,12 @@
 - 新增完整英文审阅版（`v0.2.0-draft`）：[book/README.en.md](book/README.en.md)、[book/ch-01.en.md](book/ch-01.en.md)、[articles/01-manifesto.en.md](articles/01-manifesto.en.md)、[experiments/memory-scope.en.md](experiments/memory-scope.en.md) 与 [experiments/memory-scope/README.en.md](experiments/memory-scope/README.en.md)，打通中英文双向导航并更新 [README.en.md](README.en.md)，便于国际读者与同行审阅反馈。
 - 新增 [第 01 章与宣言首轮来源核查记录](references/ch-01-sources.md)，并统一更新中英文首页、目录与连载映射。
 
-当前尚未完成：主编审定宣言与第 01 章、系统性文献综述、第 19/20 章示范章正文、跨多模型与稠密检索器的复验实验、正式媒体发布。
+- 完成 **Batch 1 五章中英文双语初稿**（经多智能体并行主笔、联网核查 24 项一手文献/标准、风格与事实双轨审校、跨章 RACI/Schema 对齐及地道英文编译）：
+  - 第一篇收尾：[第 02 章（宣言与基本原则）](book/ch-02.md)（[EN](book/ch-02.en.md)）、[第 03 章（全生命周期参考框架）](book/ch-03.md)（[EN](book/ch-03.en.md)）、[第 04 章（如何评价 AI 友好性）](book/ch-04.md)（[EN](book/ch-04.en.md)）；
+  - 第五篇记忆示范章：[第 19 章（记忆内容与分层组织）](book/ch-19.md)（[EN](book/ch-19.en.md)）、[第 20 章（记忆的写入、更新、冲突与遗忘）](book/ch-20.md)（[EN](book/ch-20.en.md)）；
+  - 配套新增 5 份 9 列来源核查账本（[references/README.md](references/README.md)），并同步更新中英文目录与首页导航。
+
+当前尚未完成：主编审定宣言与首批 6 章正文、剩余 18 章（第二、三、四、六篇及第 17—18 章）的分批撰稿、跨多模型与稠密检索器的复验实验、正式媒体发布。
 
 ## 0.1.0 — 2026-10-24
 
