@@ -64,6 +64,21 @@ BANNED_ZH_TONE = [
     "翻车",
     "赔多少",
     "站台",
+    # Grey bureaucratic / foggy words banned in bestseller textbook prose
+    "结构断层",
+    "横切治理层",
+    "污染放大回路",
+    "贯通机制",
+    "着墨有限",
+    "概念锚点",
+    "放行控制点",
+    "摩擦护栏",
+    "伪达标",
+    "边界侵蚀",
+    "语义裁决",
+    "谱系级联",
+    "双防线同步",
+    "刚性约束",
 ]
 
 DISALLOWED_SECRETS_OR_PLACEHOLDERS = [
