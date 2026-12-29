@@ -133,7 +133,7 @@ flowchart LR
 | 6. Evaluate & Feedback | Eval sets, error attribution, user feedback, controlled tests | Isolate data-layer root causes, verify real gains, and catch regressions | Parts I, III & VI (Ch. 04, 12, 21–22) |
 | 7. Update & Retire | Source records plus derived indexes, caches, summaries, and memories | Stop expired or deleted records from returning to active decisions | Part VI (Ch. 23–24) |
 
-See the full six-part, 24-chapter plan in [Book Outline](../book/README.en.md) (Part I Chapters 01–04 and Part V Memory Demonstration Chapters 19–20 have complete Chinese and English drafts; remaining chapters are in planning and drafting). With this seven-step map, teams debugging a production outage or planning an annual roadmap can pinpoint exactly where the breakdown sits.
+All 24 chapters across six parts are now available as bilingual working drafts—see the [Book Outline](../book/README.en.md) ([Chapter 01](../book/ch-01.en.md) through [Chapter 24](../book/ch-24.en.md), open for community review). With this seven-step map, teams debugging a production outage or planning an annual roadmap can pinpoint exactly where the breakdown sits.
 
 ## 5. How to Start: What Practitioners Can Do Tomorrow and CDOs Can Decide Today
 
@@ -211,7 +211,7 @@ AI-friendly data management is not old data-governance jargon wearing a new labe
 ### Currently Available Materials and How to Join
 
 - **Project Home**: [README.en.md](../README.en.md) ([中文 README](../README.md))
-- **Book Drafts**: Complete Part I drafts ([Chapter 01](../book/ch-01.en.md) · [Chapter 02](../book/ch-02.en.md) · [Chapter 03](../book/ch-03.en.md) · [Chapter 04](../book/ch-04.en.md)) and Memory Demonstration Chapters ([Chapter 19](../book/ch-19.en.md) · [Chapter 20](../book/ch-20.en.md)), all `v0.2.0-draft` open for review; see the full 24-chapter plan in [book/README.en.md](../book/README.en.md)
+- **Book Drafts**: All 24 chapters across six parts are now available as bilingual working drafts (`v0.2.0-draft`, open for review; full index in [book/README.en.md](../book/README.en.md)), including Part I ([Chapter 01](../book/ch-01.en.md) · [Chapter 02](../book/ch-02.en.md) · [Chapter 03](../book/ch-03.en.md) · [Chapter 04](../book/ch-04.en.md)), the Memory Demonstration Chapters ([Chapter 19](../book/ch-19.en.md) · [Chapter 20](../book/ch-20.en.md)), and all chapters through [Chapter 24](../book/ch-24.en.md)
 - **Experiments & Examples**: [Behavioral Verification of Project-Scoped Memory Governance](../experiments/memory-scope.en.md) ([Reproducible Suite & Raw Logs](../experiments/memory-scope/README.en.md)), [Memory Maintenance for Old vs. New Project Decisions](../examples/memory-update/README.md)
 - **Reusable Templates**: [Memory Entry](../templates/memory-entry.md), [Decision Record](../templates/decision-record.md), [Task Context Pack](../templates/context-pack.md)
 - **Co-Creation & License**: [GitHub Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [Contribution Terms](../CONTRIBUTING.md) · [Custom Provisional Learning and Contribution License v0.1](../LICENSE.md) (plain-language overview in [Usage Guide](../docs/USAGE.md); this summary does not replace the formal terms)

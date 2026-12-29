@@ -2,7 +2,7 @@
 
 [中文](README.md) · **English**
 
-> Status: Proposed six-part, 24-chapter outline open for editorial and community review. Currently **20 of 24 chapters** are available as bilingual working drafts (`v0.2.0-draft`, English & Chinese): Parts I through V ([01](ch-01.en.md)–[20](ch-20.en.md)) are complete. Only the final four chapters (Part VI, Ch. 21–24) remain in progress.
+> Status: **All 24 of 24 chapters** across all six parts are now available as bilingual working drafts (`v0.2.0-draft`, English & Chinese, backed by 24 verified primary-source ledgers), open for editorial review, replication, and community feedback.
 
 This book addresses one central question for practitioners and data leaders alike: **How should organizations organize, supply, update, and retire data and its runtime derivatives so AI systems deliver verifiable task performance, controlled risk, and reasonable lifecycle cost?**
 
@@ -61,18 +61,18 @@ Layered memory is studied as an architectural pattern without prescribing a fixe
 
 | Ch. | Proposed Chapter Title | Core Question Addressed | Planned Deliverables |
 | --- | --- | --- | --- |
-| 21 | From Runtime Logs to Improvement Feedback | How do teams trace failures, user feedback, and execution logs back to fixable data defects? | Failure taxonomy, feedback records, root-cause attribution & review workflow |
-| 22 | Continuous Improvement and Change Verification | How do teams prioritize changes, verify net gains fairly, and roll back regressions? | Experiment logs, version comparisons, release & rollback checklists |
-| 23 | Data Updating, Archival, and Retirement | When data or policies expire, how are originals, indexes, caches, memories, and other derivatives handled and verified? | Dependency inventory, retirement runbook, propagation & removal verification plan |
-| 24 | From Individual Practice to Enterprise Rollout | How do organizations prioritize pilots, assign ownership, and embed AI-friendly data management into daily operations? | Phased rollout roadmap, RACI ownership model, maturity self-check, postmortem template |
+| 21 | [From Runtime Logs to Improvement Feedback](ch-21.en.md) *(draft · [中文](ch-21.md))* | How do teams trace failures, user feedback, and execution logs back to fixable data defects? | Failure taxonomy, feedback records, root-cause attribution & review workflow |
+| 22 | [Continuous Improvement and Change Verification](ch-22.en.md) *(draft · [中文](ch-22.md))* | How do teams prioritize changes, verify net gains fairly, and roll back regressions? | Experiment logs, version comparisons, release & rollback checklists |
+| 23 | [Data Updating, Archival, and Retirement](ch-23.en.md) *(draft · [中文](ch-23.md))* | When data or policies expire, how are originals, indexes, caches, memories, and other derivatives handled and verified? | Dependency inventory, retirement runbook, propagation & removal verification plan |
+| 24 | [From Individual Practice to Enterprise Rollout](ch-24.en.md) *(draft · [中文](ch-24.md))* | How do organizations prioritize pilots, assign ownership, and embed AI-friendly data management into daily operations? | Phased rollout roadmap, RACI ownership model, maturity self-check, postmortem template |
 
 Chapter 20 covers day-to-day maintenance of memory entries; Chapter 23 covers cross-system retirement and removal verification across all derivatives. For data already incorporated into model weights, Chapter 23 addresses practical governance boundaries explicitly—deleting source files must never be conflated with model unlearning.
 
 ## Suggested Reading Paths & Feedback
 
-- **Executive / Full Overview**: Start with Part I ([Chapters 01](ch-01.en.md)–[04](ch-04.en.md) and the [Manifesto](../articles/01-manifesto.en.md)), then review Chapter 24.
-- **Enterprise QA & RAG Systems**: Focus on Parts II and IV, paired with [Chapter 04](ch-04.en.md), 21, and 22.
-- **Long-Running Agents**: Focus on Part IV, [Chapters 19](ch-19.en.md)–[20](ch-20.en.md), Part VI, plus [exp-memory-01](../experiments/memory-scope.en.md).
-- **Training & Evaluation Pipelines**: Focus on Parts II and III, paired with [Chapter 04](ch-04.en.md), 22, and 23.
+- **Executive / Full Overview**: Start with Part I ([Chapters 01](ch-01.en.md)–[04](ch-04.en.md) and the [Manifesto](../articles/01-manifesto.en.md)), then review [Chapter 24](ch-24.en.md).
+- **Enterprise QA & RAG Systems**: Focus on Part II ([Ch. 05](ch-05.en.md)–[08](ch-08.en.md)) and Part IV ([Ch. 13](ch-13.en.md)–[16](ch-16.en.md)), paired with [Chapter 04](ch-04.en.md), [21](ch-21.en.md), and [22](ch-22.en.md).
+- **Long-Running Agents**: Focus on Part IV ([Ch. 13](ch-13.en.md)–[16](ch-16.en.md)), Part V ([Ch. 17](ch-17.en.md)–[20](ch-20.en.md)), Part VI ([Ch. 21](ch-21.en.md)–[24](ch-24.en.md)), plus [exp-memory-01](../experiments/memory-scope.en.md).
+- **Training & Evaluation Pipelines**: Focus on Part II ([Ch. 05](ch-05.en.md)–[08](ch-08.en.md)) and Part III ([Ch. 09](ch-09.en.md)–[12](ch-12.en.md)), paired with [Chapter 04](ch-04.en.md), [22](ch-22.en.md), and [23](ch-23.en.md).
 
 Suggestions on chapter ordering, missing enterprise topics, or counterexamples are very welcome in [GitHub Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) or via [Issues](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/issues).

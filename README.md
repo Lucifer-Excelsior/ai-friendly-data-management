@@ -5,8 +5,8 @@
 
 [English](README.en.md) · [全书目录](book/README.md) · [宣言初稿](articles/01-manifesto.md) · [第 01 章](book/ch-01.md) · [参与共创](CONTRIBUTING.md) · [讨论区](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions)
 
-> **v0.2.0-draft（持续撰写与共创中）｜非商业学习与共创许可**  
-> 本仓库现提供六篇二十四章全书规划、写作规范、可复用模板，以及首批 **6 章中英文完整初稿**（[宣言](articles/01-manifesto.md)、第一篇完整四章 [01](book/ch-01.md)–[04](book/ch-04.md)、第五篇记忆示范章 [19](book/ch-19.md)–[20](book/ch-20.md) 与 [exp-memory-01 可复现记忆治理实验](experiments/memory-scope.md)）。其余 18 章将按批次持续推进，文中实测均明确标注范围，不作未经多模型复验的通用性能承诺。
+> **v0.2.0-draft（全书 24 章双语初稿已齐备，待主编审定与共创修订）｜非商业学习与共创许可**  
+> 本仓库现已提供**全书六篇二十四章完整中英文双语初稿**（[全书目录](book/README.md) · [English Outline](book/README.en.md)）、[宣言](articles/01-manifesto.md)、24 份一手来源核查账本（共 119 项核查引用）、可复用模板，以及 [exp-memory-01 可复现记忆治理实验](experiments/memory-scope.md)。全部章节均保持 `draft` 待审状态，文中实测均明确标注范围，不作未经多模型复验的通用性能承诺。
 
 ## 项目目标与适用读者
 
@@ -24,8 +24,8 @@
 | 你的目标 | 推荐入口 | 当前状态 |
 | --- | --- | --- |
 | 把握核心主张与企业布局 | [《AI友好的数据管理：宣言》](articles/01-manifesto.md)（[EN](articles/01-manifesto.en.md) · [连载计划](articles/README.md)） | 初稿待审，未正式发布 |
-| 系统阅读第一篇（定义、原则、框架、评价） | [第 01 章](book/ch-01.md) · [第 02 章](book/ch-02.md) · [第 03 章](book/ch-03.md) · [第 04 章](book/ch-04.md) · [全书目录](book/README.md) | 第一篇 4 章中英文初稿已完成 |
-| 精读智能体记忆示范章 | [第 19 章：记忆分层组织](book/ch-19.md) · [第 20 章：更新、冲突与遗忘](book/ch-20.md) | 示范章中英文初稿已完成 |
+| 系统阅读全书 24 章 | [六篇二十四章全书目录](book/README.md)（[English](book/README.en.md)）· 从 [第 01 章](book/ch-01.md) 起读 | **24 / 24 章中英文初稿已齐备** |
+| 精读智能体记忆与退役重点 | [第 19 章](book/ch-19.md) · [第 20 章](book/ch-20.md) · [第 23 章](book/ch-23.md) · [第 24 章（组织落地）](book/ch-24.md) | 中英文初稿待审 |
 | 复核实验代码与实测数据 | [项目级记忆治理的行为验证](experiments/memory-scope.md)（[可复现套件](experiments/memory-scope/README.md)） | 首轮单模型探索性实测（含原始日志） |
 | 复用标准数据结构模板 | [记忆条目](templates/memory-entry.md) · [决策记录](templates/decision-record.md) · [上下文清单](templates/context-pack.md) | 可改填的设计起点 |
 | 查看静态数据结构对照 | [新旧项目决定的记忆维护](examples/memory-update/README.md) | 虚构教学对照 |

@@ -133,7 +133,7 @@ flowchart LR
 | 6. 评测与反馈 | 评测集、错题归因、用户反馈、对照实验 | 定位数据层根因、验证真实收益并防范退化 | 第一、三、六篇（第 04、12、21—22 章） |
 | 7. 更新与退役 | 原件及索引、缓存、摘要、记忆等全部衍生数据 | 阻止过期或已删信息重新回到活动决策链 | 第六篇（第 23—24 章） |
 
-全书六篇二十四章规划详见 [全书目录](../book/README.md)（目前第一篇第 01—04 章与第五篇记忆示范第 19—20 章已完成中英文初稿，其余章目仍在规划与撰写中）。有了这张七步地图，团队排查线上事故或规划年度建设时，都能一眼锁定问题出在哪个环节。
+全书六篇二十四章均已完成中英文初稿（详见 [全书目录](../book/README.md)，从 [第 01 章](../book/ch-01.md) 至 [第 24 章](../book/ch-24.md)，均待社区审定）。有了这张七步地图，团队排查线上事故或规划年度建设时，都能一眼锁定问题出在哪个环节。
 
 ## 五、如何起步：一线明天能做，CDO 马上能定
 
@@ -211,7 +211,7 @@ AI 友好的数据管理不是给传统数据术语换个新招牌，而是让�
 ### 当前可访问材料与参与方式
 
 - **项目首页**：[README](../README.md)（英文版见 [README.en.md](../README.en.md)）
-- **对应书稿**：第一篇完整初稿（[第 01 章](../book/ch-01.md) · [第 02 章](../book/ch-02.md) · [第 03 章](../book/ch-03.md) · [第 04 章](../book/ch-04.md)）与记忆示范章（[第 19 章](../book/ch-19.md) · [第 20 章](../book/ch-20.md)），均为 `v0.2.0-draft` 待审定；全书 24 章规划见 [book/README.md](../book/README.md)
+- **对应书稿**：全书六篇二十四章均已完成中英文初稿（`v0.2.0-draft`，待审定；完整目录见 [book/README.md](../book/README.md)），包括第一篇基础（[第 01 章](../book/ch-01.md) · [第 02 章](../book/ch-02.md) · [第 03 章](../book/ch-03.md) · [第 04 章](../book/ch-04.md)）、记忆示范章（[第 19 章](../book/ch-19.md) · [第 20 章](../book/ch-20.md)）直至 [第 24 章](../book/ch-24.md)
 - **实验与示例**：[项目级记忆治理的行为验证](../experiments/memory-scope.md)（[可复现套件与原始日志](../experiments/memory-scope/README.md)）、[新旧项目决定的记忆维护](../examples/memory-update/README.md)
 - **可复用模板**：[记忆条目](../templates/memory-entry.md)、[决策记录](../templates/decision-record.md)、[任务上下文清单](../templates/context-pack.md)
 - **共创与许可**：[GitHub Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [贡献规则](../CONTRIBUTING.md) · [自定义临时学习与共创许可 v0.1](../LICENSE.md)（简明说明见 [使用说明](../docs/USAGE.md)，本文介绍不替代正式条款）
