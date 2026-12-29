@@ -8,7 +8,8 @@
 
 - 新增并校准 [《AI友好的数据管理：宣言》初稿](articles/01-manifesto.md) 与 [第 01 章《从任务出发：AI友好的数据管理是什么》初稿](book/ch-01.md)：确立专业、克制、偏实战指导的企业专著文风，兼顾一线员工执行路径（失败归因、任务需求表、最小数据结构与核查清单）与 CDO 顶层治理布局（AI 派生物纳管、分级投入、平台化权限与综合成本核算），并保留 6 列来源核查表与实测边界说明。
 - 新增 [experiments/](experiments/README.md) 目录及 [项目级记忆治理的行为验证](experiments/memory-scope.md)（受 [Discussion #3](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions/3#discussioncomment-20834490) 启发），并配套零依赖可复现实验套件 [experiments/memory-scope/](experiments/memory-scope/README.md)（冻结 10 开发 + 20 测试多项目序列数据集、8 组对照/消融/故障注入实现、在本地 `qwen3.6:35b-a3b` 上完成 1,575 次推理的首轮探索性实测与原始日志归档）。
-- 修订 [写作指南](docs/WRITING_GUIDE.md) 第 1 节与第 4 节，明确面向执行层与 CDO 决策层的专业指导书面语规范，避免机械段首印章、空心包装与口语化修辞。
+- 修订 [写作指南](docs/WRITING_GUIDE.md) 第 1 节与第 4 节，明确面向执行层与 CDO 决策层的专业指导书面语规范，避免机械段首印章、空心包装与口语化修辞；并沉淀为可复用工作区 Skill [`.agents/skills/afdm-book-style/`](.agents/skills/afdm-book-style/SKILL.md) 及自动校验脚本。
+- 新增完整英文审阅版（`v0.2.0-draft`）：[book/README.en.md](book/README.en.md)、[book/ch-01.en.md](book/ch-01.en.md)、[articles/01-manifesto.en.md](articles/01-manifesto.en.md)、[experiments/memory-scope.en.md](experiments/memory-scope.en.md) 与 [experiments/memory-scope/README.en.md](experiments/memory-scope/README.en.md)，打通中英文双向导航并更新 [README.en.md](README.en.md)，便于国际读者与同行审阅反馈。
 - 新增 [第 01 章与宣言首轮来源核查记录](references/ch-01-sources.md)，并统一更新中英文首页、目录与连载映射。
 
 当前尚未完成：主编审定宣言与第 01 章、系统性文献综述、第 19/20 章示范章正文、跨多模型与稠密检索器的复验实验、正式媒体发布。

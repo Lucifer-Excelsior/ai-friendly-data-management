@@ -1,5 +1,7 @@
 # `exp-memory-01` 可复现实验套件
 
+**中文** · [English](README.en.md)
+
 本目录包含 [项目级记忆治理的行为验证](../memory-scope.md) 的零依赖 Python 3 标准库实现、冻结合成数据集与首轮实测归档。
 
 ## 文件说明

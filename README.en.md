@@ -2,15 +2,15 @@
 
 **Engineering, governance, and organizational guidance across the lifecycle of training, inference, and AI agents**
 
-[中文](README.md) · [Book outline](book/README.md) · [Manifesto draft](articles/01-manifesto.md) · [Chapter 1](book/ch-01.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [License](LICENSE.md)
+[中文](README.md) · [Book outline](book/README.en.md) · [Manifesto draft](articles/01-manifesto.en.md) · [Chapter 1](book/ch-01.en.md) · [Experiment](experiments/memory-scope.en.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [License](LICENSE.md)
 
-> **v0.1.0 released / v0.2.0-draft in progress.** This repository hosts a proposed six-part, 24-chapter book outline, editorial guidelines, starter templates, and first-round drafts pending review ([Manifesto](articles/01-manifesto.md), [Chapter 1](book/ch-01.md), and the reproducible [memory-scope experiment](experiments/memory-scope.md)). Remaining chapters are planned, and single-model exploratory findings are not universal performance guarantees.
+> **v0.1.0 released / v0.2.0-draft in progress.** This repository hosts a proposed six-part, 24-chapter book outline, editorial guidelines, starter templates, and first-round drafts open for international review ([Manifesto](articles/01-manifesto.en.md), [Chapter 1](book/ch-01.en.md), and the reproducible [memory-scope experiment](experiments/memory-scope.en.md), available in both English and Chinese). Remaining chapters are planned, and single-model exploratory findings are not universal performance guarantees.
 
 ## Purpose and audience
 
 Across enterprise RAG and agent deployments, accurate source records do not automatically guarantee reliable AI execution. Unpropagated policy revisions, chunked documents stripped of metric scope, cross-project rule leakage, and unpurged vector indexes are recurring failure points.
 
-In our controlled local experiment ([exp-memory-01](experiments/memory-scope.md)), flat vector retrieval (`B1`) actually increased cross-project rule contamination from 35.0% (raw history) to 75.0% on a 35B model under the exact same system prompt; enforcing scope, confirmation, versioning, and lineage-deletion filters prior to retrieval (`G1`) reduced contamination and deletion residuals to 0.0% while cutting total tokens by 33.6% compared to raw history.
+In our controlled local experiment ([exp-memory-01](experiments/memory-scope.en.md)), flat vector retrieval (`B1`) actually increased cross-project rule contamination from 35.0% (raw history) to 75.0% on a 35B model under the exact same system prompt; enforcing scope, confirmation, versioning, and lineage-deletion filters prior to retrieval (`G1`) reduced contamination and deletion residuals to 0.0% while cutting total tokens by 33.6% compared to raw history.
 
 This book is written as a practical guide for two complementary audiences:
 
@@ -26,14 +26,17 @@ This book is written as a practical guide for two complementary audiences:
 5. Agents and layered memory.
 6. Continuous improvement, retirement, and organizational implementation.
 
-See the [full proposed outline](book/README.md). Organizations using off-the-shelf models may skip the training stage; quality, provenance, permissions, versioning, accountability, and cost apply across every active stage.
+See the [full proposed outline](book/README.en.md). Organizations using off-the-shelf models may skip the training stage; quality, provenance, permissions, versioning, accountability, and cost apply across every active stage.
 
 ## Available materials
 
-- [Manifesto draft](articles/01-manifesto.md) and [Chapter 1 draft](book/ch-01.md) (`v0.2.0-draft`, Chinese, pending review).
-- [Memory-scope verification experiment](experiments/memory-scope.md) ([zero-dependency code and raw logs](experiments/memory-scope/README.md), initial single-model exploratory run completed).
+- **Full English & Chinese drafts (`v0.2.0-draft`, open for review)**:
+  - [Book Outline (English)](book/README.en.md) · [中文目录](book/README.md)
+  - [Manifesto (English)](articles/01-manifesto.en.md) · [中文宣言](articles/01-manifesto.md)
+  - [Chapter 1: Start from the Task (English)](book/ch-01.en.md) · [中文第 01 章](book/ch-01.md)
+  - [Memory-Scope Verification Experiment (English)](experiments/memory-scope.en.md) · [中文实验报告](experiments/memory-scope.md) · [Reproducible Code & Logs](experiments/memory-scope/README.en.md)
 - [Initial source verification ledger](references/ch-01-sources.md).
-- Starter templates: [memory entry](templates/memory-entry.md), [decision record](templates/decision-record.md), [context pack](templates/context-pack.md).
+- Starter templates (Chinese; English contributions welcome): [memory entry](templates/memory-entry.md), [decision record](templates/decision-record.md), [context pack](templates/context-pack.md).
 - [Illustrative memory update example](examples/memory-update/README.md).
 - [Editorial guide](docs/WRITING_GUIDE.md), [roadmap](docs/ROADMAP.md), and [serialization plan](articles/README.md).
 

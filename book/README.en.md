@@ -1,0 +1,78 @@
+# Book Outline and Writing Scope
+
+[中文](README.md) · **English**
+
+> Status: Proposed six-part, 24-chapter outline open for editorial and community review. Currently [Chapter 01](ch-01.en.md) is available as a working draft (`v0.2.0-draft`, Chinese & English); the remaining 23 chapters are planned and not yet written.
+
+This book addresses one central question for practitioners and data leaders alike: **How should organizations organize, supply, update, and retire data and its runtime derivatives so AI systems deliver verifiable task performance, controlled risk, and reasonable lifecycle cost?**
+
+The outline serves both frontline practitioners (model developers, AI application engineers, data specialists, product teams) and executive decision-makers (CDOs, CTOs, governance owners). Teams building on off-the-shelf foundation models can skip Part III (training and adaptation) and follow a complete operational path across retrieval, reasoning, agents, memory, and retirement.
+
+## Part I: Definitions, Principles, and Reference Framework
+
+| Ch. | Proposed Chapter Title | Core Question Addressed | Planned Deliverables |
+| --- | --- | --- | --- |
+| 01 | [Start from the Task: What Is AI-Friendly Data Management?](ch-01.en.md) *(draft)* | Who is "friendliness" for, under what task and constraints, and how does it connect to existing governance? | Working definition, conceptual boundaries, task & data requirements sheet, practitioner/CDO rollout guide |
+| 02 | Manifesto and Core Principles | How do value priorities translate into actionable, inspectable engineering and governance rules? | Manifesto draft, principle specs, operating conditions, counterexamples |
+| 03 | Full-Lifecycle Reference Framework | How does data flow across training, inference, and agent loops—and get updated and retired afterward? | Lifecycle reference model, primary data objects, RACI role mapping |
+| 04 | Evaluating AI-Friendliness | How do we jointly measure task quality, latency, total cost, risk, and maintenance burden? | Metric selection method, fair baselines, task-level evaluation scorecard |
+
+## Part II: Data Acquisition, Organization, and Governance
+
+| Ch. | Proposed Chapter Title | Core Question Addressed | Planned Deliverables |
+| --- | --- | --- | --- |
+| 05 | Data Acquisition and Provenance Registration | How do business, public, and human-curated inputs preserve source, usage terms, and applicability? | Provenance registry template, ingestion log, onboarding checklist |
+| 06 | Semantics and Structure for Comprehension and Use | How should entities, relations, terminology, scopes, rules, and exceptions be represented for reliable citation? | Document vs. structured comparisons, semantic spec template, structuring principles |
+| 07 | Multimodal Linking and Alignment | How do text, images, audio, video, and time-series data retain shared identifiers, spatial coordinates, and timestamps? | Multimodal linkage examples, alignment records, quality checks |
+| 08 | Runtime Data Governance | How do quality, permissions, lineage, and versions stay synchronized across source data and derivatives? | Governance checklist, change-impact log, permission & ownership patterns |
+
+## Part III: Training, Adaptation, and Evaluation Data
+
+| Ch. | Proposed Chapter Title | Core Question Addressed | Planned Deliverables |
+| --- | --- | --- | --- |
+| 09 | Data Preparation for Pre-Training and Continued Pre-Training | How do teams govern corpus composition, deduplication, quality filtering, and auditable data recipes? | Corpus recipe spec, filtering/dedup workflow, dataset version log |
+| 10 | Data Design for SFT and Task Adaptation | How are real business workflows turned into stable, inspectable training examples? | Task sample templates, annotation guidelines, positive/negative checks |
+| 11 | Preference, Feedback, and Synthetic Training Data | How do we govern preference criteria and synthesis pipelines so errors and biases are not amplified? | Preference log template, synthesis acceptance record, human review design |
+| 12 | Building and Maintaining Evaluation Datasets | How do we cover real tasks, prevent train/eval leakage, and keep benchmarks valid over time? | Eval set spec, split & contamination checklist, freeze/update rules |
+
+Chapter 12 focuses on building and governing evaluation datasets as assets; Chapter 04 covers general metrics and comparison methodology; Chapter 22 covers rollout validation and regression decisions.
+
+## Part IV: Retrieval, Reasoning, and Context Management
+
+| Ch. | Proposed Chapter Title | Core Question Addressed | Planned Deliverables |
+| --- | --- | --- | --- |
+| 13 | Knowledge Preparation for Retrieval | How do raw materials become searchable, locatable, updatable knowledge units? | Parsing/chunking examples, knowledge-unit schema, source-anchor & update patterns |
+| 14 | Task-Oriented Retrieval and Evidence Supply | How should query formulation, deterministic filtering, ranking, and evidence packaging serve the active task? | Retrieval diagnostic checklist, evidence pack examples, coverage & relevance checks |
+| 15 | Inference Inputs, Outputs, and Data Contracts | How do we specify input semantics, hard constraints, and strict output schemas—and catch conflicts or missing data? | I/O data contracts, structured output examples, validation & exception checklist |
+| 16 | Context Selection, Assembly, and Compression | Within a bounded budget, what belongs in context, in what order, and how should it be updated or compressed? | Context pack checklist, budget allocation patterns, compression fidelity checks |
+
+## Part V: Agents and Layered Memory
+
+| Ch. | Proposed Chapter Title | Core Question Addressed | Planned Deliverables |
+| --- | --- | --- | --- |
+| 17 | Agent Task State and Collaboration Data | How should goals, plans, progress, dependencies, and handoffs be structured for sustained execution? | Task state schema, handoff records, multi-agent boundary & conflict examples |
+| 18 | Tool Calls, Observations, and Execution Logs | How are tool inputs, outputs, side effects, and failures recorded and verified? | Tool data contracts, auditable execution logs, retry & anomaly checklist |
+| 19 | Memory Content and Layered Organization | What merits retention, and how should facts, preferences, events, lessons, and working state be separated? | Memory taxonomy & layering patterns, Markdown/structured schemas, access scoping |
+| 20 | Memory Writing, Updating, Conflict Resolution, and Forgetting | How does new information enter memory, and how are outdated entries superseded, resolved, or removed? | Memory maintenance workflows, superseding records, update & deletion verification cases |
+
+Layered memory is studied as an architectural pattern without prescribing a fixed number of layers or a single storage format. Authority and access rules must always remain separated from ordinary memory content.
+
+## Part VI: Continuous Improvement, Retirement, and Organizational Rollout
+
+| Ch. | Proposed Chapter Title | Core Question Addressed | Planned Deliverables |
+| --- | --- | --- | --- |
+| 21 | From Runtime Logs to Improvement Feedback | How do teams trace failures, user feedback, and execution logs back to fixable data defects? | Failure taxonomy, feedback records, root-cause attribution & review workflow |
+| 22 | Continuous Improvement and Change Verification | How do teams prioritize changes, verify net gains fairly, and roll back regressions? | Experiment logs, version comparisons, release & rollback checklists |
+| 23 | Data Updating, Archival, and Retirement | When data or policies expire, how are originals, indexes, caches, memories, and other derivatives handled and verified? | Dependency inventory, retirement runbook, propagation & removal verification plan |
+| 24 | From Individual Practice to Enterprise Rollout | How do organizations prioritize pilots, assign ownership, and embed AI-friendly data management into daily operations? | Phased rollout roadmap, RACI ownership model, maturity self-check, postmortem template |
+
+Chapter 20 covers day-to-day maintenance of memory entries; Chapter 23 covers cross-system retirement and removal verification across all derivatives. For data already incorporated into model weights, Chapter 23 addresses practical governance boundaries explicitly—deleting source files must never be conflated with model unlearning.
+
+## Suggested Reading Paths & Feedback
+
+- **Executive / Full Overview**: Start with Part I ([Chapter 01](ch-01.en.md) and the [Manifesto](../articles/01-manifesto.en.md)), then review Chapter 24.
+- **Enterprise QA & RAG Systems**: Focus on Parts II and IV, paired with Chapters 04, 21, and 22.
+- **Long-Running Agents**: Focus on Parts IV, V, and VI, plus [exp-memory-01](../experiments/memory-scope.en.md).
+- **Training & Evaluation Pipelines**: Focus on Parts II and III, paired with Chapters 04, 22, and 23.
+
+Suggestions on chapter ordering, missing enterprise topics, or counterexamples are very welcome in [GitHub Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) or via [Issues](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/issues).

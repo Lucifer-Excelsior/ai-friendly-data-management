@@ -22,6 +22,8 @@ sources:
 
 # AI友好的数据管理：宣言
 
+**中文** · [English](01-manifesto.en.md)
+
 > `v0.2.0-draft` · 初稿（依据 [第 01 章](../book/ch-01.md) 整理，待审定；欢迎在 [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) 提出修订建议与实践反例）。
 
 ## 一、为什么引入向量检索与长期记忆后，系统反而更容易出错

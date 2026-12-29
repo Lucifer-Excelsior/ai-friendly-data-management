@@ -19,6 +19,8 @@ sources: []
 
 # 项目级记忆治理的行为验证
 
+**中文** · [English](memory-scope.en.md)
+
 > `exp-memory-01` · `v0.2.0-draft`（首轮单模型探索性实测已完成：本地 `qwen3.6:35b-a3b`，共 1,575 次真实推理，含全部可复现代码与原始 JSONL 日志）。本结果仅适用于本实验的合成英文事件流、单一模型与 TF-IDF 余弦向量检索配置，不可直接外推为跨模型通用指标。  
 > 关联：[第 01 章 1.7 节](../book/ch-01.md) · [可复现代码与日志](memory-scope/README.md) · [记忆条目模板](../templates/memory-entry.md) · [静态更新对照](../examples/memory-update/README.md) · 场景灵感源自 [Discussion #3](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions/3#discussioncomment-20834490)。
 
