@@ -3,7 +3,7 @@ id: article-01
 title: AI友好的数据管理：宣言
 kind: article
 status: reviewed
-version: "1.0.0-draft"
+version: "1.0.0-rc1"
 updated_at: "2026-12-30"
 authors:
   - "Lucifer-Excelsior"
@@ -25,7 +25,7 @@ sources:
 
 **中文** · [English](01-manifesto.en.md)
 
-> `v1.0.0-draft` 主编审定版。本文凝练《AI友好的数据管理》全书六篇二十四章及三份权威附录（[附录 A：术语表](../book/appendix-a-glossary.md) · [附录 B：元数据总契约](../book/appendix-b-metadata-contract.md) · [附录 C：参考文献与标准索引](../book/appendix-c-references.md)）的核心立场，在 GitHub 持续公开维护，尚未在外部媒体账号正式发布。正文所引实测全部来自全书五项可复现配套实验（[AFDM Empirical Suite](../experiments/BENCHMARK_SUITE.md)，累计 **6,597 次**本地双模型推理 / **6,891 条**评测记录 + **42 条**归档 LLM 摘要，覆盖 `qwen3.6:35b-a3b`、`qwen2.5:7b` 与 `bge-m3`），结论限于合成语料与两档本地模型，不构成跨模型通用承诺。欢迎在 [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) 提交跨模型复现与真实反例。
+> `v1.0.0-rc1` 主编审定版。本文凝练《AI友好的数据管理》全书六篇二十四章及三份权威附录（[附录 A：术语表](../book/appendix-a-glossary.md) · [附录 B：元数据总契约](../book/appendix-b-metadata-contract.md) · [附录 C：参考文献与标准索引](../book/appendix-c-references.md)）的核心立场，在 GitHub 持续公开维护，尚未在外部媒体账号正式发布。正文所引实测全部来自全书五项可复现配套实验（[AFDM Empirical Suite](../experiments/BENCHMARK_SUITE.md)，累计 **6,597 次**本地双模型推理 / **6,891 条**评测记录 + **42 条**归档 LLM 摘要，覆盖 `qwen3.6:35b-a3b`、`qwen2.5:7b` 与 `bge-m3`），结论限于合成语料与两档本地模型，不构成跨模型通用承诺。欢迎在 [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) 提交跨模型复现与真实反例。
 
 ## 一、为什么接上向量库和长期记忆后，AI 反而更容易出错
 

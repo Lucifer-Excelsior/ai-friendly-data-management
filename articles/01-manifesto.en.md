@@ -3,7 +3,7 @@ id: article-01
 title: "AI-Friendly Data Management: A Manifesto"
 kind: article
 status: reviewed
-version: "1.0.0-draft"
+version: "1.0.0-rc1"
 updated_at: "2026-12-30"
 authors:
   - "Lucifer-Excelsior"
@@ -25,7 +25,7 @@ sources:
 
 [中文](01-manifesto.md) · **English**
 
-> `v1.0.0-draft` Chief-Editor Reviewed. This manifesto distills the core position of *AI-Friendly Data Management* across all six parts, 24 chapters, and three authoritative appendices ([Appendix A: Core Glossary](../book/appendix-a-glossary.en.md) · [Appendix B: Metadata Contract](../book/appendix-b-metadata-contract.en.md) · [Appendix C: Unified Bibliography & Standards](../book/appendix-c-references.en.md)). It is maintained openly on GitHub and has not yet been published to external media accounts. All empirical figures come from the companion five-experiment suite ([AFDM Empirical Suite](../experiments/BENCHMARK_SUITE.en.md): **6,597** real local inferences / **6,891** archived JSONL evaluation rows + **42** archived online LLM summaries across `qwen3.6:35b-a3b`, `qwen2.5:7b`, and `bge-m3`); findings apply to synthetic corpora and two local Qwen-family models rather than universal cross-model guarantees. Cross-family replications and production counterexamples are welcome in [GitHub Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions).
+> `v1.0.0-rc1` Chief-Editor Reviewed. This manifesto distills the core position of *AI-Friendly Data Management* across all six parts, 24 chapters, and three authoritative appendices ([Appendix A: Core Glossary](../book/appendix-a-glossary.en.md) · [Appendix B: Metadata Contract](../book/appendix-b-metadata-contract.en.md) · [Appendix C: Unified Bibliography & Standards](../book/appendix-c-references.en.md)). It is maintained openly on GitHub and has not yet been published to external media accounts. All empirical figures come from the companion five-experiment suite ([AFDM Empirical Suite](../experiments/BENCHMARK_SUITE.en.md): **6,597** real local inferences / **6,891** archived JSONL evaluation rows + **42** archived online LLM summaries across `qwen3.6:35b-a3b`, `qwen2.5:7b`, and `bge-m3`); findings apply to synthetic corpora and two local Qwen-family models rather than universal cross-model guarantees. Cross-family replications and production counterexamples are welcome in [GitHub Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions).
 
 ## 1. Why Adding a Vector Store and Long-Term Memory Often Causes More Errors
 

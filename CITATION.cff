@@ -4,8 +4,8 @@ title: "AI友好的数据管理 / AI-Friendly Data Management"
 authors:
   - name: "Lucifer-Excelsior"
     website: "https://github.com/Lucifer-Excelsior"
-version: 0.9.0-rc2
-date-released: "2026-12-30"
+version: 1.0.0-rc1
+date-released: "2026-12-31"
 url: "https://github.com/Lucifer-Excelsior/ai-friendly-data-management"
 license-url: "https://github.com/Lucifer-Excelsior/ai-friendly-data-management/blob/main/LICENSE.md"
 keywords:
@@ -19,7 +19,7 @@ preferred-citation:
   authors:
     - name: "Lucifer-Excelsior"
       website: "https://github.com/Lucifer-Excelsior"
-  version: 0.9.0-rc2
+  version: 1.0.0-rc1
   year: 2026
   url: "https://github.com/Lucifer-Excelsior/ai-friendly-data-management"
-  notes: "公开共创书稿 v0.9.0-rc2 发布候选版：全书六篇二十四章、宣言、配套实验总纲与 5 套零依赖双模型可复现实验（累计 6,555 次本地推理 / 6,891 条评测记录）共 62 份中英核心文件全部完成主编审定，并完成 11 组双语章节实证回嵌；v1.0.0 正式版前保留跨模型家族复验、脱敏生产案例增补与临时许可法律审阅。Publicly developed manuscript v0.9.0-rc2 Release Candidate: all 24 chapters, Manifesto, Benchmark Suite Overview, and 5 zero-dependency dual-model reproducible experiments (6,555 local LLM calls / 6,891 archived evaluations; 62 bilingual core documents) Chief-Editor reviewed with empirical backfills across 11 chapter pairs; open for additional model-family replications, desensitized field cases, and legal review of LICENSE.md ahead of v1.0.0."
+  notes: "公开共创书稿 v1.0.0-rc1 出版审定候选版：全书六篇二十四章、宣言、附录 A/B/C（含 GB/T 7714-2015 统一文献索引）、配套实验总纲与 5 套零依赖双模型可复现实验（累计 6,597 次本地推理 / 6,891 条评测记录 + 42 条在线摘要归档）共 68 份中英核心文件全部完成审定，配套 18 套 v1.0 模板（含 JSON Schema Draft 2020-12）与 26 段实机验证工程代码，彻底清退未审读付费 ISO 标准。Publicly developed manuscript v1.0.0-rc1 Pre-Publication Release Candidate: all 24 chapters, Manifesto, Appendices A/B/C (unified GB/T 7714-2015 bibliography), Benchmark Suite Overview, and 5 zero-dependency dual-model reproducible benchmarks (6,597 local LLM calls / 6,891 archived JSONL rows + 42 archived LLM summaries; 68 bilingual core documents) reviewed, with 18 v1.0 operational templates, 26 verified code listings, and zero unread paywalled ISO references."
