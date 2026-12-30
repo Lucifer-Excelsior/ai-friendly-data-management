@@ -3,7 +3,7 @@ id: exp-context-04-en
 title: "Context Positioning, Five-Slot Budgeting, and Fidelity Compression Verification"
 kind: experiment
 status: reviewed
-version: "0.9.0-rc1"
+version: "0.9.0-rc2"
 updated_at: "2026-12-30"
 authors:
   - "Lucifer-Excelsior"
@@ -20,7 +20,7 @@ sources: []
 
 [中文](context-budget.md) · **English**
 
-> `exp-context-04` · **v0.9.0-rc1 Chief-Editor Reviewed** (420 dual-model local inference calls and raw logs verified and archived). Runs executed locally on `qwen3.6:35b-a3b` and `qwen2.5:7b`, with zero-dependency Python 3 standard-library code and per-call raw JSONL traces archived. Results apply strictly to this synthetic Chinese multi-document corpus, two local Qwen-family models, and unconstrained JSON decoding; do not extrapolate them as universal benchmarks across model families or production corpora.  
+> `exp-context-04` · **v0.9.0-rc2 Chief-Editor Reviewed** (420 dual-model local inference calls and raw logs verified and archived). Runs executed locally on `qwen3.6:35b-a3b` and `qwen2.5:7b`, with zero-dependency Python 3 standard-library code and per-call raw JSONL traces archived. Results apply strictly to this synthetic Chinese multi-document corpus, two local Qwen-family models, and unconstrained JSON decoding; do not extrapolate them as universal benchmarks across model families or production corpora.  
 > Related: [Chapter 01](../book/ch-01.en.md) · [Chapter 04](../book/ch-04.en.md) · [Chapter 16](../book/ch-16.en.md) · [Reproducible Suite & Logs](context-budget/README.en.md) · [Task Context Pack Template](../templates/context-pack.en.md) · [Empirical Suite Overview](BENCHMARK_SUITE.en.md)
 
 ## 1. Research Question and Falsifiable Hypotheses

@@ -3,7 +3,7 @@ id: exp-memory-01
 title: 项目级记忆治理的行为验证
 kind: experiment
 status: reviewed
-version: "0.9.0-rc1"
+version: "0.9.0-rc2"
 updated_at: "2026-12-30"
 authors:
   - "Lucifer-Excelsior"

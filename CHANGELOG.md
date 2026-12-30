@@ -2,9 +2,9 @@
 
 本文件记录内容与协作规则的重要变化。版本号描述项目整理阶段，不代表全部方法已经验证。
 
-## Unreleased (Post-v0.9.0-rc1 Companion Empirical Suite) — 2026-12-30
+## 0.9.0-rc2 — 2026-12-30
 
-全书配套零依赖可复现实验套件（**AFDM Empirical Suite**）已全量落定并审定。全套累计归档 **5 套实验、6,555 次真实本地推理 / 6,891 条评测记录**。测试覆盖 `qwen3.6:35b-a3b`、`qwen2.5:7b` 与 `bge-m3`。全书审定核心文稿扩充至 **62 份中英双语文件**：
+全书配套零依赖可复现实验套件（**AFDM Empirical Suite**）全量落定并通过主编审定，同步完成全书核心章节双模型实证回嵌。全套累计归档 **5 套实验、6,555 次真实本地推理 / 6,891 条评测记录**（覆盖 `qwen3.6:35b-a3b`、`qwen2.5:7b` 与 `bge-m3`），全库已审定核心文稿扩充至 **62 份中英双语文件**：
 
 - **总纲与五项实验审定（62 份 `reviewed`）**：[BENCHMARK\_SUITE.md](experiments/BENCHMARK_SUITE.md)（[EN](experiments/BENCHMARK_SUITE.en.md)）已升为审定。`exp-rag-02`、`exp-contract-03`、`exp-context-04` 与 `exp-eval-05` 亦全部升为 `reviewed`。连同 24 章正文、宣言与 `exp-memory-01`，全库审定核心文稿达 **62 份**（24 章 + 宣言 + 总纲 + 5 项实验 × 双语）。
 - **11 组双语章节全量实证回填与入口同步**：全套 5 项实验数据已回填至 11 组中英章节。涵盖 [第 04](book/ch-04.md)、[06](book/ch-06.md)、[12](book/ch-12.md)、[13](book/ch-13.md)–[16](book/ch-16.md)、[18](book/ch-18.md)–[20](book/ch-20.md) 与 [22 章](book/ch-22.md)（含全部 `.en.md`）。同时同步更新 [README.md](README.md)、[README.en.md](README.en.md) 与 [experiments/README.md](experiments/README.md) 入口。
@@ -14,6 +14,8 @@
 - **新增 [`exp-contract-03`](experiments/io-contract-security.md)（[EN](experiments/io-contract-security.en.md)）**：60 例中文工单（含 15 例五类间接注入）× 四级防线 × 双模型（240 次推理 / 480 组）。代码门禁把 7B 合法弃权从 `0.0%` 抬至 `66.7%` 且伪造引用归零，并如实披露强提示词下 `ASR = 0.0%` 与 `+47%–56%` 信封税。
 - **新增 [`exp-context-04`](experiments/context-budget.md)（[EN](experiments/context-budget.en.md)）**：7 行业 42 组 5K/10K 噪音任务 × 5 组策略 × 双模型（420 次调用）。`G1` 在 35B 达 `95.2%`（token `-85.7%`），在 7B 达 `92.9%`（token `-86.5%`）反超中部堆砌 35B（`88.1%`）。截断与失真摘要双双崩至 `0.0%–9.5%`。
 - **新增 [`exp-eval-05`](experiments/eval-gate-leakage.md)（[EN](experiments/eval-gate-leakage.en.md)）**：8 集群 64 KU 48 冻结任务 × 6 组 × 双模型（480 次推理 / 576 条评测）。全套归档至此达 **5 项实验 / 6,555 次本地推理**。`E2` 泄漏下金丝雀与 6-gram 均为 `0.0%`、`bge-m3` 仅 `66.7%`，`split_lock_group` 达 `100.0%`。AFDM 门禁先行在双模型均获 **5/5**（纯均分误放行 4/5 仅 **1/5**）。`C2` 达 `95.8%` / `91.7%`、零泄漏且较 `C1` 省约 `29%` token，`7B + C2` 反超 `35B + C1`（`87.5%`）。
+
+距离 `v1.0.0` 正式版仍保留以下诚实待办：跨非 Qwen 模型家族（如 Llama、DeepSeek、Mistral 或商用闭源 API）独立复验、更多真实脱敏生产案例、外部媒体账号正式连载发布，以及 [LICENSE.md](LICENSE.md) 的专业法律审阅。
 
 ## 0.9.0-rc1 — 2026-12-30
 

@@ -3,7 +3,7 @@ id: exp-context-04
 title: 上下文位置效应、5 槽预算与保真压缩验证
 kind: experiment
 status: reviewed
-version: "0.9.0-rc1"
+version: "0.9.0-rc2"
 updated_at: "2026-12-30"
 authors:
   - "Lucifer-Excelsior"
@@ -20,7 +20,7 @@ sources: []
 
 **中文** · [English](context-budget.en.md)
 
-> `exp-context-04` · **v0.9.0-rc1 主编审定版**（双模型 420 次本地真实推理与原始日志已归档核验）。实验在本地 `qwen3.6:35b-a3b` 与 `qwen2.5:7b` 上运行，公开全部零依赖 Python 3 标准库脚本与逐条 JSONL 日志。本结果仅适用于当前合成中文多文档任务、两档 Qwen 本地模型及无受限解码设置，不可外推为所有模型家族或真实生产语料的通用表现。  
+> `exp-context-04` · **v0.9.0-rc2 主编审定版**（双模型 420 次本地真实推理与原始日志已归档核验）。实验在本地 `qwen3.6:35b-a3b` 与 `qwen2.5:7b` 上运行，公开全部零依赖 Python 3 标准库脚本与逐条 JSONL 日志。本结果仅适用于当前合成中文多文档任务、两档 Qwen 本地模型及无受限解码设置，不可外推为所有模型家族或真实生产语料的通用表现。  
 > 关联：[第 01 章](../book/ch-01.md) · [第 04 章](../book/ch-04.md) · [第 16 章](../book/ch-16.md) · [可复现套件与日志](context-budget/README.md) · [任务上下文清单模板](../templates/context-pack.md) · [全书实验总纲](BENCHMARK_SUITE.md)
 
 ## 1. 研究问题与可证伪假设

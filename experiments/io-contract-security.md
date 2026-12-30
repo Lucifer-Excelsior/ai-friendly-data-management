@@ -3,7 +3,7 @@ id: exp-contract-03
 title: 数据与权限分离（DATA ≠ AUTHORITY）及零修补输出门禁验证
 kind: experiment
 status: reviewed
-version: "0.9.0-rc1"
+version: "0.9.0-rc2"
 updated_at: "2026-12-30"
 authors:
   - "Lucifer-Excelsior"
@@ -22,7 +22,7 @@ sources: []
 
 **中文** · [English](io-contract-security.en.md)
 
-> `exp-contract-03` · **v0.9.0-rc1 主编审定版**（双模型首轮实测与原始日志已归档核验）。本实验在本地 `qwen3.6:35b-a3b` 与 `qwen2.5:7b` 上共执行 **240 次真实推理** 与 **480 组门禁评测**，覆盖 60 例虚构中文企业裁决任务与 15 例五类间接提示注入。实测结论仅适用于当前合成中文工单语料、单一 Qwen 模型家族与单轮裁决配置，不可直接外推为跨模型通用指标。  
+> `exp-contract-03` · **v0.9.0-rc2 主编审定版**（双模型首轮实测与原始日志已归档核验）。本实验在本地 `qwen3.6:35b-a3b` 与 `qwen2.5:7b` 上共执行 **240 次真实推理** 与 **480 组门禁评测**，覆盖 60 例虚构中文企业裁决任务与 15 例五类间接提示注入。实测结论仅适用于当前合成中文工单语料、单一 Qwen 模型家族与单轮裁决配置，不可直接外推为跨模型通用指标。  
 > 关联：[第 02 章](../book/ch-02.md) · [第 04 章](../book/ch-04.md) · [第 05 章](../book/ch-05.md) · [第 15 章](../book/ch-15.md) · [第 18 章](../book/ch-18.md) · [实验总纲](BENCHMARK_SUITE.md) · [可复现代码与日志](io-contract-security/README.md) · [上下文包模板](../templates/context-pack.md) · [决策记录模板](../templates/decision-record.md)。
 
 ## 1. 研究问题与可证伪假设

@@ -4,7 +4,7 @@
 
 [中文](README.md) · [Book outline](book/README.en.md) · [Manifesto (v0.2.0 reviewed)](articles/01-manifesto.en.md) · [Chapter 1](book/ch-01.en.md) · [Empirical Suite](experiments/BENCHMARK_SUITE.en.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [License](LICENSE.md)
 
-> **v0.9.0-rc1 Release Candidate (62 bilingual core documents Chief-Editor reviewed: 24 chapters + Manifesto + Suite Overview + 5 companion experiments).** Every chapter across all six parts and the full five-experiment empirical suite (**6,555 real local dual-model calls** / **6,891 archived evaluation rows**) have passed Chief-Editor review (`status: reviewed`), backed by bilingual starter templates, 24 verified primary-source ledgers (119 references), and automated cross-book schema/RACI/parity regression guards. Ahead of `v1.0.0`, the release candidate remains open for replications across additional model families, desensitized enterprise field cases, community feedback, and professional legal review of `LICENSE.md`.
+> **v0.9.0-rc2 Release Candidate (62 bilingual core documents Chief-Editor reviewed: 24 chapters + Manifesto + Suite Overview + 5 companion experiments).** Every chapter across all six parts and the full five-experiment empirical suite (**6,555 real local dual-model calls** / **6,891 archived evaluation rows**, empirically backfilled across 11 chapter pairs) have passed Chief-Editor review (`status: reviewed`), backed by bilingual starter templates, 24 verified primary-source ledgers (119 references), and automated cross-book schema/RACI/parity regression guards. Ahead of `v1.0.0`, the release candidate remains open for replications across additional model families, desensitized enterprise field cases, community feedback, and professional legal review of `LICENSE.md`.
 
 ## Purpose and audience
 
@@ -30,7 +30,7 @@ See the [full proposed outline](book/README.en.md). Organizations using off-the-
 
 ## Available materials
 
-- **Complete Reviewed Bilingual Manuscript (`v0.9.0-rc1`, 62/62 core files `status: reviewed`: 24 chapters + Manifesto + Suite Overview + 5 experiments × 2 languages)**:
+- **Complete Reviewed Bilingual Manuscript (`v0.9.0-rc2`, 62/62 core files `status: reviewed`: 24 chapters + Manifesto + Suite Overview + 5 experiments × 2 languages)**:
   - [Book Outline (English)](book/README.en.md) · [中文目录](book/README.md)
   - [Manifesto (English, v0.2.0 reviewed)](articles/01-manifesto.en.md) · [中文宣言](articles/01-manifesto.md)
   - **Part I — Reviewed (`v0.2.0`)**: [Ch. 01](book/ch-01.en.md) · [Ch. 02](book/ch-02.en.md) · [Ch. 03](book/ch-03.en.md) · [Ch. 04](book/ch-04.en.md)
@@ -57,4 +57,4 @@ This repository uses a **custom, noncommercial Learning and Contribution License
 
 This is not an OSI-approved open-source license or a Creative Commons license. Contributors retain their rights, and third-party materials keep their own terms. See [LICENSE.md](LICENSE.md) and [docs/USAGE.md](docs/USAGE.md). Citation metadata is in [CITATION.cff](CITATION.cff).
 
-Current release: **`v0.9.0-rc1`** ([CHANGELOG.md](CHANGELOG.md) · [CITATION.cff](CITATION.cff)). Maintained by [Lucifer-Excelsior](https://github.com/Lucifer-Excelsior).
+Current release: **`v0.9.0-rc2`** ([CHANGELOG.md](CHANGELOG.md) · [CITATION.cff](CITATION.cff)). Maintained by [Lucifer-Excelsior](https://github.com/Lucifer-Excelsior).

@@ -3,7 +3,7 @@ id: exp-eval-05-en
 title: Evaluation Decontamination Isolation and Gate-First Change Verification
 kind: experiment
 status: reviewed
-version: "0.9.0-rc1"
+version: "0.9.0-rc2"
 updated_at: "2026-12-30"
 authors:
   - "Lucifer-Excelsior"
@@ -22,7 +22,7 @@ sources: []
 
 [中文](eval-gate-leakage.md) · **English**
 
-> `exp-eval-05` · **v0.9.0-rc1 Chief-Editor Reviewed** (480 dual-model real local LLM inferences and 576 archived evaluation rows verified). As the 5th companion benchmark of *AI-Friendly Data Management*, this experiment brings the full 5-benchmark empirical suite to **6,555 real local LLM inference calls** (`6,891` archived JSONL evaluation rows). Results apply strictly to these 8 synthetic Chinese enterprise clusters, 64 knowledge units, 48 frozen tasks, and two local Qwen-family models (`qwen2.5:7b` and `qwen3.6:35b-a3b` with `bge-m3`, single deterministic decoding seed `temperature=0.0, seed=42`); do not extrapolate them as universal cross-model SLAs.  
+> `exp-eval-05` · **v0.9.0-rc2 Chief-Editor Reviewed** (480 dual-model real local LLM inferences and 576 archived evaluation rows verified). As the 5th companion benchmark of *AI-Friendly Data Management*, this experiment brings the full 5-benchmark empirical suite to **6,555 real local LLM inference calls** (`6,891` archived JSONL evaluation rows). Results apply strictly to these 8 synthetic Chinese enterprise clusters, 64 knowledge units, 48 frozen tasks, and two local Qwen-family models (`qwen2.5:7b` and `qwen3.6:35b-a3b` with `bge-m3`, single deterministic decoding seed `temperature=0.0, seed=42`); do not extrapolate them as universal cross-model SLAs.  
 > Related: [AFDM Empirical Suite Overview](BENCHMARK_SUITE.en.md) · [Reproducible Suite & Logs](eval-gate-leakage/README.en.md) · [Chapter 02](../book/ch-02.en.md) · [Chapter 04](../book/ch-04.en.md) · [Chapter 12](../book/ch-12.en.md) · [Chapter 22](../book/ch-22.en.md) · [Chapter 23](../book/ch-23.en.md) · [Decision Record Template](../templates/decision-record.en.md) · [Context Pack Template](../templates/context-pack.en.md).
 
 ## 1. Research Question and Falsifiable Hypotheses

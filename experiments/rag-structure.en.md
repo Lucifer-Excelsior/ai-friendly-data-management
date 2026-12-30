@@ -3,7 +3,7 @@ id: exp-rag-02-en
 title: Chinese Semantic Structure, Exception Binding, and Pre-Filtered Hybrid RAG Verification
 kind: experiment
 status: reviewed
-version: "0.9.0-rc1"
+version: "0.9.0-rc2"
 updated_at: "2026-12-30"
 authors:
   - "Lucifer-Excelsior"
@@ -23,7 +23,7 @@ sources: []
 
 [中文](rag-structure.md) · **English**
 
-> `exp-rag-02` · **v0.9.0-rc1 Chief-Editor Reviewed** (480 dual-model local inferences and raw logs verified and archived). We executed **480 real local inferences** across `qwen3.6:35b-a3b` and `qwen2.5:7b` with `bge-m3` dense retrieval, archiving zero-dependency code and raw JSONL traces. Results apply strictly to these 6 synthetic Chinese enterprise handbooks, 48 frozen test queries, and two Qwen-family local models; do not generalize them as universal cross-model guarantees.  
+> `exp-rag-02` · **v0.9.0-rc2 Chief-Editor Reviewed** (480 dual-model local inferences and raw logs verified and archived). We executed **480 real local inferences** across `qwen3.6:35b-a3b` and `qwen2.5:7b` with `bge-m3` dense retrieval, archiving zero-dependency code and raw JSONL traces. Results apply strictly to these 6 synthetic Chinese enterprise handbooks, 48 frozen test queries, and two Qwen-family local models; do not generalize them as universal cross-model guarantees.  
 > Related: [AFDM Empirical Suite Overview](BENCHMARK_SUITE.en.md) · [Reproducible Suite & Logs](rag-structure/README.en.md) · [Chapter 04](../book/ch-04.en.md) · [Chapter 06](../book/ch-06.en.md) · [Chapter 08](../book/ch-08.en.md) · [Chapter 13](../book/ch-13.en.md) · [Chapter 14](../book/ch-14.en.md) · [Chapter 15](../book/ch-15.en.md) · [Context Pack Template](../templates/context-pack.en.md).
 
 ## 1. Research Question and Falsifiable Hypotheses

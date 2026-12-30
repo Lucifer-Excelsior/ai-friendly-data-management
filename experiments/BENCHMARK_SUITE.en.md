@@ -3,7 +3,7 @@ id: exp-suite-overview-en
 title: AFDM Companion Empirical Benchmark Suite Overview
 kind: experiment
 status: reviewed
-version: "0.9.0-rc1"
+version: "0.9.0-rc2"
 updated_at: "2026-12-30"
 authors:
   - "Lucifer-Excelsior"
@@ -34,7 +34,7 @@ sources: []
 
 [中文](BENCHMARK_SUITE.md) · **English**
 
-> Status: **`v0.9.0-rc1` Chief-Editor Reviewed**. First full dual-model empirical sweep completed with raw logs archived (**6,555 real local LLM calls** / **6,891 archived evaluation rows** across `qwen3.6:35b-a3b`, `qwen2.5:7b`, and `bge-m3` multilingual dense embeddings; all five experiment reports and this overview have passed Chief-Editor review). Every benchmark runs on **Python 3 standard library only (zero third-party dependencies)** and follows [Writing Guide §6](../docs/WRITING_GUIDE.md) and [Chapter 04](../book/ch-04.en.md) anti-strawman gates: locked identical models, system prompts, zero-repair parsers, SHA-256 frozen datasets, 2,000-resample cluster-bootstrapped 95% CIs, and archived raw JSONL logs.
+> Status: **`v0.9.0-rc2` Chief-Editor Reviewed**. First full dual-model empirical sweep completed with raw logs archived (**6,555 real local LLM calls** / **6,891 archived evaluation rows** across `qwen3.6:35b-a3b`, `qwen2.5:7b`, and `bge-m3` multilingual dense embeddings; all five experiment reports and this overview have passed Chief-Editor review). Every benchmark runs on **Python 3 standard library only (zero third-party dependencies)** and follows [Writing Guide §6](../docs/WRITING_GUIDE.md) and [Chapter 04](../book/ch-04.en.md) anti-strawman gates: locked identical models, system prompts, zero-repair parsers, SHA-256 frozen datasets, 2,000-resample cluster-bootstrapped 95% CIs, and archived raw JSONL logs.
 
 ## 1. Suite-Wide Measured Summary (6,555 Real Local Inferences)
 

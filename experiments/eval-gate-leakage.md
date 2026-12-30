@@ -3,7 +3,7 @@ id: exp-eval-05
 title: 评测防污染隔离与“门禁先行”变更验证
 kind: experiment
 status: reviewed
-version: "0.9.0-rc1"
+version: "0.9.0-rc2"
 updated_at: "2026-12-30"
 authors:
   - "Lucifer-Excelsior"
@@ -22,7 +22,7 @@ sources: []
 
 **中文** · [English](eval-gate-leakage.en.md)
 
-> `exp-eval-05` · **v0.9.0-rc1 主编审定版**（双模型 480 次本地真实推理与 576 条归档评测日志已完成核验）。本实验作为《AI友好的数据管理》第 5 套配套实验，将全书 5 套实证套件累计规模推进至 **6,555 次本地真实推理调用**（含 `6,891` 条归档 JSONL 评测行）。结果仅适用于当前 8 个合成中文企业集群、64 条知识单元、48 题冻结评测集与 Qwen 系列双档本地模型（`qwen2.5:7b`、`qwen3.6:35b-a3b` 配合 `bge-m3`，单次确定性解码 `temperature=0.0, seed=42`），不可外推为通用跨模型 SLA 承诺。  
+> `exp-eval-05` · **v0.9.0-rc2 主编审定版**（双模型 480 次本地真实推理与 576 条归档评测日志已完成核验）。本实验作为《AI友好的数据管理》第 5 套配套实验，将全书 5 套实证套件累计规模推进至 **6,555 次本地真实推理调用**（含 `6,891` 条归档 JSONL 评测行）。结果仅适用于当前 8 个合成中文企业集群、64 条知识单元、48 题冻结评测集与 Qwen 系列双档本地模型（`qwen2.5:7b`、`qwen3.6:35b-a3b` 配合 `bge-m3`，单次确定性解码 `temperature=0.0, seed=42`），不可外推为通用跨模型 SLA 承诺。  
 > 关联：[全书配套实验总纲](BENCHMARK_SUITE.md) · [可复现套件与日志](eval-gate-leakage/README.md) · [第 02 章](../book/ch-02.md) · [第 04 章](../book/ch-04.md) · [第 12 章](../book/ch-12.md) · [第 22 章](../book/ch-22.md) · [第 23 章](../book/ch-23.md) · [决策记录模板](../templates/decision-record.md) · [上下文清单模板](../templates/context-pack.md)。
 
 ## 1. 实验目标与可证伪假设

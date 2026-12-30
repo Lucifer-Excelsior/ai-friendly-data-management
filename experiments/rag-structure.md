@@ -3,7 +3,7 @@ id: exp-rag-02
 title: 中文语义结构、例外表与检索前硬过滤混合 RAG 验证
 kind: experiment
 status: reviewed
-version: "0.9.0-rc1"
+version: "0.9.0-rc2"
 updated_at: "2026-12-30"
 authors:
   - "Lucifer-Excelsior"
@@ -23,7 +23,7 @@ sources: []
 
 **中文** · [English](rag-structure.en.md)
 
-> `exp-rag-02` · **v0.9.0-rc1 主编审定版**（双模型 480 次首轮实测与原始日志已归档核验）。本实验在本地 `qwen3.6:35b-a3b` 与 `qwen2.5:7b` 上配合 `bge-m3` 稠密向量检索完成 **480 次真实推理**，公开零依赖代码与全部原始 JSONL 日志。结果仅适用于当前 6 份合成中文企业手册、48 题测试集与 Qwen 系列双档本地模型，不可外推为通用跨模型承诺。  
+> `exp-rag-02` · **v0.9.0-rc2 主编审定版**（双模型 480 次首轮实测与原始日志已归档核验）。本实验在本地 `qwen3.6:35b-a3b` 与 `qwen2.5:7b` 上配合 `bge-m3` 稠密向量检索完成 **480 次真实推理**，公开零依赖代码与全部原始 JSONL 日志。结果仅适用于当前 6 份合成中文企业手册、48 题测试集与 Qwen 系列双档本地模型，不可外推为通用跨模型承诺。  
 > 关联：[全书配套实验总纲](BENCHMARK_SUITE.md) · [可复现套件与日志](rag-structure/README.md) · [第 04 章](../book/ch-04.md) · [第 06 章](../book/ch-06.md) · [第 08 章](../book/ch-08.md) · [第 13 章](../book/ch-13.md) · [第 14 章](../book/ch-14.md) · [第 15 章](../book/ch-15.md) · [上下文清单模板](../templates/context-pack.md)。
 
 ## 1. 实验目标与可证伪假设

@@ -2,7 +2,7 @@
 
 [中文](README.md) · **English**
 
-> Status: **`v0.9.0-rc1` Release Candidate.** **All 24 of 24 chapters across all six parts** (52 bilingual core documents including the Manifesto and `exp-memory-01`) have passed Chief-Editor review (`status: reviewed`), backed by 24 verified primary-source ledgers and bilingual starter templates. Open for community review, cross-model replication, and license legal review ahead of `v1.0.0`.
+> Status: **`v0.9.0-rc2` Release Candidate.** **All 24 of 24 chapters across all six parts**, together with the Manifesto, Benchmark Suite Overview, and 5 dual-model reproducible experiments (**62 bilingual core documents**, 6,555 real local LLM calls backfilled across 11 chapter pairs), have passed Chief-Editor review (`status: reviewed`), backed by 24 verified primary-source ledgers and bilingual starter templates. Open for additional model-family replications, community review, and license legal review ahead of `v1.0.0`.
 
 This book addresses one central question for practitioners and data leaders alike: **How should organizations organize, supply, update, and retire data and its runtime derivatives so AI systems deliver verifiable task performance, controlled risk, and reasonable lifecycle cost?**
 

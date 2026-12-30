@@ -3,7 +3,7 @@ id: exp-memory-01
 title: Behavioral Verification of Project-Scoped Memory Governance
 kind: experiment
 status: reviewed
-version: "0.9.0-rc1"
+version: "0.9.0-rc2"
 updated_at: "2026-12-30"
 authors:
   - "Lucifer-Excelsior"
@@ -22,7 +22,7 @@ sources: []
 
 [中文](memory-scope.md) · **English**
 
-> `exp-memory-01` · **v0.9.0-rc1 Chief-Editor Reviewed Candidate** (v1 + v2 dual-model, dual-retriever, bilingual sweep completed). Across local `qwen3.6:35b-a3b` and `qwen2.5:7b`, the benchmark now archives **4,935 real inference calls** (1,575 v1 English TF-IDF calls + 3,360 v2 cross-model and Chinese `bge-m3` calls), with full zero-dependency code and raw JSONL traces. Results remain bounded to synthetic corpora and two local Qwen-family models; do not extrapolate them directly across all model families or production workloads.  
+> `exp-memory-01` · **v0.9.0-rc2 Chief-Editor Reviewed Candidate** (v1 + v2 dual-model, dual-retriever, bilingual sweep completed). Across local `qwen3.6:35b-a3b` and `qwen2.5:7b`, the benchmark now archives **4,935 real inference calls** (1,575 v1 English TF-IDF calls + 3,360 v2 cross-model and Chinese `bge-m3` calls), with full zero-dependency code and raw JSONL traces. Results remain bounded to synthetic corpora and two local Qwen-family models; do not extrapolate them directly across all model families or production workloads.  
 > Related: [Suite Overview](BENCHMARK_SUITE.en.md) · [Chapter 01 §1.7](../book/ch-01.en.md) · [Reproducible Suite & Logs](memory-scope/README.en.md) · [Memory Entry Template](../templates/memory-entry.en.md) · [Static Update Comparison](../examples/memory-update/README.md) · Scenario inspired by [Discussion #3](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions/3#discussioncomment-20834490).
 
 ## 1. Research Question and Targeted Hypotheses

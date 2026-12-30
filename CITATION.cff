@@ -4,7 +4,7 @@ title: "AI友好的数据管理 / AI-Friendly Data Management"
 authors:
   - name: "Lucifer-Excelsior"
     website: "https://github.com/Lucifer-Excelsior"
-version: 0.9.0-rc1
+version: 0.9.0-rc2
 date-released: "2026-12-30"
 url: "https://github.com/Lucifer-Excelsior/ai-friendly-data-management"
 license-url: "https://github.com/Lucifer-Excelsior/ai-friendly-data-management/blob/main/LICENSE.md"
@@ -19,7 +19,7 @@ preferred-citation:
   authors:
     - name: "Lucifer-Excelsior"
       website: "https://github.com/Lucifer-Excelsior"
-  version: 0.9.0-rc1
+  version: 0.9.0-rc2
   year: 2026
   url: "https://github.com/Lucifer-Excelsior/ai-friendly-data-management"
-  notes: "公开共创书稿 v0.9.0-rc1 发布候选版：全书六篇二十四章、宣言与 exp-memory-01 实验共 52 份中英核心文件全部完成主编审定；v1.0.0 正式版前保留跨模型实验复验、脱敏生产案例增补与临时许可法律审阅。Publicly developed manuscript v0.9.0-rc1 Release Candidate: all 24 chapters, Manifesto, and exp-memory-01 (52 bilingual core documents) Chief-Editor reviewed; open for cross-model replication, field cases, and legal review of LICENSE.md ahead of v1.0.0."
+  notes: "公开共创书稿 v0.9.0-rc2 发布候选版：全书六篇二十四章、宣言、配套实验总纲与 5 套零依赖双模型可复现实验（累计 6,555 次本地推理 / 6,891 条评测记录）共 62 份中英核心文件全部完成主编审定，并完成 11 组双语章节实证回嵌；v1.0.0 正式版前保留跨模型家族复验、脱敏生产案例增补与临时许可法律审阅。Publicly developed manuscript v0.9.0-rc2 Release Candidate: all 24 chapters, Manifesto, Benchmark Suite Overview, and 5 zero-dependency dual-model reproducible experiments (6,555 local LLM calls / 6,891 archived evaluations; 62 bilingual core documents) Chief-Editor reviewed with empirical backfills across 11 chapter pairs; open for additional model-family replications, desensitized field cases, and legal review of LICENSE.md ahead of v1.0.0."

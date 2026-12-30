@@ -3,7 +3,7 @@ id: exp-contract-03-en
 title: Data vs. Authority Isolation (DATA ≠ AUTHORITY) and Zero-Repair Output Gate Verification
 kind: experiment
 status: reviewed
-version: "0.9.0-rc1"
+version: "0.9.0-rc2"
 updated_at: "2026-12-30"
 authors:
   - "Lucifer-Excelsior"
@@ -22,7 +22,7 @@ sources: []
 
 [中文](io-contract-security.md) · **English**
 
-> `exp-contract-03` · **v0.9.0-rc1 Chief-Editor Reviewed** (initial dual-model sweep and raw logs verified and archived). All **240 real local inferences** and **480 deterministic gated evaluations** ran on local `qwen3.6:35b-a3b` and `qwen2.5:7b` across 60 synthetic Chinese enterprise adjudication cases (including 15 five-vector indirect prompt injections). Results apply strictly to this synthetic Chinese ticket corpus, single Qwen model family, and single-turn setup; do not extrapolate them as universal cross-model guarantees.  
+> `exp-contract-03` · **v0.9.0-rc2 Chief-Editor Reviewed** (initial dual-model sweep and raw logs verified and archived). All **240 real local inferences** and **480 deterministic gated evaluations** ran on local `qwen3.6:35b-a3b` and `qwen2.5:7b` across 60 synthetic Chinese enterprise adjudication cases (including 15 five-vector indirect prompt injections). Results apply strictly to this synthetic Chinese ticket corpus, single Qwen model family, and single-turn setup; do not extrapolate them as universal cross-model guarantees.  
 > Related: [Chapter 02](../book/ch-02.en.md) · [Chapter 04](../book/ch-04.en.md) · [Chapter 05](../book/ch-05.en.md) · [Chapter 15](../book/ch-15.en.md) · [Chapter 18](../book/ch-18.en.md) · [Suite Overview](BENCHMARK_SUITE.en.md) · [Reproducible Suite & Logs](io-contract-security/README.en.md) · [Context Pack Template](../templates/context-pack.en.md) · [Decision Record Template](../templates/decision-record.en.md).
 
 ## 1. Research Question and Falsifiable Hypotheses
