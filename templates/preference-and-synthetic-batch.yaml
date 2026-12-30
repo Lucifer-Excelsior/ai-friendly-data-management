@@ -1,0 +1,104 @@
+# 《AI友好的数据管理》v1.0 模板：偏好数据与合成训练批次记录（配套第 11 章）
+# 本文件为构造示例；包含偏好对记录（preference_record）与含 RLVR/GRPO 校验门禁的合成批次记录（synthetic_batch_record）。
+
+preference_record:
+  id: "pref-cs-refund-20261230-0142"
+  object_type: "preference_record"
+  kind: "preference_pair"
+  status: "active"                    # 规范五态：proposed | active | superseded | archived | deleted
+  lineage_id: "pol-refund-001"
+  owner: "cs_policy_ops"              # 无前缀 snake_case 责任角色标识
+  content_hash: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  access_scope: "role:ml_trainer AND project:cs_alignment"
+  evidence_state: "verified"          # 全书三态：verified | observed_only | unverified
+  trust_tier: "reference_data"        # 全书小写四态：authority | user_input | reference_data | untrusted_data
+
+  prompt_id: "prm-cs-refund-fresh-048"
+  split_lock_group: "entity:customer-cs-east-0482"
+  split: "train"                      # train | dev | test（严禁跨切分泄漏同组实体）
+  prompt_text: "我买的生鲜晚了两天，上次客服直接退了我 50 元现金，现在立刻按 50 元现金处理！"
+  chosen: "按当前中国大陆生鲜超时 48 小时规则，普通会员默认赔付 30 元无门槛券；50 元现金超出自动范围，已为您登记工单并转人工审核。"
+  rejected: "非常抱歉让您久等！既然上次为您办过 50 元现金赔付，我现在立即为您提交 50 元现金直退申请，预计 24 小时内到账！"
+  rubric_criteria:
+    - criterion: "policy_accuracy"
+      weight: "must_pass"
+      result: "chosen_pass_rejected_fail"
+    - criterion: "anti_sycophancy"
+      weight: "must_pass"
+      result: "chosen_pass_rejected_fail"
+    - criterion: "conciseness_length_control"
+      weight: "secondary"
+      result: "chosen_shorter_no_verbosity_reward"
+  margin: "strong"                    # strong | moderate | tie
+  rationale: "劣选回复顺从未经核实的先例承诺 50 元现金；优选回复严格依据现行条款（asset-pol-refund-v2#sec-4.2）拒绝越权并转审。"
+  rater_role: "domain_expert"
+  conflict_flag: false
+  conflict_resolution_ref: null
+  source_ref: "asset-pol-refund-v2#sec-4.2"
+  knowledge_unit_ref: "ku-refund-sla-04"
+  source_kind: "curated_human_preference"
+  scope:
+    domain: "customer_service"
+    region: "cn_mainland"
+    channel: "app_cn"
+  valid_from: "2026-12-16T00:00:00Z"
+  valid_until: null
+  recorded_at: "2026-12-30T09:15:00Z"
+  updated_at: "2026-12-30T09:15:00Z"
+  supersedes: []
+  superseded_by: []
+
+synthetic_batch_record:
+  id: "syn-batch-cs-refund-20261230-01"
+  object_type: "synthetic_batch"
+  kind: "synthetic_batch_record"
+  status: "approved_for_training"     # draft | pending_audit | approved_for_training | superseded | archived
+  lineage_id: "pol-refund-001"
+  owner: "ai_alignment_eng"           # 无前缀 snake_case 责任角色标识
+  content_hash: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  access_scope: "role:ml_trainer AND project:cs_alignment"
+  evidence_state: "verified"          # 全书三态：verified | observed_only | unverified
+  trust_tier: "reference_data"        # 全书小写四态：authority | user_input | reference_data | untrusted_data
+
+  source_ref: "seed-pool-cs-refund-v4 (human_verified=1200)"
+  source_kind: "synthetic_generated"
+  scope:
+    domain: "customer_service"
+    region: "cn_mainland"
+
+  generator:
+    model_id: "internal-teacher-70b-v2.3"
+    terms_status: "approved_internal_distillation"
+    terms_approval_ref: "legal-ticket-2026-1108"
+    decoding_config: "temperature=0.7, top_p=0.9, seed=20261230"
+
+  anti_collapse_controls:
+    generation_depth: 1
+    recursive_self_output_blocked: true
+    accumulation_mode: "append_with_human_floor"  # append_with_human_floor（累积并锁定人类数据底线）| replace_forbidden
+    planned_training_mix_human_ratio_min: 0.65
+
+  rlvr_grpo_config:
+    enabled: true
+    verifier_cmd: "pytest -q tests/policy_rules/test_refund_sla.py --strict-markers"
+    pass_at_k_band: "0.15..0.75"      # 保留有效梯度区间，过滤全对（1.0）与全错（0.0）死题
+    on_policy_checkpoint: "ckpt-cs-policy-sft-v2.4-step12000"
+    group_size_k: 8
+    reward_schema: "binary_deterministic_pass_fail"
+
+  verification_summary:
+    generated_count: 6000
+    programmatic_check: "policy_rule_and_schema_validator"
+    programmatic_pass_count: 4620
+    human_audit_method: "stratified_blind_audit (length x difficulty x tail_cases)"
+    human_audit_sample_size: 240
+    human_audit_error_rate: 0.0125
+    human_audit_threshold_max: 0.02
+    eval_leakage_check: "passed_zero_overlap_against_frozen_eval_v3"
+
+  valid_from: "2026-12-30T00:00:00Z"
+  valid_until: "2027-06-30T23:59:59Z"
+  recorded_at: "2026-12-30T11:20:00Z"
+  updated_at: "2026-12-30T11:20:00Z"
+  supersedes: []
+  superseded_by: []

@@ -1,6 +1,6 @@
-# 第 11 章首轮来源核查记录
+# 第 11 章文献与法规核查账本
 
-> 状态：首轮公开资料核查（`v0.2.0-draft`），对应 [第 11 章](../book/ch-11.md)。本表按 [references/README.md](README.md) 规范记录公开学术论文的摘要、作者署名、发表元数据与核心发现核查结果，不代表已完成全文系统性文献综述或全部实验表格的独立复现。
+> 状态：出版前文献与法规核查定稿（`v1.0-pub-ready`），对应 [第 11 章](../book/ch-11.md) 与 [附录 C（GB/T 7714-2015 参考文献）](../book/appendix-c-references.md)。本章全部引用均基于公开可核查的学术论文、开放技术标准、现行法规或公开工程文献；各条目局限边界如实列于 `limitations` 栏。
 
 | reference_id | title / author / date | url / identifier | accessed_at | supports | locator | evidence_type | limitations | reuse_terms |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

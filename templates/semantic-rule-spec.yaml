@@ -1,0 +1,54 @@
+# 《AI友好的数据管理》v1.0 模板：语义规则与指标口径规范（配套第 06 章）
+# 本文件为构造示例；将指标口径、单位、币种、禁止混用项与例外条款绑定在同一原子记录中。
+
+id: "sem-metric-gross-margin-cn-v2"
+object_type: "semantic_rule"
+kind: "metric_definition"             # metric_definition | business_rule | policy_clause | taxonomy_term
+status: "active"                      # 规范五态：proposed | active | superseded | archived | deleted
+lineage_id: "lin-metric-gross-margin-consolidated"
+owner: "group_finance_reporting"      # 无前缀 snake_case 责任角色标识
+content_hash: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+access_scope: "tenant:spruce_mfg AND (role:finance_analyst OR role:finance_controller)"
+evidence_state: "verified"            # 全书三态：verified | observed_only | unverified
+trust_tier: "reference_data"          # 全书小写四态：authority | user_input | reference_data | untrusted_data
+
+index_version: "idx-fin-2026q3-r04"
+scope:
+  entity: "云杉制造集团（合并口径）"
+  accounting_scope: "consolidated"
+  region: "cn_mainland"
+  fiscal_period: "2026-Q3"
+
+term_profile:
+  term_id: "fin-term-gross-margin"
+  pref_label: "集团合并毛利率"
+  alt_labels:
+    - "综合毛利率"
+    - "合并毛利占比"
+  not_confused_with:
+    - "母公司单户毛利率（lin-metric-gross-margin-parent）"
+
+fact_payload:
+  value: 34.2
+  unit: "percent"
+  currency: "CNY"
+  tax_basis: "tax_exclusive"
+  yoy_change_pp: 2.1
+  base_period_restated: true
+  formula: "(合并营业收入 - 合并营业成本) / 合并营业收入 * 100%"
+
+exceptions:
+  - exception_id: "exc-gm-01"
+    condition: "涉及未并表联营企业或单户子公司考核"
+    override_action: "禁止引用本记录，改查母公司单户指标或单体报表"
+    source_ref: "fin-policy-2026#sec-2.3"
+
+source_ref: "fin-report-2026q3-audited.pdf#table-3.1-p12"
+source_kind: "audited_financial_report"
+valid_from: "2026-10-25T00:00:00Z"
+valid_until: null
+recorded_at: "2026-10-25T09:30:00Z"
+updated_at: "2026-10-25T09:30:00Z"
+supersedes:
+  - "sem-metric-gross-margin-cn-v1"
+superseded_by: []

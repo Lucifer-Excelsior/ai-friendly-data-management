@@ -1,6 +1,6 @@
 # 写作与共创路线图
 
-> 状态：已按 `v0.9.0-rc2` 实际进展更新（更新日期：2026-12-30）。全书六篇二十四章与 5 套双模型可复现实验套件（62 份中英核心文件、6,555 次本地真实推理）已全部完成主编审定；`v1.0.0` 正式版仍需完成下列跨模型家族复验、社区审校与法律复核条件。
+> 状态：已按 `v1.0.0-rc1` 实际进展更新（更新日期：2026-12-30）。全书六篇二十四章、宣言、三份权威附录（A/B/C）与 5 套洁净双模型实验套件（**68 份中英核心文件**、**6,597 次本地真实推理** / **6,891 条评测记录 + 42 条在线摘要**）已全部完成主编审定与机械工业出版社出版前总改，配套 **18 份 `v1.0` 生产模板**与双轨出版法律规划草案（`LICENSE.md` 保持原状未变）；`v1.0.0` 正式版仍需完成下列跨模型家族复验、社区审校与出版法务终审条件。
 
 项目围绕[六篇二十四章的初始目录](../book/README.md)持续完善。先建立定义、样章和证据规范，再逐步扩展主题，让读者尽早获得完整可用的方法。
 
@@ -66,10 +66,24 @@
 - **全套 5 项零依赖双模型实证套件落定并审定（累计 6,555 次本地推理 / 6,891 条原始评测记录）**：建成公共零依赖运行时 [`_shared.py`](../experiments/_shared.py) 与总纲 [`BENCHMARK_SUITE.md`](../experiments/BENCHMARK_SUITE.md)（[EN](../experiments/BENCHMARK_SUITE.en.md)），在 `qwen3.6:35b-a3b`、`qwen2.5:7b` 与 `bge-m3` 上完成 `exp-memory-01 v2` 升级并新增 `exp-rag-02`、`exp-contract-03`、`exp-context-04` 与 `exp-eval-05`，全库审定核心文稿扩充至 **62 份中英文件**。
 - **11 组核心章节双语实证回嵌**：将 5 项双模型实证数据（含正面收益、零结果、格式坍塌与 token 代价）精准回嵌至第 04、06、12、13–16、18–20 与 22 章（中英共 22 份文件），全库 62 份已审定文稿一次性通过 `check_manuscript.py` 全部守卫。
 
-### 进入 `v1.0.0` 前的重点开源复验事项
+## v1.0.0-rc1：出版级全书总改、权威附录、18 模板、洁净 v2 实验与双轨法律草案（当前候选版）
+
+### 目标
+
+按机械工业出版社出版规范完成全书 24 章瘦身提纯、工程代码与真实行业案例增强、权威附录 A/B/C 与 18 份 `v1.0` 模板收口、未读付费 ISO/IEC 标准清零、反稻草人公平基线 `v2` 实验重跑，以及双轨出版法律边界前期规划。
+
+### 已交付范围（`v1.0.0-rc1`）
+
+- **68 份中英核心文件 100% 审定（`status: reviewed`）**：在既有 62 份文件基础上新增 6 份双语权威附录——[附录 A（核心术语表）](../book/appendix-a-glossary.md)、[附录 B（18 字段 `BaseEnvelope` 元数据总契约）](../book/appendix-b-metadata-contract.md) 与 [附录 C（GB/T 7714-2015 文献与法规标准索引）](../book/appendix-c-references.md)（含全部 `.en.md`）。
+- **机械工业出版社出版前全书总改**：24 章中文正文由 489,225 字精炼至约 43.4 万字（433,685 字），新增 **26 段**可运行 Python/SQL/Rego/Bash 工程代码，融入 **10+ 项**可核查真实行业案例（含 *Moffatt v. Air Canada*、FTC *Everalbum*/*WW International*、Airbnb Minerva、Uber Databook 等），将全书冗余 RACI 宽表由 22 张收敛为 3 张（第 03、23、24 章）。
+- **18 份 `v1.0` 生产模板与 0 项未读付费 ISO/IEC 标准**：扩展并统一 [templates/README.md](../templates/README.md) 全部 **18 份**模板（含 Draft 2020-12 [`inference-output.schema.json`](../templates/inference-output.schema.json)）；全面清零未读付费 ISO/IEC 标准，改用中国四部核心数据/AI 法律、`GB/T 35273-2020` 及 NIST/OWASP/W3C/OpenLineage/OpenTelemetry 公开可读标准并汇入附录 C。
+- **洁净 5 项实证套件（累计 6,597 次本地真实调用 / 6,891 条归档评测记录 + 42 条归档 LLM 摘要）**：完成 `exp-context-04 v2`（SHA-256 `5532f0cb...`，零预写小抄、运行时确定性提取、真实在线 `qwen2.5:7b` 通用摘要与 4,000 字符公平截断，诚实标出 7B 多步算术边界）与 `exp-eval-05 v2`（SHA-256 `ed82ac00...`，80 KU 全名恢复、公平混合 `top_k=4`，`C0` 诚实长尾 `43.8%`、`7B + C2` `95.8%` 反超 `35B + C1` `85.4%`、`AFDM Gate-First` 双模型 `5/5`）重跑并全书同步。
+- **双轨出版法律边界规划包（草案，未替代 `LICENSE.md`）**：起草 [PUBLISHING_BIFURCATION_PLAN.md](PUBLISHING_BIFURCATION_PLAN.md)、[CLA_DRAFT.md](CLA_DRAFT.md) 与 [COPYRIGHT_CLEANROOM_CHECKLIST.md](COPYRIGHT_CLEANROOM_CHECKLIST.md)，供维护者与出版社法务终审；签批前现行 [LICENSE.md](../LICENSE.md) 与 [CONTRIBUTING.md](../CONTRIBUTING.md) 保持完全不变。
+
+### 进入 `v1.0.0` 正式版前的重点事项
 
 - **跨模型家族与真实语料复验**：在当前 5 套零依赖脚本上推进非 Qwen 模型家族（如 Llama、DeepSeek、Mistral 或商用 API）独立复验，收集社区真实脱敏反例与生产实践案例。
-- **法务与授权复核**：推进 [LICENSE.md](../LICENSE.md) 的专业法律审阅。
+- **法务终审与出版切轨**：完成维护者与出版社对 [LICENSE.md](../LICENSE.md)、[双轨边界方案](PUBLISHING_BIFURCATION_PLAN.md) 与 [CLA 草案](CLA_DRAFT.md) 的正式法律审阅与签批。
 
 ## 后续阶段：扩展共创与完整覆盖
 

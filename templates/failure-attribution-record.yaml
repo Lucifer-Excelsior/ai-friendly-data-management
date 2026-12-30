@@ -1,0 +1,45 @@
+# 《AI友好的数据管理》v1.0 模板：运行反馈与失败归因记录（配套第 21 章）
+# 本文件为构造示例；将 OpenTelemetry 追踪键、召回片段快照与根因层级绑定在同一可审计工单中。
+
+id: "fb-20261230-00418"
+object_type: "failure_attribution_record"
+kind: "failure_attribution_record"
+status: "triaged"                     # 工作流状态：open | triaged | fix_in_progress | closed | wont_fix
+lineage_id: "pol-refund-001"
+owner: "cs_data_steward"              # 无前缀 snake_case 整改责任角色标识
+content_hash: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+access_scope: "role:ai_triage_reviewer AND domain:customer_service"
+evidence_state: "observed_only"       # 全书三态：verified | observed_only | unverified（人工复核确认为真实缺陷后升为 verified）
+trust_tier: "untrusted_data"          # 运行日志与外部投诉默认不可信，严禁直接作为规则写入记忆
+
+scope:
+  domain: "customer_service"
+  region: "cn_mainland"
+
+# OpenTelemetry 链路追踪与数据血缘关联键
+trace_id: "4bf92f3577b34da6a3ce929d0e0e4736"
+span_id: "00f067aa0ba902b7"
+task_id: "task-cs-refund-88245"
+call_id: null
+retrieved_ids:
+  - "ku-refund-sla-03#chunk-01"
+related_lineage_ids: []
+source_ref: "ticket://cs-qa/20261230-418"
+source_kind: "human_correction"       # user_complaint | human_correction | auto_monitor | eval_regression
+
+# 脱敏故障描述与结构化根因定位
+redacted_symptom: "已拆封生鲜订单咨询退货时，助手答复支持 7 日无理由退货，漏掉第 12 页附录排除例外。"
+failure_category: "data_broken_unit"  # 见第 21 章 21.2 节八类标准错因代码
+root_cause_layer: "data_layer"        # data_layer | retrieval_layer | prompt_contract_layer | model_layer | tool_layer
+severity: "S2_high_business_impact"   # S0_security_privacy | S1_incorrect_side_effect | S2_high_business_impact | S3_minor_ux
+
+proposed_fix_target:
+  target_type: "chunk_and_semantic_unit" # source_doc | semantic_unit | chunk_and_index | memory_entry | eval_case | prompt_contract | tool_gateway
+  target_chapter_workflow: "ch-06 / ch-13"
+  target_asset_id: "ku-refund-sla-03"
+  action_summary: "将附录生鲜拆封排除条款绑定至主规则显式例外表并增量重索引；同步沉淀脱敏回归样本至评测集。"
+
+recorded_at: "2026-12-30T10:12:08Z"
+updated_at: "2026-12-30T11:05:40Z"
+supersedes: []
+superseded_by: []

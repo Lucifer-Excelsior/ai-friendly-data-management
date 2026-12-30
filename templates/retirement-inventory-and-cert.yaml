@@ -1,0 +1,121 @@
+# 《AI友好的数据管理》v1.0 模板：跨系统退役依赖清单与独立核验凭证（配套第 23 章）
+# 本文件为构造示例；涵盖七层派生物清查、中国《个人信息保护法》第 47 条与欧盟 GDPR 第 17(3) 条法定留存例外，以及 KMS 非对称签名核验凭证。
+
+retirement_inventory:
+  id: "retire-inv-2026-091"
+  object_type: "retirement_inventory"
+  kind: "retirement_dependency_inventory"
+  status: "in_progress"               # queued | in_progress | completed | aborted
+  lineage_id: "lin-cust-8841-profile-and-tickets"
+  owner: "cs_data_steward"            # 无前缀 snake_case 责任角色标识
+  content_hash: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  access_scope: "role:privacy_officer OR role:platform_purge_worker"
+  evidence_state: "verified"          # 全书三态：verified | observed_only | unverified
+  trust_tier: "authority"             # 退役指令与依赖清单由合规与平台控制面签发
+
+  scope:
+    domain: "customer_service"
+    region: "cn_mainland"
+  source_ref: "crm://customers/cust-8841"
+  source_kind: "customer_profile_and_service_records"
+  trigger_reason: "data_subject_erasure_request" # data_subject_erasure_request | contract_expiry | policy_revocation
+
+  # 法定留存与停止处理控制（兼顾中国 PIPL 第 47 条与欧盟 GDPR 第 17(3) 条）
+  legal_hold:
+    applies: true
+    pipl_art47_exception: true        # 《中华人民共和国个人信息保护法》第 47 条：法定保存期限未届满或技术难以实现时，停止除存储与必要安全保护外的全部处理
+    pipl_art47_basis: "交易与理赔财务凭证依法留存，已迁入只读冷归档并全面阻断 AI 检索、训练与记忆读取"
+    gdpr_art17_3_exception: true      # EU GDPR Art. 17(3)(b)/(e)：履行法定义务或法律诉求举证例外
+    gdpr_art17_3_basis: "Art.17(3)(b) statutory financial retention isolated from active AI pipelines"
+    retention_until: "2031-12-30T23:59:59Z"
+    ai_processing_stopped: true
+
+  dependencies:
+    - layer: "source_store"
+      target_id: "crm_prod.customers#cust-8841"
+      action: "purge_active_archive_invoice"
+    - layer: "knowledge_unit"
+      target_id: "ku-cs-ticket-summary-8841-*"
+      action: "hard_delete"
+    - layer: "search_vector_index"
+      target_id: "idx-cs-prod"
+      index_version: "idx-cs-prod-20261230-r04"
+      action: "delete_and_compact"
+    - layer: "cache_and_summary"
+      target_id: "cache-cs-qa-cn"
+      action: "invalidate"
+    - layer: "cache_and_summary"
+      target_id: "dw_cs_weekly_summary"
+      action: "rebuild_without_lineage"
+    - layer: "agent_memory"
+      target_id: "mem-cust-8841-*"
+      action: "lineage_chain_tombstone_and_purge"
+    - layer: "eval_and_training_snapshot"
+      target_id: "sft-cs-202611-r2"
+      action: "exclude_future_and_route_model"
+    - layer: "immutable_backup"
+      target_id: "snap-crm-daily-202612*"
+      action: "register_tombstone_replay_until_2027-01-29"
+
+  valid_from: "2024-03-01T00:00:00Z"
+  valid_until: "2026-12-30T10:00:00Z"
+  recorded_at: "2026-12-30T10:02:00Z"
+  updated_at: "2026-12-30T10:08:00Z"
+  supersedes: []
+  superseded_by: []
+
+retirement_certificate:
+  id: "cert-retire-2026-091"
+  object_type: "retirement_certificate"
+  kind: "retirement_verification_certificate"
+  status: "issued"                    # draft | issued | revoked（核验结果独立记录在 evidence_state）
+  lineage_id: "lin-cust-8841-profile-and-tickets"
+  owner: "security_legal_compliance_officer"
+  content_hash: "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+  access_scope: "role:privacy_officer OR role:cdo_audit"
+  evidence_state: "verified"          # 全书三态：verified | observed_only | unverified
+  trust_tier: "authority"             # 由独立审计服务签名并写入只读审计库
+
+  inventory_ref: "retire-inv-2026-091"
+  recorded_at: "2026-12-30T14:40:00Z"
+  updated_at: "2026-12-30T14:40:00Z"
+
+  active_layer_purge:
+    read_time_block_at: "2026-12-30T10:08:12Z"
+    sanitization_level: "purge_via_crypto_erase_and_compaction"
+    cleared_targets:
+      - "crm_prod.customers#cust-8841"
+      - "ku-cs-ticket-summary-8841-*"
+      - "idx-cs-prod@idx-cs-prod-20261230-r05"
+      - "cache-cs-qa-cn"
+      - "dw_cs_weekly_summary"
+      - "mem-cust-8841-*"
+    independent_probe:
+      retrieval_storage_residue: 0
+      behavior_residue: 0
+      runner: "cdo_probe#run-7721"
+
+  statutory_archive:
+    vault_id: "vault-fin-cn-immutable#arc-8841"
+    ai_access_blocked_verified: true
+    pipl_art47_compliant: true
+    gdpr_art17_3_compliant: true
+    scheduled_purge_at: "2031-12-30T23:59:59Z"
+
+  backup_re_suppression:
+    tombstone_replay_registered: true
+    backup_rolloff_date: "2027-01-29"
+
+  training_data_boundary:
+    affected_snapshot: "sft-cs-202611-r2"
+    future_snapshot_excluded: true
+    model_disposition: "model_cs_sft_v2_4 排期 2027-01-15 干净检查点重微调；过渡期启用输出侧拦截"
+    honest_limit_note: "本次源与派生物清除不等同于已消除既有模型权重中的参数影响"
+
+  # 完整性哈希与独立非对称密钥签章严格分离（绝不使用无密钥摘要冒充签名）
+  signoff:
+    execution_owner: "ai_platform_engineering_lead"
+    independent_auditor: "security_legal_compliance_officer"
+    kms_key_id: "kms://cn-east-audit/keys/afdm-retire-ed25519-v1"
+    payload_sha256: "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    audit_signature: "ed25519:REPLACE_WITH_KMS_ASYMMETRIC_SIGNATURE"

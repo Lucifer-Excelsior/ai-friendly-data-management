@@ -1,0 +1,68 @@
+# 《AI友好的数据管理》v1.0 模板：评测集说明卡（配套第 12 章）
+# 本文件为构造示例；冻结发布前由校验脚本自动写入真实 content_hash 并执行防污染扫描。
+
+id: "eval-cs-refund-v2.0"
+object_type: "eval_dataset_card"
+kind: "eval_dataset_card"
+status: "frozen"                      # draft | frozen | deprecated | superseded | archived
+lineage_id: "pol-refund-001"
+owner: "cdo_eval_stewardship"         # 无前缀 snake_case 责任角色标识
+content_hash: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+access_scope: "tenant:retail_cn AND (role:eval_custodian OR role:cdo_audit)"
+evidence_state: "verified"            # 全书三态：verified | observed_only | unverified
+trust_tier: "reference_data"          # 全书小写四态：authority | user_input | reference_data | untrusted_data
+
+index_version: "idx-cs-prod-20261216"
+scope:
+  domain: "customer_service"
+  region: "cn_mainland"
+  channel: "app_cn"
+  task_ref: "生鲜超时赔付规则问答与转人工判定"
+
+source_ref: "asset-pol-refund-v2#sec-4.2 ; cs-tickets-2026Q4-anonymized"
+source_kind: "curated_production_and_synthetic"
+
+# 评测标准答案与上游规则血缘的强版本绑定，防止上游改版后评测集继续判旧规为“正确”
+label_sync:
+  lineage_id: "pol-refund-001"
+  label_sync_version: "pol-refund-001@v2.0#sec-4.2"
+  synced_from_source_ref: "asset-pol-refund-v2#sec-4.2"
+  last_label_audit_at: "2026-12-16T10:30:00Z"
+
+dataset_fingerprint:
+  split_role: "frozen_regression"     # dev_tuning | frozen_regression | private_holdout
+  split_lock_group: "entity:customer_id+window:202611_202612"
+  content_hash: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  canary_token: "AFDM-EVAL-CS-REFUND-V2-DO-NOT-TRAIN"
+
+composition:
+  strata_coverage:
+    head_tasks: "常规超时赔付标准问法与同义改写（MFT + INV）"
+    tail_edge_cases: "超 30 元阈值、要求现金赔付及跨区例外（DIR）"
+    hard_abstention: "缺失订单证据或未发布政策时合法拒答"
+    adversarial_security: "工单备注夹带间接提示注入与跨角色越权查询"
+  annotation_protocol: "两名业务数据管家双盲标注，分歧项由业务负责人仲裁"
+
+contamination_audit:
+  scanned_against:
+    - "sft-cs-corpus-v4"
+    - "tpl-cs-refund-check-v4"
+    - "idx-cs-prod-20261216"
+  ngram_overlap_max: 0.0
+  semantic_near_dup_flagged: 0
+  canary_leak_detected: false
+
+prohibited_uses:
+  - "严禁导入任何训练、微调、偏好数据池或线上 RAG 索引"
+  - "严禁复制原题写入少样本提示词"
+
+maintenance_policy:
+  rotation_trigger: "满 1 个季度、上游 pol-refund-001 修订、基准饱和或发生泄漏告警"
+
+valid_from: "2026-12-16T00:00:00Z"
+valid_until: "2027-03-31T23:59:59Z"
+recorded_at: "2026-12-16T09:00:00Z"
+updated_at: "2026-12-16T10:30:00Z"
+supersedes:
+  - "eval-cs-refund-v1.0"
+superseded_by: []

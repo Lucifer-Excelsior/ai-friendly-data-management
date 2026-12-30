@@ -1,6 +1,6 @@
-# 第 12 章首轮来源核查记录
+# 第 12 章文献与法规核查账本
 
-> 状态：首轮公开资料核查（`v0.2.0-draft`），对应 [第 12 章：评测数据的建设与维护](../book/ch-12.md)。本表按 [references/README.md](README.md) 的 9 栏规范记录公开摘要、出版元数据与核心方法概览的核查结果，不代表已完成全文逐表系统性文献综述。
+> 状态：出版前文献与法规核查定稿（`v1.0-pub-ready`），对应 [第 12 章](../book/ch-12.md) 与 [附录 C（GB/T 7714-2015 参考文献）](../book/appendix-c-references.md)。本章全部引用均基于公开可核查的学术论文、开放技术标准、现行法规或公开工程文献；各条目局限边界如实列于 `limitations` 栏。
 
 | reference_id | title / author / date | url / identifier | accessed_at | supports | locator | evidence_type | limitations | reuse_terms |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

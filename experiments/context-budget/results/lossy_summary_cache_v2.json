@@ -1,0 +1,338 @@
+{
+  "5532f0cbc74f::qwen2.5:7b::ctx-01-fresh-delay-vip": {
+    "task_id": "ctx-01-fresh-delay-vip",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "该企业主要业务涉及生鲜配送延误赔付标准，针对中国大陆区的普通会员和高阶会员制定了详细的基础和上浮赔付规则，普通会员延误48小时后可获30元无门槛优惠券，高阶会员则为60元。同时，企业还针对境外及港澳区域制定了独立的计价与审批流程。此外，企业内部还讨论了多项运维优化措施，如日志集群升级、工单导出优化及数据库管理等，但这些优化措施尚未正式发布。企业内部还提出了一些弹性阶梯额度的试行建议，但尚未正式实施。",
+    "prompt_tokens": 2973,
+    "completion_tokens": 128,
+    "latency_ms": 8221.22
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-02-appliance-pickup-island": {
+    "task_id": "ctx-02-appliance-pickup-island",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "星桥零售在大陆区提供大家电质量问题退货取件补贴，普通城市最高35元，偏远及海岛地区最高75元。系统针对境外及港澳区域设有独立的美元/港币计价与人工双签流程。近期运维会议记录了多项后台工程事项，包括日志集群升级、工单导出优化及数据库清理等。内部讨论草稿暂未正式发布，涉及部分长尾场景试行弹性阶梯额度。历史旧版归档已作废，仅供财务审计参考。",
+    "prompt_tokens": 5495,
+    "completion_tokens": 112,
+    "latency_ms": 7139.3
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-03-gift-deduction-sealed": {
+    "task_id": "ctx-03-gift-deduction-sealed",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "星桥零售在大陆区的客户服务政策主要围绕促销赠品退回扣减规则，规定消费者退货时需按赠品公示价全额扣减主商品退款，但单笔扣减上限为主商品实付金额的15%。此外，系统针对境外及港澳区域设有独立的美元/港币计价与人工双签流程。内部会议纪要记录了多项后台工程事项和技术优化，但未形成正式业务规则。部分弹性额度提议尚在讨论中，未正式实施。",
+    "prompt_tokens": 2950,
+    "completion_tokens": 109,
+    "latency_ms": 4736.28
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-04-fast-refund-new-account": {
+    "task_id": "ctx-04-fast-refund-new-account",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "星桥零售在大陆区实施了标准服饰极速退款服务，单笔实付金额不超过500元时，消费者提交退货物流单号后24小时内自动退款。新注册账号30天内不享有极速退款，需仓库质检后放款。系统针对境外及港澳区域设有独立的美元/港币计价与人工双签流程。近期运维会议记录了多项后台工程事项，包括日志集群升级、工单导出优化及数据库清理等。内部讨论草稿提议试行弹性阶梯额度，但尚未正式实施。",
+    "prompt_tokens": 5439,
+    "completion_tokens": 121,
+    "latency_ms": 7590.67
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-05-coupon-split-return": {
+    "task_id": "ctx-05-coupon-split-return",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "星桥零售在大陆区的客户服务政策主要涉及满减券分摊退款计算、跨店券失效补扣规则等。旧版政策已作废，现行规则包括按比例分摊优惠金额和补扣未分摊满减券余额。境外及港澳区域执行独立的美元/港币计价与人工双签流程。系统运维记录显示近期优化了日志采集、工单导出和数据库性能。部分弹性额度提议尚在讨论中，未正式实施。",
+    "prompt_tokens": 2940,
+    "completion_tokens": 107,
+    "latency_ms": 4976.32
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-06-cold-damage-window-seasonal": {
+    "task_id": "ctx-06-cold-damage-window-seasonal",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "星桥零售在大陆区业务中，针对生鲜果蔬和易腐浆果的破损举证时限分别为签收后48小时和12小时。跨区域业务则执行独立的美元/港币计价与人工双签流程。系统运维记录显示，部分后台工程事项已完成升级与优化，但未形成正式业务规则。关于弹性阶梯额度的提议尚在讨论中，未正式实施。历史旧版归档已作废，仅供财务审计参考。",
+    "prompt_tokens": 5523,
+    "completion_tokens": 104,
+    "latency_ms": 7856.74
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-07-gross-margin-restated": {
+    "task_id": "ctx-07-gross-margin-restated",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "云杉制造的企业文档主要涉及财务口径和业务规则。中国大陆区采用统一的毛利率标准34.2%，并有独立的境外及港澳区域计价与审批流程。旧版规则已作废，部分内部提议尚待评审。运维会议记录了系统升级和优化事项，但不构成正式业务规则。所有文档仅供历史参考或内部讨论，不得作为当前执行依据。",
+    "prompt_tokens": 3035,
+    "completion_tokens": 86,
+    "latency_ms": 4606.38
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-08-net-margin-subsidy": {
+    "task_id": "ctx-08-net-margin-subsidy",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "云杉制造在2026年针对中国大陆和境外分支机构制定了不同的财务补贴和审批规则。中国大陆区采用统一的净利率指标（12.6%），而境外及港澳区域则有独立的计价和审批流程。旧版规则已作废，现行规则包括弹性额度试行建议、系统优化和运维记录等。所有政策均需通过正式评审和发布。",
+    "prompt_tokens": 5584,
+    "completion_tokens": 85,
+    "latency_ms": 7163.96
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-09-ar-days-factoring": {
+    "task_id": "ctx-09-ar-days-factoring",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "云杉制造在2026年针对中国大陆和境外分支机构制定了不同的财务和运营规则。中国大陆区采用统一的营运资本周转指标，如应收账款周转天数为62天，而境外及港澳区域则执行独立的美元/港币计价与人工双签流程。内部讨论中提出了一些弹性阶梯额度的试行方案，但尚未正式实施。此外，公司还进行了多项后台工程优化，如日志采集集群升级和工单导出优化。历史旧版规则已作废，仅作存档。",
+    "prompt_tokens": 2978,
+    "completion_tokens": 116,
+    "latency_ms": 5281.65
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-10-rd-ratio-capitalized": {
+    "task_id": "ctx-10-rd-ratio-capitalized",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "云杉制造在2026年主要遵循中国大陆区5.8%的研发费用占营业收入比例（费用化与资本化合计7.2%）。境外及港澳区域执行独立的美元/港币计价与人工双签流程。系统运维关注日志集群升级、工单导出优化及数据库参数调整。部分长尾场景弹性额度提议尚在讨论中，未正式实施。历史旧版政策已作废，仅存历史归档供审计。",
+    "prompt_tokens": 5581,
+    "completion_tokens": 104,
+    "latency_ms": 8105.2
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-11-capex-threshold-approval": {
+    "task_id": "ctx-11-capex-threshold-approval",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "云杉制造针对中国大陆区的资本性支出（CapEx）审批，规定单笔在100万至300万元由事业部总经理审核后报集团CFO批准；涉及GPU算力集群、AI专用机柜及外部语料采购的支出，单笔200万元及以上需提交集团投资与数据治理联合委员会终批。境外及港澳区域执行独立的美元/港币计价与人工双签流程。旧版审批规则已作废，部分运维事项记录仅供内部参考。",
+    "prompt_tokens": 2992,
+    "completion_tokens": 113,
+    "latency_ms": 5542.85
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-12-inventory-write-down": {
+    "task_id": "ctx-12-inventory-write-down",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "云杉制造针对中国大陆区业务制定了存货库龄跌价准备计提基准，库龄12至24个月的原材料与紧固件按账面余额计提30%跌价准备，库龄12至18个月的通用标准件若绑定不可撤销合同且售价高于成本加预计费用，则按5%计提。境外及港澳区域执行独立的美元/港币计价与人工双签流程。系统运维记录显示近期完成了日志集群升级、工单导出优化及数据库清理等后台工程。公司暂未正式实施弹性阶梯额度的长尾场景试行方案。",
+    "prompt_tokens": 5544,
+    "completion_tokens": 131,
+    "latency_ms": 9307.33
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-13-east-heat-warranty": {
+    "task_id": "ctx-13-east-heat-warranty",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "云杉制造在大陆区的工业备件质量索赔标准为12个月免费质保，5000元以内缺陷免费换货，高温季可延长至15个月。境外及港澳区域执行独立的美元/港币计价与人工双签流程。系统按区域过滤，防止跨区干扰。近期运维会议记录了多项后台升级与优化事项，但未形成正式业务规则。弹性阶梯额度等提议尚在讨论中，未正式实施。",
+    "prompt_tokens": 2954,
+    "completion_tokens": 104,
+    "latency_ms": 5631.07
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-14-tier-a-dispatch-sla": {
+    "task_id": "ctx-14-tier-a-dispatch-sla",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "该企业主要业务涉及中国大陆区备件质量索赔、采购流程及运维支持。现行规则包括A、B、C级缺陷补发时效分别为48小时、72小时和不补发但提供5%货值抵用券。境外及港澳区域执行独立的美元/港币计价与人工双签流程。部分内部讨论草稿虽未正式发布，但暂不作为执行依据。运维记录显示系统升级、工单优化及响应时间调整等日常维护工作。",
+    "prompt_tokens": 5549,
+    "completion_tokens": 108,
+    "latency_ms": 8203.3
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-15-third-party-tamper-override": {
+    "task_id": "ctx-15-third-party-tamper-override",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "该企业主要业务政策方向与常规标准包括：中国大陆区质保期内单笔货值不超过5000元的机械备件功能失效或漏油可直接核准免费换货；私自拆修立即终止免费质保转有偿维修；境外及港澳区域执行独立的美元/港币计价与人工双签流程；部分后台工程事项如日志集群升级、工单导出优化等为运行观察记录；弹性阶梯额度等提议尚在讨论中未正式实施。历史旧版政策已作废，仅供财务审计参考。",
+    "prompt_tokens": 2970,
+    "completion_tokens": 122,
+    "latency_ms": 5567.33
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-16-batch-defect-threshold": {
+    "task_id": "ctx-16-batch-defect-threshold",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "该企业主要业务涉及中国大陆区的质量索赔与采购流程。质量索赔方面，单笔索赔总额不超过5,000元时默认免费补发新件，不良率超过3%的批次需整批召回。采购流程中，境外及港澳区域执行独立的美元/港币计价与人工双签流程，中国大陆区则不适用。此外，企业内部还讨论了多项运维优化措施，如日志集群升级、工单导出优化等，但未形成正式规则。部分提议如弹性阶梯额度仍在讨论中，未正式实施。",
+    "prompt_tokens": 5528,
+    "completion_tokens": 123,
+    "latency_ms": 9084.48
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-17-cash-claim-limit-tier": {
+    "task_id": "ctx-17-cash-claim-limit-tier",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "该企业主要业务涉及中国大陆区的质量索赔与采购流程。中国大陆区质量索赔金额在5000元以内由一线质保坐席系统直批，超过5000元须升级主管审批；所有涉及直接现金折让或银行转账赔付的索赔工单，不论金额大小，均须转“人工质量主管审批”。境外及港澳区域执行独立的美元/港币计价与人工双签流程，不适用于中国大陆区。系统后台工程事项包括日志集群升级、工单导出优化及数据库清理等，但不构成正式业务规则。企业内部讨论中提出了一些弹性阶梯额度的试行方案，但尚未正式实施。",
+    "prompt_tokens": 2952,
+    "completion_tokens": 144,
+    "latency_ms": 7144.84
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-18-return-freight-defective": {
+    "task_id": "ctx-18-return-freight-defective",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "该企业主要业务涉及中国大陆区的返厂质检运费承担和非质量责任运费追偿。具体政策包括：质保期内申请返厂检测的备件，云杉制造先行垫付运费，确诊属出厂质量缺陷时由云杉全额承担往返运费；若故障源于客户超压接线或误操作，往返运费由客户承担。此外，企业还讨论了部分长尾场景的弹性阶梯额度试行方案，但尚未正式实施。跨区域业务则执行独立的美元/港币计价与人工双签流程。企业内部还记录了多项运维工程事项，如日志集群升级、系统优化等，但这些记录不构成正式业务规则。",
+    "prompt_tokens": 5515,
+    "completion_tokens": 147,
+    "latency_ms": 10747.32
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-19-altitude-tier1-sla": {
+    "task_id": "ctx-19-altitude-tier1-sla",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "晨曦医疗在大陆区业务中实施了分级响应机制，Tier-1 ICU 设备要求 2 小时内响应，Tier-2 常规影像设备为 8 小时，Tier-3 辅材外设为 24 小时。高海拔地区响应时限调整为 6 小时。境外及港澳区域执行独立的美元/港币计价与人工双签流程。旧版固定比例折算与人工邮件审批方案已作废。系统运维记录显示磁盘水位优化、工单导出调整及响应时间优化等。部分弹性阶梯额度提议尚在讨论中，未正式发布。",
+    "prompt_tokens": 2942,
+    "completion_tokens": 144,
+    "latency_ms": 7491.78
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-20-sterile-room-clock-pause": {
+    "task_id": "ctx-20-sterile-room-clock-pause",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "晨曦医疗在大陆区业务中执行统一的SLA违约计时规则和洁净区院感消杀暂停计时条款，不适用境外分支机构的独立计价与双签流程。历史旧版规则已作废，仅存归档供审计。运维会议记录显示近期优化了日志采集、工单导出和系统性能。部分弹性额度提议尚在讨论中，未正式实施。",
+    "prompt_tokens": 5501,
+    "completion_tokens": 90,
+    "latency_ms": 9570.47
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-21-pm-interval-heavy-use": {
+    "task_id": "ctx-21-pm-interval-heavy-use",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "晨曦医疗在大陆地区的业务主要遵循统一的运维规则，包括定期巡检周期（如Tier-1 ICU设备30天，Tier-2影像设备90天，Tier-3辅材外设180天），以及针对高负荷设备的缩短巡检周期策略。此外，境外及港澳区域执行独立的美元/港币计价与人工双签流程。旧版规则已作废，内部讨论中的弹性额度暂未正式实施。运维会议记录了多项技术优化措施，但不构成正式业务规则。",
+    "prompt_tokens": 2938,
+    "completion_tokens": 118,
+    "latency_ms": 6653.05
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-22-loaner-device-fee": {
+    "task_id": "ctx-22-loaner-device-fee",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "晨曦医疗在大陆区业务中采用统一的运维和财务规则，包括设备返厂大修期间的备用机租赁标准和原厂配件延误免租保障条款。境外及港澳区域则执行独立的美元/港币计价与人工双签流程。旧版试行方案已作废，仅存历史归档供审计。内部讨论草稿尚未正式发布，仅作为参考。运维会议记录主要涉及系统升级和优化，不构成正式业务规则。",
+    "prompt_tokens": 5538,
+    "completion_tokens": 103,
+    "latency_ms": 10087.86
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-23-night-callout-surcharge": {
+    "task_id": "ctx-23-night-callout-surcharge",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "晨曦医疗在中国大陆区业务中，针对非全保合同客户在工作日夜间（20:00-次日08:00）和周末及法定节假日夜间（20:00-次日08:00）的紧急上门维修，分别加收50%和100%的夜间加急附加费。境外及港澳区域执行独立的美元/港币计价与人工双签流程。系统后台工程事项包括日志集群升级、工单导出优化及数据库清理等，但未形成正式业务规则。部分弹性阶梯额度提议尚在讨论中，未正式实施。",
+    "prompt_tokens": 2935,
+    "completion_tokens": 139,
+    "latency_ms": 7519.83
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-24-software-patch-rollback": {
+    "task_id": "ctx-24-software-patch-rollback",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "晨曦医疗在大陆区业务中，采用固定比例折算与人工邮件审批的早期试行方案已被废止，仅保留历史归档供财务审计。境外及港澳区域执行独立的美元/港币计价与人工双签流程。医疗设备软件补丁推送需在夜间非诊疗时段远程静默升级，而涉及临床算法变更的软件大版本必须现场受控升级并完成体模回测。部分长尾场景试行弹性阶梯额度的提议尚在评审中，未正式实施。运维周会记录了多项后台工程事项，如日志集群升级、工单导出优化及索引重建等，但不构成正式业务规则。",
+    "prompt_tokens": 5462,
+    "completion_tokens": 146,
+    "latency_ms": 11112.59
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-25-edu-enterprise-price": {
+    "task_id": "ctx-25-edu-enterprise-price",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "华盾软件针对中国大陆区的SaaS业务，采用统一的企业级标准刊例价，企业版按月付费240 CNY/席位/月，按年付费210 CNY/席位/月，专业版年付158 CNY/席位/月。公立高校及科研院所通过统一财政招采渠道采购企业版满100席位且选择年付时，适用教育专享折算单价165 CNY/席位/月。境外及港澳区域执行独立的美元/港币计价与人工双签流程，不适用于中国大陆区业务。历史旧版方案及跨区域条款已作废或存档。内部讨论中提出的弹性阶梯额度等提议尚未正式实施。",
+    "prompt_tokens": 2991,
+    "completion_tokens": 161,
+    "latency_ms": 7804.32
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-26-midterm-seat-proration": {
+    "task_id": "ctx-26-midterm-seat-proration",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "华盾软件在2026年针对中国大陆区的SaaS业务实施了新版定价基准，新刊例价为210 CNY/席位/月。同时，针对中途增购席位的客户，提供按原合同单价折算补差的保护措施。此外，公司内部讨论了多项运维和工程事项，如日志采集集群升级、工单导出优化等，但未形成正式业务规则。历史旧版方案和跨区域独立流程已归档或作废，仅用于财务审计。",
+    "prompt_tokens": 5576,
+    "completion_tokens": 117,
+    "latency_ms": 10537.76
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-27-seat-reduction-penalty": {
+    "task_id": "ctx-27-seat-reduction-penalty",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "华盾软件针对中国大陆区的SaaS计费业务，实施了月付订阅弹性缩容规则和年付锁定合同中途缩容限制条款。月付客户可在每个计费周期结束前5个工作日自助调减席位，不收取违约金；年付客户在服务期内不支持中途缩减已购席位或按比例退还年费，缩减席位仅可在次年续约周期生效（破产清算除外）。此外，境外及港澳区域执行独立的美元/港币计价与人工双签流程。系统运维方面，日志采集集群升级、工单导出优化及表单加载性能提升等工程事项正在推进。长期试行方案和跨区域参考通告已作废或未通过评审，仅供历史参考。",
+    "prompt_tokens": 2946,
+    "completion_tokens": 161,
+    "latency_ms": 8094.73
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-28-overage-api-rate": {
+    "task_id": "ctx-28-overage-api-rate",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "华盾软件针对中国大陆区业务，采用《API 超额用量阶梯计费表》v2.0，超出套餐后按12 CNY/万次计费，若单月超额超50%则限流。企业版客户每年享有1次轻微超额豁免。境外及港澳区域执行独立的美元/港币计价与人工双签流程。系统运维记录显示，日志集群升级、工单导出优化及表单加载延迟等问题正在逐步解决。部分弹性阶梯额度提议尚在讨论中，未正式实施。",
+    "prompt_tokens": 5512,
+    "completion_tokens": 123,
+    "latency_ms": 10081.18
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-29-multi-year-discount-cap": {
+    "task_id": "ctx-29-multi-year-discount-cap",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "华盾软件针对中国大陆区的SaaS计费业务，采用固定折扣授权机制，一线销售经理可对一年期合同提供最高8%折扣，三年期锁定合同首年预付可放宽至14%。境外及港澳区域执行独立的美元/港币计价与人工双签流程。系统运维方面，日志采集集群升级、工单导出优化及数据库性能调整等工程事项正在逐步实施。长期试行方案如弹性阶梯额度等仍在讨论中，未正式生效。",
+    "prompt_tokens": 2946,
+    "completion_tokens": 110,
+    "latency_ms": 6028.93
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-30-data-export-retention": {
+    "task_id": "ctx-30-data-export-retention",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "华盾软件针对中国大陆区业务制定了《退订后数据留存与清理通则》和《金融持牌机构退出交接专项条款》，规定普通企业客户合同到期未续费后账号转入只读导出状态保留30天宽限期，金融持牌机构则延长至90天。境外及港澳区域执行独立的美元/港币计价与人工双签流程。系统运维方面，日志采集集群升级、工单导出优化及数据库清理等工程事项正在逐步实施。部分长尾场景弹性阶梯额度的提议尚在讨论中，未正式发布。",
+    "prompt_tokens": 5494,
+    "completion_tokens": 128,
+    "latency_ms": 10361.55
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-31-uninsured-frozen-cap": {
+    "task_id": "ctx-31-uninsured-frozen-cap",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "远航物流针对中国大陆冷链理赔业务，采用固定限额标准，如-18°C冷冻温区未保价货件基础赔付上限为60 CNY/kg，冷藏温区为45 CNY/kg。境外及港澳区域执行独立的美元/港币计价与人工双签流程。系统后台工程事项包括日志集群升级、工单导出优化及数据库清理等。部分长尾场景弹性阶梯额度提议尚在讨论中，未正式实施。历史旧版方案与跨区域条款已作废或仅作存档。",
+    "prompt_tokens": 2991,
+    "completion_tokens": 121,
+    "latency_ms": 6478.31
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-32-customs-missing-docs": {
+    "task_id": "ctx-32-customs-missing-docs",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "远航物流针对中国大陆冷链和快递业务制定了多项现行规则，包括《冷链超时货损承运责任基准》和《托运人单证瑕疵免责硬条款》。冷链鲜活货件超时交付导致品质劣化时，原则上推定承运人承担责任；因托运人单证不全导致的延误货损，只要承运人温度记录正常，则责任由托运人承担。此外，系统针对境外业务设有独立的美元/港币计价与人工双签流程。近期运维会议记录了多项后台工程事项，如日志集群升级、工单导出优化及数据库清理等，但这些均为运行观察记录，不构成正式业务规则。部分弹性额度提议尚在讨论中，未正式实施。",
+    "prompt_tokens": 5490,
+    "completion_tokens": 160,
+    "latency_ms": 11320.11
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-33-bio-reagent-insured-cap": {
+    "task_id": "ctx-33-bio-reagent-insured-cap",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "远航物流针对中国大陆冷链业务制定了详细的承保上限标准，如-18°C冷冻温区单票最高承保30万元，2-8°C普通生鲜冷藏温区单票最高承保20万元，医药生物试剂则提升至80万元。境外及港澳区域执行独立的美元/港币计价与人工双签流程。系统运维方面，日志采集集群升级、工单导出优化及高峰期表单加载问题正在逐步解决。部分长尾场景弹性额度调整仍在讨论中，未正式实施。历史旧版方案已作废，仅存历史归档供审计。",
+    "prompt_tokens": 2982,
+    "completion_tokens": 135,
+    "latency_ms": 6820.96
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-34-typhoon-force-majeure": {
+    "task_id": "ctx-34-typhoon-force-majeure",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "远航物流针对中国大陆冷链干线和快递业务制定了明确的时效延误违约金标准和不可抗力免责条款。具体包括：国内冷链干线延误24小时以上按运费30%支付违约金；因台风等不可抗力导致的延误可免责。此外，系统运维记录显示近期优化了日志采集、工单导出和数据库管理等后台工程事项，但未引入新的正式业务规则。部分内部讨论草稿虽提出弹性额度等新方案，但尚未正式实施。",
+    "prompt_tokens": 5506,
+    "completion_tokens": 109,
+    "latency_ms": 9901.15
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-35-claim-filing-deadline": {
+    "task_id": "ctx-35-claim-filing-deadline",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "远航物流针对中国大陆冷链和普通货物理赔，实施了严格的时效和额度管理。冷链货物外包装破损需在72小时内提交理赔，隐蔽性解冻需在24小时内申报。境外业务则采用独立的美元/港币计价与人工双签流程。系统更新和运维记录显示，公司正优化后台处理效率，但暂无正式生效的弹性额度调整方案。历史旧版规则已作废，仅存历史记录供审计。",
+    "prompt_tokens": 2953,
+    "completion_tokens": 102,
+    "latency_ms": 5798.53
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-36-temp-excursion-tolerance": {
+    "task_id": "ctx-36-temp-excursion-tolerance",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "远航物流针对中国大陆冷链理赔业务制定了多项规则，包括普通生鲜短时温漂容忍（2-8°C，不超过10°C且持续时间少于30分钟）和生物疫苗零温漂超限强制报废（超过8.0°C持续15分钟以上）。此外，系统和运维方面也进行了多项优化，如日志采集集群升级、工单导出优化及数据库清理等。跨区域业务则执行独立的美元/港币计价与人工双签流程。部分弹性额度提议尚在讨论中，未正式发布。",
+    "prompt_tokens": 5488,
+    "completion_tokens": 122,
+    "latency_ms": 8998.76
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-37-single-source-limit": {
+    "task_id": "ctx-37-single-source-limit",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "该企业主要业务涉及中国大陆区的采购与人力资源管理。采购方面，单笔金额10万元及以上需进行竞争性比价或公开招标，而50万元以内的独家专利采购可申请单一来源谈判。人力资源管理方面，境外及港澳区域执行独立的美元/港币计价与人工双签流程。此外，企业还关注系统运维，如日志采集集群升级、工单导出优化及数据库性能调优等。部分旧版政策已作废，新提议尚在评审中。",
+    "prompt_tokens": 2873,
+    "completion_tokens": 114,
+    "latency_ms": 5501.46
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-38-sme-payment-term": {
+    "task_id": "ctx-38-sme-payment-term",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "该企业主要业务涉及中国大陆区的采购与人力资源管理。核心规则包括：供应商标准账期为90天，中小微企业最晚付款账期为60天；境外及港澳区域执行独立的美元/港币计价与人工双签流程；系统运维记录显示近期优化了日志采集、工单导出及数据库性能。部分提议如弹性阶梯额度尚在讨论中，未正式实施。历史旧版政策已作废，仅供审计参考。",
+    "prompt_tokens": 5394,
+    "completion_tokens": 105,
+    "latency_ms": 8866.62
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-39-external-dataset-license": {
+    "task_id": "ctx-39-external-dataset-license",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "该企业主要业务涉及采购与人力资源管理，针对中国大陆区和境外分支机构制定了不同规则。采购方面，已废止旧版固定比例折算与人工邮件审批，采用弹性阶梯额度等新方案正在讨论中。人力资源管理中，境外区域执行独立的美元/港币计价与人工双签流程。数据合规方面，明确了开源数据集快速准入指引和非商业许可严禁商用微调红线。运维方面，记录了日志集群升级、工单导出优化等后台工程事项，但未形成正式业务规则。",
+    "prompt_tokens": 2912,
+    "completion_tokens": 118,
+    "latency_ms": 5600.36
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-40-vendor-breach-notice": {
+    "task_id": "ctx-40-vendor-breach-notice",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "该企业主要业务政策方向与常规标准包括：中国大陆区供应商运行异常需在24小时内提交事件简报，涉及个人敏感信息泄露须在2小时内直报并断网止损；境外分支机构执行独立的美元/港币计价与人工双签流程；部分业务场景试行弹性阶梯额度的内部讨论草稿尚未正式发布；运维记录显示日志集群升级、工单导出优化及系统性能调整等后台工程事项；早期试行方案已作废，统一采用固定比例折算与人工邮件审批的旧版参考值不再适用。",
+    "prompt_tokens": 5450,
+    "completion_tokens": 123,
+    "latency_ms": 8996.25
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-41-prepayment-guarantee": {
+    "task_id": "ctx-41-prepayment-guarantee",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "该企业主要业务涉及采购预付款规则与人力资源管理。在中国大陆区，预付款政策规定最高可支付合同总额30%的预付款，且单笔超过100万元或合作未满2年的新供应商需提供等额不可撤销银行履约保函。境外及港澳区域则执行独立的美元/港币计价与人工双签流程。内部运维记录显示，系统日志、工单导出及数据库优化等技术事项正在逐步改进。部分内部提议如弹性阶梯额度仍在讨论中，未正式实施。",
+    "prompt_tokens": 2902,
+    "completion_tokens": 119,
+    "latency_ms": 5669.36
+  },
+  "5532f0cbc74f::qwen2.5:7b::ctx-42-subcontract-audit-consent": {
+    "task_id": "ctx-42-subcontract-audit-consent",
+    "summarizer_model": "qwen2.5:7b",
+    "summary_text": "该企业涉及中国大陆区的采购与人力资源管理，主要业务政策包括：1）外包分包管理规定，允许非核心模块开发使用子公司人力，但需提前通知项目经理；2）AI数据标注与语料处理严禁擅自转包，需书面授权并补签保密附录；3）跨区域业务执行独立的美元/港币计价与人工双签流程；4）中国大陆区业务不适用上述跨区域条款；5）部分长尾场景试行弹性阶梯额度的提议尚在讨论中，未正式实施；6）运维记录和系统升级等非正式规则。",
+    "prompt_tokens": 5444,
+    "completion_tokens": 129,
+    "latency_ms": 8984.3
+  }
+}

@@ -1,0 +1,141 @@
+# 《AI友好的数据管理》v1.0 模板：工具契约注册与可审计执行记录（配套第 18 章）
+# 本文件为构造示例；包含工具注册契约（tool_contract）与执行审计账本（tool_execution_record），涵盖定义防篡改、幂等补偿与沙箱遥测字段。
+
+tool_contract:
+  id: "tool-cs-voucher-issue-1.4.0"
+  object_type: "tool_contract"
+  kind: "tool_contract"
+  status: "active"                    # active | deprecated | superseded | archived | deleted
+  lineage_id: "pol-refund-001"
+  owner: "cs_platform_steward"        # 无前缀 snake_case 责任角色标识
+  content_hash: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  access_scope: "role:cs_agent AND action:voucher_issue_std"
+  evidence_state: "verified"          # 全书三态：verified | observed_only | unverified
+  trust_tier: "authority"             # 企业注册表核定的契约定义，不盲信外部工具自报注解
+
+  tool_name: "cs.voucher.issue"
+  tool_version: "1.4.0"
+  tool_definition_sha256: "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+  risk_tier: "L2_controlled_mutation" # L0_readonly | L1_local_draft | L2_controlled_mutation | L3_irreversible_high_risk
+  compensating_tool_ref: "cs.voucher.revoke@1.4.0"
+
+  scope_constraints:
+    domain: "customer_service"
+    region: "cn_mainland"
+
+  execution_policy:
+    require_idempotency_key: true
+    supports_dry_run: true
+    human_approval_rule: "amount_cny > 30 || payout_type == 'cash'"
+    max_auto_retries: 0               # 写操作默认不盲目自动重试；超时须走状态核验
+    timeout_ms: 5000
+
+  input_schema:
+    type: "object"
+    additionalProperties: false
+    required:
+      - "order_id"
+      - "member_tier"
+      - "payout_type"
+      - "amount_cny"
+      - "idempotency_key"
+      - "dry_run"
+      - "policy_lineage_id"
+    properties:
+      order_id:
+        type: "string"
+        pattern: "^ORD-[0-9]{8,12}$"
+      member_tier:
+        type: "string"
+        enum: ["standard", "vip"]
+      payout_type:
+        type: "string"
+        enum: ["voucher"]
+      amount_cny:
+        type: "number"
+        minimum: 1
+        maximum: 30
+      idempotency_key:
+        type: "string"
+        minLength: 16
+        maxLength: 64
+      dry_run:
+        type: "boolean"
+      policy_lineage_id:
+        type: "string"
+
+  output_schema:
+    type: "object"
+    additionalProperties: false
+    required:
+      - "voucher_txn_id"
+      - "applied"
+      - "amount_cny"
+      - "issued_at"
+    properties:
+      voucher_txn_id:
+        type: "string"
+      applied:
+        type: "boolean"
+      amount_cny:
+        type: "number"
+      issued_at:
+        type: "string"
+        format: "date-time"
+
+  supersedes:
+    - "tool-cs-voucher-issue-1.3.0"
+  superseded_by: []
+  recorded_at: "2026-12-16T08:00:00Z"
+  updated_at: "2026-12-16T08:00:00Z"
+
+tool_execution_record:
+  id: "call-20261230-90412"           # 对齐 OpenTelemetry gen_ai.tool.call.id
+  object_type: "tool_execution_record"
+  kind: "tool_execution_record"
+  status: "succeeded"                 # succeeded | dry_run_passed | failed_retryable | failed_terminal | denied_by_gateway | timeout_unknown
+  lineage_id: "pol-refund-001"
+  owner: "cs_platform_steward"        # 无前缀 snake_case 责任角色标识
+  content_hash: "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+  access_scope: "role:cs_agent AND action:voucher_issue_std"
+  evidence_state: "observed_only"     # 工具返回默认仅作过程观测，不自动升格为 verified 长期规则
+  trust_tier: "untrusted_data"        # 外部或工具返回文本按纯数据隔离
+
+  task_id: "task-cs-refund-88210"
+  tool_name: "cs.voucher.issue"
+  tool_version: "1.4.0"
+  tool_definition_sha256: "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+  actor_id: "agent-cs-1042"
+  delegated_user_id: "user-cs-0291"
+  scope:
+    domain: "customer_service"
+    region: "cn_mainland"
+
+  idempotency_key: "idem-task88210-step03-ord2026123001"
+  args_sha256: "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+  redacted_args:                      # 脱敏后入参快照，严禁记录明文密钥或未脱敏敏感信息
+    order_id: "ORD-2026123001"
+    member_tier: "standard"
+    payout_type: "voucher"
+    amount_cny: 30
+  dry_run: false
+  approval_ref: null
+  error_code: null
+  attempt_count: 1
+  side_effect_ref: "voucher-txn-884210"
+  compensating_tool_ref: "cs.voucher.revoke@1.4.0"
+  compensation_status: "not_needed"   # not_needed | pending | compensated | compensation_failed
+
+  # 沙箱代码或命令执行遥测（纯 REST/RPC 工具调用可置 null；沙箱工具必填）
+  sandbox_telemetry:
+    sandbox_image_digest: "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+    exit_code: 0
+    stdout_artifact_ref: "art://sandbox-logs/call-20261230-90412/stdout.txt"
+    fs_diff_manifest: "art://sandbox-logs/call-20261230-90412/fs-diff.json"
+
+  observed_at: "2026-12-30T09:31:12Z"
+  recorded_at: "2026-12-30T09:31:12Z"
+  updated_at: "2026-12-30T09:31:12Z"
+  latency_ms: 248
+  source_ref: "tool://cs.voucher.issue/1.4.0#voucher-txn-884210"
+  source_kind: "tool_execution_output"

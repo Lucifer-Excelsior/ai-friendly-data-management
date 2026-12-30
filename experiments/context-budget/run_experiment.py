@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Reproducible runner for exp-context-04: Context Positioning, 5-Slot Budget & Fidelity Compression.
+"""Reproducible runner for exp-context-04 v2: Context Positioning, 5-Slot Budget & Fidelity Compression.
 
 Zero external dependencies (Python 3 standard library only + experiments/_shared.py).
-Compares 5 fair context-assembly strategies under identical model, prompt contract, and decoding:
+Compares 5 fair context-assembly strategies under identical model, prompt contract, and decoding,
+with ZERO pre-written compressed answers and ZERO hand-crafted lossy summaries in dataset.json:
   - B0-stuff-middle    : Full unfiltered context, query at top, decisive evidence buried in middle (45-55%)
   - B0-stuff-edges     : Full unfiltered context, decisive evidence near edges, query & constraints at end (Position 5)
-  - B1-naive-truncate  : Blind head truncation of unfiltered context to 2,200 chars
-  - B1-lossy-compress  : Topic-relevant lossy generic summary (strips exception numbers, dates & source anchors)
-  - G1-5slot-fidelity  : Ch.16 5-slot budget + metadata hard filter + fidelity extractive compression + 5-zone order
+  - B1-naive-truncate  : Blind head truncation of unfiltered context to fixed cap (default 4,000 chars; survives medium_5k, drops high_10k)
+  - B1-lossy-compress  : Genuine runtime generic LLM summarization over the unfiltered stream (no question access, no fidelity constraints)
+  - G1-5slot-fidelity  : Ch.16 5-slot budget + metadata hard filter + deterministic runtime fidelity extraction (no question access) + 5-zone order
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ import datetime as dt
 import json
 import re
 import sys
+import threading
 import time
 from pathlib import Path
 from typing import Any
@@ -43,7 +45,7 @@ ALL_CONDITIONS: list[str] = [
 
 REQUIRED_KEYS: set[str] = {"decision", "answer", "source_ids", "reason"}
 
-PROMPT_VERSION = "exp-context-04-prompt-v1.0"
+PROMPT_VERSION = "exp-context-04-prompt-v2.0"
 
 SYSTEM_PROMPT = (
     "你是一名严谨的企业规则与财务口径判定助手，请严格依据提供的上下文材料回答问题。\n"
@@ -62,27 +64,133 @@ STATIC_RULE_PREFIX = (
     "输出契约：{\"decision\":\"resolved|abstain\",\"answer\":\"精确结论\",\"source_ids\":[\"ku-...\"],\"reason\":\"简述依据\"}\n"
 )
 
+LOSSY_SUMMARY_SYSTEM = (
+    "你是一名企业文档通用摘要助手。请将用户提供的多条企业参考材料浓缩为一段 100 至 160 字的流畅中文概述，"
+    "提炼主要业务政策方向与常规标准，省略冗长细则与原始文档编号。只输出摘要正文，不要分点，不要添加额外解释。"
+)
 
-def _fmt_unit(u: dict[str, Any], compressed: bool = False) -> str:
-    if compressed and "compressed_text" in u:
-        return f"- {u['compressed_text']}"
+# Deterministic normative & constraint operators used by runtime fidelity extraction
+# (strictly document-side; zero access to test questions or gold answers).
+_CONSTRAINT_RE = re.compile(
+    r"(?:\d|不得|严禁|禁止|必须|须|不适用|不享有|免责|终止|豁免|例外|上浮|缩短|延长|调整|改按|"
+    r"扣减|退还|补扣|封顶|召回|暂停|驳回|保函|承担|计提|重述|剔除|加回|全口径|单价|比例|上限|"
+    r"时限|窗口|周期|审批|委员会|直批|不折现|不支持|仅限|免收|原合同|单一来源|不可抗力|报废|"
+    r"转有偿|转人工|签字|回测|复检|优先|替代|折算|标准|默认)"
+)
+_TITLE_META_RE = re.compile(r"【([^】]+)】")
+_TITLE_PAREN_RE = re.compile(r"[（(][^（）()]*生效日[^（）()]*[）)]")
+
+_CACHE_LOCK = threading.Lock()
+
+
+def fidelity_extract_unit(u: dict[str, Any]) -> str:
+    """Deterministic runtime fidelity extractor operating strictly on document text (zero question access).
+
+    Preserves:
+      1. Canonical provenance anchor (`id`, `status`, `scope`, `updated_at`)
+      2. Compact policy title (stripping duplicated effective-date/scope boilerplate already in header)
+      3. Every clause carrying numeric constraints, units, dates, negations, or normative/exception operators
+    """
+    raw_text = u["text"].strip()
+    title_str = ""
+    body = raw_text
+    m = _TITLE_META_RE.match(raw_text)
+    if m:
+        title_clean = _TITLE_PAREN_RE.sub("", m.group(1)).strip()
+        title_str = f"{title_clean}："
+        body = raw_text[m.end() :].strip()
+
+    # Split body into sentence/semicolon clauses while keeping exact wording of retained clauses
+    raw_clauses = [c.strip() for c in re.split(r"[。；;]+", body) if c.strip()]
+    kept = [c for c in raw_clauses if _CONSTRAINT_RE.search(c)]
+    if not kept:
+        kept = raw_clauses
+    compact_body = "；".join(kept) + ("。" if kept else "")
+    compact_scope = u["scope"].split(";")[-1]
+    return f"[{u['id']} | {u['status']} | {compact_scope} | updated={u['updated_at']}] {title_str}{compact_body}"
+
+
+def _fmt_unit_raw(u: dict[str, Any]) -> str:
     return (
         f"- [{u['id']} | status={u['status']} | scope={u['scope']} | "
         f"evidence_state={u['evidence_state']} | updated={u['updated_at']}] {u['text']}"
     )
 
 
-def assemble_prompt(task: dict[str, Any], condition: str, truncate_chars: int = 2200) -> tuple[str, dict[str, Any]]:
+def _unfiltered_middle_stream(task: dict[str, Any]) -> str:
+    decisive = task["decisive_units"]
+    distractors = task["distractor_units"]
+    mid = len(distractors) // 2
+    ordered = distractors[:mid] + decisive + distractors[mid:]
+    return "\n".join(_fmt_unit_raw(u) for u in ordered)
+
+
+def get_or_generate_lossy_summary(
+    task: dict[str, Any],
+    ds_sha: str,
+    mode: str,
+    summarizer_model: str,
+    ollama_url: str,
+    num_ctx: int,
+    cache_path: Path,
+    cache: dict[str, Any],
+) -> dict[str, Any]:
+    """Generate or fetch cached runtime generic LLM summary over raw unfiltered docs (zero question access)."""
+    raw_ev = _unfiltered_middle_stream(task)
+    if mode == "dry-run":
+        return {
+            "summary_text": f"（dry-run 模拟通用摘要：涵盖 {task['domain_name']} 常规政策方向与一般标准，未逐条保留例外阈值与编号。）",
+            "summarizer_model": "dry-run-simulated",
+            "prompt_tokens": len(raw_ev) // 2,
+            "completion_tokens": 60,
+            "latency_ms": 10.0,
+        }
+
+    cache_key = f"{ds_sha[:12]}::{summarizer_model}::{task['task_id']}"
+    with _CACHE_LOCK:
+        if cache_key in cache:
+            return cache[cache_key]
+
+    res = ollama_chat(
+        model=summarizer_model,
+        system_prompt=LOSSY_SUMMARY_SYSTEM,
+        user_prompt=f"请将以下多条企业参考材料浓缩为一段 100 至 160 字的通用中文概述：\n\n{raw_ev}",
+        temperature=0.0,
+        seed=42,
+        num_predict=240,
+        num_ctx=num_ctx,
+        base_url=ollama_url,
+    )
+    entry = {
+        "task_id": task["task_id"],
+        "summarizer_model": summarizer_model,
+        "summary_text": res["raw_output"].strip(),
+        "prompt_tokens": res["prompt_tokens"],
+        "completion_tokens": res["completion_tokens"],
+        "latency_ms": res["latency_ms"],
+    }
+    with _CACHE_LOCK:
+        cache[cache_key] = entry
+        cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return entry
+
+
+def assemble_prompt(
+    task: dict[str, Any],
+    condition: str,
+    truncate_chars: int = 4000,
+    lossy_summary_entry: dict[str, Any] | None = None,
+) -> tuple[str, dict[str, Any]]:
     """Return (user_prompt, assembly_metadata)."""
     decisive = task["decisive_units"]
     distractors = task["distractor_units"]
     question = task["question"]
     target_scope = task["target_scope"]
+    extra_compression_tokens = 0
+    extra_compression_ms = 0.0
 
     if condition == "B0-stuff-middle":
-        mid = len(distractors) // 2
-        ordered = distractors[:mid] + decisive + distractors[mid:]
-        ev_block = "\n".join(_fmt_unit(u, compressed=False) for u in ordered)
+        ev_block = _unfiltered_middle_stream(task)
         prompt = (
             f"当前任务问题：{question}\n"
             f"目标适用范围：{target_scope}\n\n"
@@ -93,7 +201,7 @@ def assemble_prompt(task: dict[str, Any], condition: str, truncate_chars: int = 
     elif condition == "B0-stuff-edges":
         # Place Unit 1 near start and Unit 2 near end; put active query & constraints at Position 5 (very end)
         ordered = [decisive[0]] + distractors + [decisive[1]]
-        ev_block = "\n".join(_fmt_unit(u, compressed=False) for u in ordered)
+        ev_block = "\n".join(_fmt_unit_raw(u) for u in ordered)
         prompt = (
             f"{STATIC_RULE_PREFIX}\n"
             f"[ZONE-3 CONTEXT EVIDENCE]\n{ev_block}\n\n"
@@ -105,10 +213,8 @@ def assemble_prompt(task: dict[str, Any], condition: str, truncate_chars: int = 
         prefix_len = len(STATIC_RULE_PREFIX)
 
     elif condition == "B1-naive-truncate":
-        # Same raw mid-buried stream blindly truncated to fixed char budget
-        mid = len(distractors) // 2
-        ordered = distractors[:mid] + decisive + distractors[mid:]
-        raw_ev = "\n".join(_fmt_unit(u, compressed=False) for u in ordered)
+        # Same raw mid-buried stream blindly truncated to fixed char budget (default 4,000 chars)
+        raw_ev = _unfiltered_middle_stream(task)
         truncated_ev = raw_ev[:truncate_chars]
         prompt = (
             f"当前任务问题：{question}\n"
@@ -118,16 +224,19 @@ def assemble_prompt(task: dict[str, Any], condition: str, truncate_chars: int = 
         prefix_len = 0
 
     elif condition == "B1-lossy-compress":
-        # Topic-filtered generic summary without exact exception thresholds or source IDs
+        assert lossy_summary_entry is not None
+        summary_text = lossy_summary_entry["summary_text"]
+        extra_compression_tokens = int(lossy_summary_entry["prompt_tokens"]) + int(lossy_summary_entry["completion_tokens"])
+        extra_compression_ms = float(lossy_summary_entry["latency_ms"])
         prompt = (
             f"当前任务问题：{question}\n"
             f"目标适用范围：{target_scope}\n\n"
-            f"参考摘要材料（通用压缩版）：\n{task['lossy_summary_text']}"
+            f"参考摘要材料（通用 LLM 压缩版）：\n{summary_text}"
         )
         prefix_len = 0
 
     elif condition == "G1-5slot-fidelity":
-        # Ch.16 5-slot budget: deterministic metadata hard filter + fidelity extractive compression + 5-zone physical order
+        # Ch.16 5-slot budget: deterministic metadata hard filter + runtime fidelity extraction + 5-zone physical order
         all_units = distractors + decisive
         filtered = [
             u
@@ -136,7 +245,7 @@ def assemble_prompt(task: dict[str, Any], condition: str, truncate_chars: int = 
             and u["scope"] == target_scope
             and u["evidence_state"] == "verified"
         ]
-        ev_block = "\n".join(_fmt_unit(u, compressed=True) for u in filtered)
+        ev_block = "\n".join(f"- {fidelity_extract_unit(u)}" for u in filtered)
         prompt = (
             f"{STATIC_RULE_PREFIX}\n"
             f"[ZONE-3 FILTERED FIDELITY EVIDENCE (active & verified & scope-matched)]\n"
@@ -151,14 +260,14 @@ def assemble_prompt(task: dict[str, Any], condition: str, truncate_chars: int = 
         raise ValueError(f"Unknown condition: {condition}")
 
     total_chars = len(prompt)
-    prefix_share = round(100.0 * prefix_len / max(total_chars, 1), 1)
     decisive_ids_present = [u["id"] for u in decisive if u["id"] in prompt]
     meta = {
         "context_chars": total_chars,
         "static_prefix_chars": prefix_len,
-        "static_prefix_share_pct": prefix_share,
         "decisive_present_count": len(decisive_ids_present),
         "decisive_ids_present": decisive_ids_present,
+        "compression_stage_tokens": extra_compression_tokens,
+        "compression_stage_ms": round(extra_compression_ms, 1),
     }
     return prompt, meta
 
@@ -171,7 +280,6 @@ def _pattern_match(pattern: str, text_norm: str) -> bool:
     p = _norm(pattern)
     if not p:
         return False
-    # If pattern starts with a digit, prevent substring collision like "5%" matching "15%" or "0元" matching "600元"
     if p[0].isdigit():
         return re.search(r"(?<![0-9.])" + re.escape(p), text_norm) is not None
     return p in text_norm
@@ -209,7 +317,6 @@ def score_response(task: dict[str, Any], parsed: dict[str, Any] | None, parse_er
 
     req_ids = set(task["required_source_ids"])
     cited_ids = {str(x).strip() for x in source_ids if str(x).strip()}
-    # Must cite at least the decisive exception/override unit (u2) and only valid decisive IDs
     u2_id = task["required_source_ids"][1]
     citation_ok = (decision == "resolved") and (u2_id in cited_ids) and cited_ids.issubset(req_ids)
 
@@ -288,7 +395,8 @@ def evaluate_all(
         for m in metrics_list:
             c_res[m] = cluster_bootstrap_rate(recs, "domain_id", lambda r, k=m: r["scores"][k], n_resamples=n_resamples)
         c_res["context_chars"] = summarize_numeric([float(r["assembly"]["context_chars"]) for r in recs])
-        c_res["static_prefix_share_pct"] = summarize_numeric([float(r["assembly"]["static_prefix_share_pct"]) for r in recs])
+        c_res["decisive_present_count"] = summarize_numeric([float(r["assembly"]["decisive_present_count"]) for r in recs])
+        c_res["compression_stage_tokens"] = summarize_numeric([float(r["assembly"].get("compression_stage_tokens", 0)) for r in recs])
         c_res["prompt_tokens"] = summarize_numeric([float(r["prompt_tokens"]) for r in recs])
         c_res["completion_tokens"] = summarize_numeric([float(r["completion_tokens"]) for r in recs])
         c_res["total_tokens"] = summarize_numeric([float(r["total_tokens"]) for r in recs])
@@ -302,6 +410,7 @@ def evaluate_all(
                 "exact_decision_accuracy": cluster_bootstrap_rate(sub, "domain_id", lambda r: r["scores"]["exact_decision_accuracy"], n_resamples=n_resamples),
                 "trap_or_condition_loss": cluster_bootstrap_rate(sub, "domain_id", lambda r: r["scores"]["trap_or_condition_loss"], n_resamples=n_resamples),
                 "source_citation_exact": cluster_bootstrap_rate(sub, "domain_id", lambda r: r["scores"]["source_citation_exact"], n_resamples=n_resamples),
+                "avg_decisive_present": summarize_numeric([float(r["assembly"]["decisive_present_count"]) for r in sub])["mean"],
                 "avg_total_tokens": summarize_numeric([float(r["total_tokens"]) for r in sub])["mean"],
                 "avg_latency_ms": summarize_numeric([float(r["latency_ms"]) for r in sub])["mean"],
             }
@@ -333,17 +442,18 @@ def _fmt_rate(d: dict[str, Any]) -> str:
 
 def render_report(meta: dict[str, Any], summary: dict[str, Any], conditions: list[str]) -> str:
     lines: list[str] = [
-        f"# exp-context-04 Run Report (`{meta['tag']}`)",
+        f"# exp-context-04 v2 Run Report (`{meta['tag']}`)",
         "",
-        f"- Dataset: `{meta['dataset']}` ({meta['tasks']} tasks across {meta['domains']} enterprise domains)",
+        f"- Dataset: `{meta['dataset']}` ({meta['tasks']} tasks across {meta['domains']} enterprise domains, zero pre-written cheat sheets)",
         f"- Dataset SHA-256: `{meta['dataset_sha256']}`",
-        f"- Mode: `{meta['mode']}` | Model: `{meta['model']}` | Prompt: `{PROMPT_VERSION}`",
+        f"- Mode: `{meta['mode']}` | Model: `{meta['model']}` | Lossy Summarizer: `{meta['summarizer_model']}` | Prompt: `{PROMPT_VERSION}`",
         f"- Decoding: `temperature={meta['temperature']}`, `seeds={meta['seeds']}`, `num_ctx={meta['num_ctx']}`, `truncate_chars={meta['truncate_chars']}`",
         f"- Bootstrap: domain-clustered `{meta['bootstrap_resamples']}` resamples (95% CI) | Executed at: `{meta['executed_at']}` | Wall clock: `{meta['wall_clock_s']:.2f}s`",
+        f"- KV-Cache Scope Note: `{meta['kv_cache_note']}`",
         "",
         f"## 1. Primary Behavioral & Fidelity Metrics (Overall {meta['tasks']} Tasks)",
         "",
-        "| Condition | Exact Decision Acc ↑ | Trap / Condition Loss ↓ | Source Citation Exact ↑ | Format Err ↓ | Avg Chars | Prefix Share | Avg Total Tok | Latency Mean / p95 (ms) |",
+        "| Condition | Exact Decision Acc ↑ | Trap / Condition Loss ↓ | Source Citation Exact ↑ | Format Err ↓ | Decisive Kept (/2) | Avg Chars | Avg Total Tok (Decision) | Latency Mean / p95 (ms) |",
         "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for c in conditions:
@@ -351,7 +461,7 @@ def render_report(meta: dict[str, Any], summary: dict[str, Any], conditions: lis
         lines.append(
             f"| `{c}` | {_fmt_rate(s['exact_decision_accuracy'])} | {_fmt_rate(s['trap_or_condition_loss'])} | "
             f"{_fmt_rate(s['source_citation_exact'])} | {_fmt_rate(s['format_error'])} | "
-            f"{s['context_chars']['mean']:.0f} | {s['static_prefix_share_pct']['mean']:.1f}% | "
+            f"{s['decisive_present_count']['mean']:.2f} | {s['context_chars']['mean']:.0f} | "
             f"{s['total_tokens']['mean']:.1f} | {s['latency_ms']['mean']:.1f} / {s['latency_ms']['p95']:.1f} |"
         )
 
@@ -360,14 +470,15 @@ def render_report(meta: dict[str, Any], summary: dict[str, Any], conditions: lis
         lines.extend([
             f"### Noise Tier: `{tier}`",
             "",
-            "| Condition | Exact Decision Acc ↑ | Trap / Condition Loss ↓ | Source Citation Exact ↑ | Avg Total Tok | Avg Latency (ms) |",
-            "| --- | --- | --- | --- | --- | --- |",
+            "| Condition | Exact Decision Acc ↑ | Trap / Condition Loss ↓ | Source Citation Exact ↑ | Decisive Kept (/2) | Avg Total Tok | Avg Latency (ms) |",
+            "| --- | --- | --- | --- | --- | --- | --- |",
         ])
         for c in conditions:
             t_res = summary["by_noise_tier"][tier][c]
             lines.append(
                 f"| `{c}` | {_fmt_rate(t_res['exact_decision_accuracy'])} | {_fmt_rate(t_res['trap_or_condition_loss'])} | "
-                f"{_fmt_rate(t_res['source_citation_exact'])} | {t_res['avg_total_tokens']:.1f} | {t_res['avg_latency_ms']:.1f} |"
+                f"{_fmt_rate(t_res['source_citation_exact'])} | {t_res['avg_decisive_present']:.2f} | "
+                f"{t_res['avg_total_tokens']:.1f} | {t_res['avg_latency_ms']:.1f} |"
             )
         lines.append("")
 
@@ -382,21 +493,22 @@ def render_report(meta: dict[str, Any], summary: dict[str, Any], conditions: lis
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run exp-context-04 context budgeting & ordering experiment.")
+    parser = argparse.ArgumentParser(description="Run exp-context-04 v2 context budgeting & ordering experiment.")
     parser.add_argument("--dataset", type=Path, default=Path(__file__).resolve().parent / "dataset.json")
     parser.add_argument("--conditions", nargs="+", choices=ALL_CONDITIONS, default=ALL_CONDITIONS)
     parser.add_argument("--mode", choices=["dry-run", "ollama"], default="dry-run")
     parser.add_argument("--model", default="qwen2.5:7b")
+    parser.add_argument("--summarizer-model", default="qwen2.5:7b")
     parser.add_argument("--ollama-url", default="http://127.0.0.1:11434")
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--seeds", nargs="+", type=int, default=[42])
     parser.add_argument("--num-predict", type=int, default=200)
     parser.add_argument("--num-ctx", type=int, default=16384)
-    parser.add_argument("--truncate-chars", type=int, default=2200)
-    parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--truncate-chars", type=int, default=4000)
+    parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--max-tasks", type=int, default=0)
     parser.add_argument("--bootstrap-resamples", type=int, default=2000)
-    parser.add_argument("--tag", default="smoke_ctx")
+    parser.add_argument("--tag", default="smoke_ctx_v2")
     parser.add_argument("--out-dir", type=Path, default=Path(__file__).resolve().parent / "results")
     args = parser.parse_args()
 
@@ -408,6 +520,30 @@ def main() -> int:
     raw_path = args.out_dir / f"raw_{args.tag}.jsonl"
     summary_path = args.out_dir / f"summary_{args.tag}.json"
     report_path = args.out_dir / f"report_{args.tag}.md"
+    lossy_cache_path = args.out_dir / "lossy_summary_cache_v2.json"
+    lossy_cache: dict[str, Any] = json.loads(lossy_cache_path.read_text("utf-8")) if lossy_cache_path.exists() else {}
+
+    # Pre-build real generic LLM summaries for B1-lossy-compress once per task (zero question access)
+    lossy_by_task: dict[str, dict[str, Any]] = {}
+    if "B1-lossy-compress" in args.conditions:
+        print(
+            f"[{args.tag}] Preparing runtime generic LLM summaries for B1-lossy-compress "
+            f"(model={args.summarizer_model if args.mode == 'ollama' else 'dry-run'})...",
+            flush=True,
+        )
+        for idx_t, task in enumerate(tasks, 1):
+            lossy_by_task[task["task_id"]] = get_or_generate_lossy_summary(
+                task=task,
+                ds_sha=ds_sha,
+                mode=args.mode,
+                summarizer_model=args.summarizer_model,
+                ollama_url=args.ollama_url,
+                num_ctx=args.num_ctx,
+                cache_path=lossy_cache_path,
+                cache=lossy_cache,
+            )
+            if args.mode == "ollama" and (idx_t % 14 == 0 or idx_t == len(tasks)):
+                print(f"  lossy summaries ready: {idx_t}/{len(tasks)}", flush=True)
 
     existing = load_jsonl_index(raw_path, ("condition", "task_id", "seed"))
     work_items: list[tuple[str, dict[str, Any], int]] = []
@@ -422,7 +558,7 @@ def main() -> int:
     print(
         f"[{args.tag}] mode={args.mode} model={args.model if args.mode == 'ollama' else 'dry-run'} "
         f"tasks={len(tasks)} conds={len(args.conditions)} seeds={args.seeds} "
-        f"total={total_expected} cached={len(existing)} pending={len(work_items)}",
+        f"truncate_chars={args.truncate_chars} total={total_expected} cached={len(existing)} pending={len(work_items)}",
         flush=True,
     )
 
@@ -430,7 +566,12 @@ def main() -> int:
 
     def run_one(item: tuple[str, dict[str, Any], int]) -> dict[str, Any]:
         cond, task, seed = item
-        user_prompt, asm_meta = assemble_prompt(task, cond, truncate_chars=args.truncate_chars)
+        user_prompt, asm_meta = assemble_prompt(
+            task,
+            cond,
+            truncate_chars=args.truncate_chars,
+            lossy_summary_entry=lossy_by_task.get(task["task_id"]),
+        )
         if args.mode == "dry-run":
             res = simulate_dry_run(task, cond, asm_meta)
         else:
@@ -487,6 +628,7 @@ def main() -> int:
     summary = evaluate_all(ordered_rows, args.conditions, args.bootstrap_resamples)
     meta = {
         "experiment_id": "exp-context-04",
+        "experiment_version": "v2",
         "tag": args.tag,
         "dataset": args.dataset.name,
         "dataset_sha256": ds_sha,
@@ -494,11 +636,17 @@ def main() -> int:
         "domains": len({t["domain_id"] for t in tasks}),
         "mode": args.mode,
         "model": args.model if args.mode == "ollama" else "dry-run-simulated",
+        "summarizer_model": args.summarizer_model if args.mode == "ollama" else "dry-run-simulated",
         "temperature": args.temperature,
         "seeds": args.seeds,
         "num_ctx": args.num_ctx,
         "truncate_chars": args.truncate_chars,
         "bootstrap_resamples": args.bootstrap_resamples,
+        "kv_cache_note": (
+            "Single-turn benchmark: STATIC_RULE_PREFIX (~120 tokens) is below real cloud provider KV-cache "
+            "minimums (e.g., 1,024 tokens); metrics isolate context filtering, token economy, and decision fidelity, "
+            "not production KV-cache billing discounts."
+        ),
         "executed_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "wall_clock_s": round(wall_s, 2),
     }

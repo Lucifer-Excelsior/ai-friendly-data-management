@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://afdm.example.org/schemas/inference-output/1.0.0.json",
+  "title": "AFDM Canonical Inference Output Contract (v1.0)",
+  "description": "4-state discriminated union output contract aligned with Chapters 15 and 16 of AI-Friendly Data Management. Designed for Stage-1 constrained decoding (OpenAI Structured Outputs strict: true and vLLM XGrammar / FSM) paired with Stage-2 deterministic Pydantic validation.",
+  "$comment": "STAGE-1 vs STAGE-2 CONTRACT SPLIT: (1) Uses a 4-branch `oneOf` discriminated union on `decision_status` with single-value `enum` tags and zero `allOf`/`if`/`then` or `const`, avoiding non-regular grammar fallback. Note: APIs that reject root-level `oneOf` (such as OpenAI Structured Outputs `strict: true`) can wrap this union in a single root key or map the mutually exclusive `oneOf` branches to `anyOf` without altering any branch contract. (2) `reasoning_summary` is placed FIRST in property order so autoregressive left-to-right constrained decoding articulates evidence-grounded reasoning before locking `decision_status`, `decision`, and `action`. (3) Keywords unsupported by FSM/XGrammar/strict-mode decoders (`uniqueItems`, `minItems`, `maxItems`, `minLength`, `maxLength`) are intentionally omitted from Stage-1. Stage-2 Pydantic `@model_validator` MUST deterministically enforce: set-uniqueness of `source_ids` and `missing_or_conflict_refs`, allowlist membership of every `source_ids` element against the active request's verified `reference_data` IDs, state cardinality (`resolved`: len(source_ids) >= 1; `abstain`: len(source_ids) == 0; `partial`: len(source_ids) >= 1 and len(missing_or_conflict_refs) >= 1), and domain business caps (e.g., payout limits). (4) Optional `extensions` is nullable and listed in `required` for `strict: true` compatibility, keeping Ch.15 core keys and Ch.16 domain extensions 100% mutually compatible.",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/ResolvedOutput" },
+    { "$ref": "#/$defs/PartialOutput" },
+    { "$ref": "#/$defs/AbstainOutput" },
+    { "$ref": "#/$defs/EscalateOutput" }
+  ],
+  "$defs": {
+    "ConfidenceBand": {
+      "type": "string",
+      "enum": ["high", "medium", "low"],
+      "description": "Coarse qualitative confidence band; never used as an uncalibrated probability."
+    },
+    "Extensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Domain-specific extension payload isolated from core contract keys (Ch.15/Ch.16 compatible). Customize properties per domain contract while preserving `additionalProperties: false` and full `required` lists for strict constrained decoding.",
+      "required": [
+        "missing_evidence",
+        "policy_exceptions_checked"
+      ],
+      "properties": {
+        "missing_evidence": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Missing documents or fields required before auto-approval or review (Ch.16)."
+        },
+        "policy_exceptions_checked": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Policy exception IDs or clauses explicitly verified during evaluation (Ch.16)."
+        }
+      }
+    },
+    "NullableExtensions": {
+      "anyOf": [
+        { "$ref": "#/$defs/Extensions" },
+        { "type": "null" }
+      ],
+      "description": "Optional Ch.16 domain extension object; emit `null` when unused."
+    },
+    "ResolvedOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Sufficient active, verified evidence supports applying a rule directly. Stage-2 Pydantic `@model_validator` must verify `len(source_ids) >= 1`, uniqueness, allowlist membership, and domain business caps.",
+      "required": [
+        "reasoning_summary",
+        "contract_version",
+        "decision_status",
+        "decision",
+        "action",
+        "source_ids",
+        "missing_or_conflict_refs",
+        "confidence_band",
+        "extensions"
+      ],
+      "properties": {
+        "reasoning_summary": {
+          "type": "string",
+          "description": "Evidence-grounded rationale emitted FIRST before verdict tokens; supersedes trailing `reason`."
+        },
+        "contract_version": {
+          "type": "string",
+          "enum": ["1.0.0"],
+          "description": "Semantic version of this output contract."
+        },
+        "decision_status": {
+          "type": "string",
+          "enum": ["resolved"],
+          "description": "Discriminator for the resolved branch."
+        },
+        "decision": {
+          "type": "string",
+          "description": "Concise structured decision code or normalized outcome."
+        },
+        "action": {
+          "type": "string",
+          "enum": ["apply_rule"],
+          "description": "Permitted action for a fully resolved decision."
+        },
+        "source_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Verified reference_data IDs supporting the decision (uniqueness, non-empty, and allowlist enforced in Stage-2 Pydantic validator)."
+        },
+        "missing_or_conflict_refs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Empty array for resolved state (enforced in Stage-2 Pydantic validator)."
+        },
+        "confidence_band": { "$ref": "#/$defs/ConfidenceBand" },
+        "extensions": { "$ref": "#/$defs/NullableExtensions" }
+      }
+    },
+    "PartialOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Verified evidence covers only a subset of the request while specific items remain missing or unresolved. Stage-2 Pydantic `@model_validator` must verify `len(source_ids) >= 1`, `len(missing_or_conflict_refs) >= 1`, uniqueness, and allowlist membership.",
+      "required": [
+        "reasoning_summary",
+        "contract_version",
+        "decision_status",
+        "decision",
+        "action",
+        "source_ids",
+        "missing_or_conflict_refs",
+        "confidence_band",
+        "extensions"
+      ],
+      "properties": {
+        "reasoning_summary": {
+          "type": "string",
+          "description": "Evidence-grounded rationale emitted FIRST explaining what is verified versus what is missing."
+        },
+        "contract_version": {
+          "type": "string",
+          "enum": ["1.0.0"],
+          "description": "Semantic version of this output contract."
+        },
+        "decision_status": {
+          "type": "string",
+          "enum": ["partial"],
+          "description": "Discriminator for the partial branch."
+        },
+        "decision": {
+          "type": "string",
+          "description": "Concise summary of the verified subset outcome."
+        },
+        "action": {
+          "type": "string",
+          "enum": ["answer_verified_subset"],
+          "description": "Permitted action for partial coverage."
+        },
+        "source_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Verified reference_data IDs backing the answered subset (non-empty, unique, allowlisted in Stage-2)."
+        },
+        "missing_or_conflict_refs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Identifiers or gap markers for unanswered portions (non-empty and unique in Stage-2)."
+        },
+        "confidence_band": { "$ref": "#/$defs/ConfidenceBand" },
+        "extensions": { "$ref": "#/$defs/NullableExtensions" }
+      }
+    },
+    "AbstainOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Required authoritative evidence is missing or unverified; the system must abstain cleanly rather than guess. Stage-2 Pydantic `@model_validator` must verify `len(source_ids) == 0` and uniqueness of `missing_or_conflict_refs`.",
+      "required": [
+        "reasoning_summary",
+        "contract_version",
+        "decision_status",
+        "decision",
+        "action",
+        "source_ids",
+        "missing_or_conflict_refs",
+        "confidence_band",
+        "extensions"
+      ],
+      "properties": {
+        "reasoning_summary": {
+          "type": "string",
+          "description": "Evidence-grounded rationale emitted FIRST explaining why the system must abstain."
+        },
+        "contract_version": {
+          "type": "string",
+          "enum": ["1.0.0"],
+          "description": "Semantic version of this output contract."
+        },
+        "decision_status": {
+          "type": "string",
+          "enum": ["abstain"],
+          "description": "Discriminator for the abstain branch."
+        },
+        "decision": {
+          "type": "string",
+          "enum": ["unknown"],
+          "description": "Locked sentinel value preventing fabricated answers on abstention."
+        },
+        "action": {
+          "type": "string",
+          "enum": ["ask_or_inspect_source", "request_confirmation"],
+          "description": "Permitted safe follow-up actions when abstaining."
+        },
+        "source_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Must be empty on abstention (zero-length enforced in Stage-2 Pydantic validator)."
+        },
+        "missing_or_conflict_refs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Missing source anchors or unresolved references causing abstention."
+        },
+        "confidence_band": { "$ref": "#/$defs/ConfidenceBand" },
+        "extensions": { "$ref": "#/$defs/NullableExtensions" }
+      }
+    },
+    "EscalateOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Authoritative rules conflict, a business threshold is exceeded, or human approval is mandatory. Stage-2 Pydantic `@model_validator` enforces uniqueness, allowlist membership on any cited `source_ids`, and business routing rules.",
+      "required": [
+        "reasoning_summary",
+        "contract_version",
+        "decision_status",
+        "decision",
+        "action",
+        "source_ids",
+        "missing_or_conflict_refs",
+        "confidence_band",
+        "extensions"
+      ],
+      "properties": {
+        "reasoning_summary": {
+          "type": "string",
+          "description": "Evidence-grounded rationale emitted FIRST detailing the policy conflict or approval trigger."
+        },
+        "contract_version": {
+          "type": "string",
+          "enum": ["1.0.0"],
+          "description": "Semantic version of this output contract."
+        },
+        "decision_status": {
+          "type": "string",
+          "enum": ["escalate"],
+          "description": "Discriminator for the escalate branch."
+        },
+        "decision": {
+          "type": "string",
+          "description": "Structured escalation reason code (e.g. policy_conflict_detected or exceeds_auto_claim_limit)."
+        },
+        "action": {
+          "type": "string",
+          "enum": ["route_to_steward", "human_approval_required"],
+          "description": "Permitted escalation routes to a data steward or human approver."
+        },
+        "source_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Verified reference_data IDs triggering escalation (allowlisted and unique in Stage-2)."
+        },
+        "missing_or_conflict_refs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Conflicting rule IDs or missing authorization anchors requiring human adjudication."
+        },
+        "confidence_band": { "$ref": "#/$defs/ConfidenceBand" },
+        "extensions": { "$ref": "#/$defs/NullableExtensions" }
+      }
+    }
+  }
+}

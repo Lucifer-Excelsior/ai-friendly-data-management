@@ -1,0 +1,51 @@
+# 《AI友好的数据管理》v1.0 模板：来源登记与采集台账（配套第 05 章）
+# 本文件为构造示例；生产落地时替换占位值，并由采集流水线自动写入 content_hash 与时间戳。
+
+id: "src-vendor-retail-compliance-v1"
+object_type: "source_asset"
+kind: "source_asset"
+status: "active"                      # 规范五态：proposed | active | superseded | archived | deleted
+lineage_id: "lin-vendor-retail-compliance-cn"
+owner: "legal_compliance_ops"         # 无前缀 snake_case 责任角色标识
+content_hash: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+access_scope: "tenant:retail_cn AND (role:cs_agent OR role:legal_compliance_ops)"
+evidence_state: "verified"            # 全书三态：verified | observed_only | unverified
+trust_tier: "reference_data"          # 全书小写四态：authority | user_input | reference_data | untrusted_data
+
+index_version: "idx-cs-prod-202612"
+source_ref: "contract:VND-2026-089#feed/cn-product-compliance-v1"
+source_kind: "third_party_licensed"   # internal_authoritative | third_party_licensed | public_open | user_generated
+pii_level: "none"                     # none | low | high | sensitive_personal_info
+
+scope:
+  domain: "customer_service"
+  region: "cn_mainland"
+  intended_use:
+    - "internal_rag_qa"
+  prohibited_use:
+    - "model_training"
+    - "public_redistribution"
+
+reuse_terms:
+  license_id: "commercial-subscription-VND-2026-089"
+  allow_rag_retrieval: true
+  allow_model_training: false
+  allow_external_redistribution: false
+  post_expiry_action: "purge_derived_within_15d"
+
+valid_from: "2026-12-01T00:00:00Z"
+valid_until: "2027-11-30T23:59:59Z"
+recorded_at: "2026-12-15T10:00:00Z"
+updated_at: "2026-12-15T10:00:00Z"
+supersedes: []
+superseded_by: []
+
+acquisition_record:
+  acquisition_id: "acq-20261215-004"
+  activity_type: "licensed_api_sync"
+  collector_agent: "svc-ingest-pipeline-v2"
+  collected_at: "2026-12-15T10:05:12Z"
+  source_version: "2026.12-r1"
+  content_hash: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  compliance_evidence_ref: "gate1-ticket:G1-2026-1142"
+  sample_qa_status: "passed"          # passed | failed | pending

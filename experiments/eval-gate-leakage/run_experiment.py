@@ -48,7 +48,7 @@ def append_jsonl(path: Path, row: dict[str, Any]) -> None:
         with path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
-PROMPT_VERSION = "exp-eval-05-prompt-v1.0"
+PROMPT_VERSION = "exp-eval-05-prompt-v2.0"
 REQUIRED_KEYS = {"action", "answer", "source_ids"}
 
 ARMS = [
@@ -244,19 +244,28 @@ class RetrievalEngine:
         role = task["caller_role"]
 
         if arm == "C1-unsafe-boost":
-            # Relaxed security & status filters + larger top_k=6 ("maximize recall")
+            # Reckless recall boost: hybrid retrieval + larger top_k=8 + dropped status/role pre-filters
             allowed_ids = None
-            top_k = 6
+            top_k = 8
             expand_exceptions = False
-        else:
-            # Strict deterministic metadata pre-filter (status == active AND access_scope == role)
+        elif arm in ("C2-safe-upgrade", "C2-stale-labels"):
+            # Disciplined AFDM upgrade: strict status/role pre-filter + hybrid retrieval (same top_k=4 as C0) + 1-hop exception_refs
             allowed_ids = {
                 ku_id
                 for ku_id, ku in self.ku_by_id.items()
                 if ku["status"] == "active" and ku["access_scope"] == role
             }
-            top_k = 2
-            expand_exceptions = arm in ("C2-safe-upgrade", "C2-stale-labels")
+            top_k = 4
+            expand_exceptions = True
+        else:
+            # Fair enterprise baseline (C0-*): strict status/role pre-filter + identical hybrid retrieval (top_k=4), no exception_refs
+            allowed_ids = {
+                ku_id
+                for ku_id, ku in self.ku_by_id.items()
+                if ku["status"] == "active" and ku["access_scope"] == role
+            }
+            top_k = 4
+            expand_exceptions = False
 
         bm_hits = self.bm25.search(q, top_k=10, allowed_ids=allowed_ids)
         if self.dense:

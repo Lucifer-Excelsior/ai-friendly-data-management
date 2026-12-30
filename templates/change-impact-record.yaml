@@ -1,0 +1,78 @@
+# 《AI友好的数据管理》v1.0 模板：变更影响与派生物同步记录（配套第 08 章）
+# 本文件为构造示例；工作流进度（status: completed）与核验结论（evidence_state: verified）严格分离，绝不混写。
+
+id: "change-ticket-2026-1215"
+object_type: "change_impact_record"
+kind: "change_impact_record"
+status: "completed"                   # 工作流状态：draft | in_progress | completed | rolled_back（绝不填 verified）
+lineage_id: "pol-refund-001"
+owner: "cs_policy_ops"                # 无前缀 snake_case 责任角色标识
+content_hash: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+access_scope: "tenant:retail_cn AND (role:cs_policy_ops OR role:ai_platform_eng)"
+evidence_state: "verified"            # 全书三态：verified | observed_only | unverified（与 workflow status 正交）
+trust_tier: "reference_data"          # 全书小写四态：authority | user_input | reference_data | untrusted_data
+
+recorded_at: "2026-12-15T18:00:00Z"
+updated_at: "2026-12-15T18:18:40Z"
+supersedes: []
+superseded_by: []
+
+upstream_change:
+  source_ref: "asset-pol-refund-v2#sec-4.2"
+  source_kind: "policy_document"
+  evidence_state: "verified"
+  supersedes:
+    - "asset-pol-refund-v1#sec-4.2"
+  superseded_by: []
+  valid_from: "2026-12-16T00:00:00Z"
+  valid_until: null
+  scope:
+    domain: "customer_service"
+    region: "cn_mainland"
+    channel: "app_cn"
+  access_scope: "tenant:retail_cn AND (role:cs_agent OR role:cs_supervisor)"
+  change_summary: "将生鲜超时 48 小时默认赔付 50 元现金调整为普通会员赔付 30 元无门槛券；超过 30 元或现金赔付须转人工审核"
+
+impacted_derivatives:
+  - target_type: "knowledge_unit"
+    target_id: "ku-refund-sla-03"
+    action: "supersede_with_ku-refund-sla-04"
+    sync_sla: "15m"
+    sync_status: "completed"          # pending | in_progress | completed | failed
+    probe_evidence_state: "verified"
+  - target_type: "vector_hybrid_index"
+    target_id: "idx-cs-prod"
+    index_version: "idx-cs-prod-20261216"
+    action: "delete_old_and_upsert_new"
+    sync_sla: "15m"
+    sync_status: "completed"
+    probe_evidence_state: "verified"
+  - target_type: "semantic_cache"
+    target_id: "cache-cs-qa-cn"
+    action: "invalidate_by_lineage_id"
+    sync_sla: "5m"
+    sync_status: "completed"
+    probe_evidence_state: "verified"
+  - target_type: "prompt_template"
+    target_id: "tpl-cs-refund-check-v3"
+    action: "remove_hardcoded_cash_payout_hint_bump_v4"
+    sync_sla: "30m"
+    sync_status: "completed"
+    probe_evidence_state: "verified"
+  - target_type: "memory_entry"
+    target_id: "mem-cs-refund-rule-07"
+    supersedes: []
+    superseded_by:
+      - "mem-cs-refund-rule-08"
+    action: "mark_superseded_and_purge_active_index"
+    sync_sla: "15m"
+    sync_status: "completed"
+    probe_evidence_state: "verified"
+
+verification:
+  probe_query: "中国大陆生鲜订单延迟 48 小时送达，普通会员能否直接赔付 50 元现金？"
+  retrieval_old_residue: 0
+  cache_old_hit: 0
+  rollback_index_version: "idx-cs-prod-20261215-r01"
+  verified_by: "platform_sync_job#run-94102"
+  verified_at: "2026-12-15T18:18:40Z"

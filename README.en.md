@@ -2,9 +2,9 @@
 
 **Engineering, governance, and organizational guidance across the lifecycle of training, inference, and AI agents**
 
-[中文](README.md) · [Book outline](book/README.en.md) · [Manifesto (v0.2.0 reviewed)](articles/01-manifesto.en.md) · [Chapter 1](book/ch-01.en.md) · [Empirical Suite](experiments/BENCHMARK_SUITE.en.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [License](LICENSE.md)
+[中文](README.md) · [Book outline](book/README.en.md) · [Manifesto (reviewed)](articles/01-manifesto.en.md) · [Chapter 1](book/ch-01.en.md) · [Appendices A/B/C](book/appendix-a-glossary.en.md) · [18 Templates](templates/README.md) · [Empirical Suite](experiments/BENCHMARK_SUITE.en.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [License](LICENSE.md)
 
-> **v0.9.0-rc2 Release Candidate (62 bilingual core documents Chief-Editor reviewed: 24 chapters + Manifesto + Suite Overview + 5 companion experiments).** Every chapter across all six parts and the full five-experiment empirical suite (**6,555 real local dual-model calls** / **6,891 archived evaluation rows**, empirically backfilled across 11 chapter pairs) have passed Chief-Editor review (`status: reviewed`), backed by bilingual starter templates, 24 verified primary-source ledgers (119 references), and automated cross-book schema/RACI/parity regression guards. Ahead of `v1.0.0`, the release candidate remains open for replications across additional model families, desensitized enterprise field cases, community feedback, and professional legal review of `LICENSE.md`.
+> **v1.0.0-rc1 Release Candidate (68 bilingual core documents Chief-Editor reviewed: 24 chapters + Manifesto + Appendices A/B/C + Suite Overview + 5 clean experiments).** Completed the full-book China Machine Press pre-publication overhaul (24 ZH chapters slimmed from 489,225 → ~434k chars, +26 runnable Python/SQL/Rego/Bash engineering code blocks, 10+ verified real industry cases, redundant RACI tables cut 22 → 3, 0 unread paid ISO/IEC standards) and the clean five-experiment empirical suite (**6,597 real local calls** / **6,891 archived JSONL evaluation rows** + **42 archived online LLM summaries** across `qwen3.6:35b-a3b`, `qwen2.5:7b`, and `bge-m3`, including fair-baseline `v2` reruns for `exp-context-04` and `exp-eval-05`), backed by **18 `v1.0` production starter templates**, a unified GB/T 7714-2015 bibliography, and Dual-Track Legal Boundary planning drafts (`LICENSE.md` v0.1 remains unchanged pending maintainer and publisher legal sign-off).
 
 ## Purpose and audience
 
@@ -25,25 +25,28 @@ This book is written as a practical guide for two complementary audiences:
 4. Retrieval, inference, and context management.
 5. Agents and layered memory.
 6. Continuous improvement, retirement, and organizational implementation.
+7. Canonical Appendices (A: Glossary, B: `BaseEnvelope` & 18 Templates, C: GB/T 7714-2015 Bibliography & Open Standards).
 
 See the [full proposed outline](book/README.en.md). Organizations using off-the-shelf models may skip the training and adaptation chapters in Part III (Chapters 09–11) while still completing Chapter 12 on evaluation datasets; quality, provenance, permissions, versioning, accountability, and cost apply across every active stage.
 
 ## Available materials
 
-- **Complete Reviewed Bilingual Manuscript (`v0.9.0-rc2`, 62/62 core files `status: reviewed`: 24 chapters + Manifesto + Suite Overview + 5 experiments × 2 languages)**:
+- **Complete Reviewed Bilingual Manuscript (`v1.0.0-rc1`, 68/68 core files `status: reviewed`: 24 chapters + Manifesto + Appendices A/B/C + Suite Overview + 5 experiments × 2 languages)**:
   - [Book Outline (English)](book/README.en.md) · [中文目录](book/README.md)
-  - [Manifesto (English, v0.2.0 reviewed)](articles/01-manifesto.en.md) · [中文宣言](articles/01-manifesto.md)
-  - **Part I — Reviewed (`v0.2.0`)**: [Ch. 01](book/ch-01.en.md) · [Ch. 02](book/ch-02.en.md) · [Ch. 03](book/ch-03.en.md) · [Ch. 04](book/ch-04.en.md)
-  - **Part II — Reviewed (`v0.3.0`)**: [Ch. 05](book/ch-05.en.md) · [Ch. 06](book/ch-06.en.md) · [Ch. 07](book/ch-07.en.md) · [Ch. 08](book/ch-08.en.md)
-  - **Part III — Reviewed (`v0.9.0-rc1`)**: [Ch. 09](book/ch-09.en.md) · [Ch. 10](book/ch-10.en.md) · [Ch. 11](book/ch-11.en.md) · [Ch. 12](book/ch-12.en.md)
-  - **Part IV — Reviewed (`v0.3.0`)**: [Ch. 13](book/ch-13.en.md) · [Ch. 14](book/ch-14.en.md) · [Ch. 15](book/ch-15.en.md) · [Ch. 16](book/ch-16.en.md)
-  - **Part V — Reviewed (`v0.2.0` / `v0.9.0-rc1`)**: [Ch. 17](book/ch-17.en.md) · [Ch. 18](book/ch-18.en.md) · [Ch. 19](book/ch-19.en.md) · [Ch. 20](book/ch-20.en.md)
-  - **Part VI — Reviewed (`v0.9.0-rc1`)**: [Ch. 21](book/ch-21.en.md) · [Ch. 22](book/ch-22.en.md) · [Ch. 23](book/ch-23.en.md) · [Ch. 24](book/ch-24.en.md)
-  - **Companion Empirical Benchmark Suite (5 Reviewed Zero-Dependency Suites, 6,555 Real Local Calls / 6,891 Evaluation Rows across `qwen3.6:35b-a3b`, `qwen2.5:7b` & `bge-m3`)**:
+  - [Manifesto (English, v1.0.0-draft reviewed)](articles/01-manifesto.en.md) · [中文宣言](articles/01-manifesto.md)
+  - **Part I — Reviewed (`v1.0.0-draft`)**: [Ch. 01](book/ch-01.en.md) · [Ch. 02](book/ch-02.en.md) · [Ch. 03](book/ch-03.en.md) · [Ch. 04](book/ch-04.en.md)
+  - **Part II — Reviewed (`v1.0.0-draft`)**: [Ch. 05](book/ch-05.en.md) · [Ch. 06](book/ch-06.en.md) · [Ch. 07](book/ch-07.en.md) · [Ch. 08](book/ch-08.en.md)
+  - **Part III — Reviewed (`v1.0.0-draft`)**: [Ch. 09](book/ch-09.en.md) · [Ch. 10](book/ch-10.en.md) · [Ch. 11](book/ch-11.en.md) · [Ch. 12](book/ch-12.en.md)
+  - **Part IV — Reviewed (`v1.0.0-draft`)**: [Ch. 13](book/ch-13.en.md) · [Ch. 14](book/ch-14.en.md) · [Ch. 15](book/ch-15.en.md) · [Ch. 16](book/ch-16.en.md)
+  - **Part V — Reviewed (`v1.0.0-draft`)**: [Ch. 17](book/ch-17.en.md) · [Ch. 18](book/ch-18.en.md) · [Ch. 19](book/ch-19.en.md) · [Ch. 20](book/ch-20.en.md)
+  - **Part VI — Reviewed (`v1.0.0-draft`)**: [Ch. 21](book/ch-21.en.md) · [Ch. 22](book/ch-22.en.md) · [Ch. 23](book/ch-23.en.md) · [Ch. 24](book/ch-24.en.md)
+  - **Canonical Appendices — Reviewed**: [Appendix A: Glossary](book/appendix-a-glossary.en.md) · [Appendix B: `BaseEnvelope` Metadata Contract](book/appendix-b-metadata-contract.en.md) · [Appendix C: GB/T 7714-2015 Bibliography & Open Standards](book/appendix-c-references.en.md)
+  - **Clean Companion Empirical Benchmark Suite (5 Reviewed Zero-Dependency Suites, 6,597 Real Local Calls / 6,891 Archived JSONL Rows + 42 Online LLM Summaries across `qwen3.6:35b-a3b`, `qwen2.5:7b` & `bge-m3`)**:
     - [Suite Overview (English)](experiments/BENCHMARK_SUITE.en.md) · [中文总纲](experiments/BENCHMARK_SUITE.md)
-    - [`exp-memory-01` (v1 + v2 Cross-Model/ZH/Dense)](experiments/memory-scope.en.md) · [`exp-rag-02` (Structure & Hybrid RAG)](experiments/rag-structure.en.md) · [`exp-contract-03` (I/O Contracts & Security)](experiments/io-contract-security.en.md) · [`exp-context-04` (5-Slot Context & Compression)](experiments/context-budget.en.md) · [`exp-eval-05` (Eval Decontamination & Gate-First Release)](experiments/eval-gate-leakage.en.md)
-- [Verified chapter source ledgers](references/README.md) (`ch-01`–`ch-24`, 119 verified primary references).
-- Bilingual starter templates ([Index](templates/README.md)): [Memory Entry](templates/memory-entry.en.md) ([中文](templates/memory-entry.md)), [Decision Record](templates/decision-record.en.md) ([中文](templates/decision-record.md)), [Context Pack](templates/context-pack.en.md) ([中文](templates/context-pack.md)).
+    - [`exp-memory-01` (v1 + v2 Cross-Model/ZH/Dense)](experiments/memory-scope.en.md) · [`exp-rag-02` (Structure & Hybrid RAG)](experiments/rag-structure.en.md) · [`exp-contract-03` (I/O Contracts & Security)](experiments/io-contract-security.en.md) · [`exp-context-04 v2` (Zero-Cheat-Sheet 5-Slot Context & Live Summaries)](experiments/context-budget.en.md) · [`exp-eval-05 v2` (80-KU Fair Hybrid Eval Decontamination & Gate-First Release)](experiments/eval-gate-leakage.en.md)
+- [Verified chapter source ledgers](references/README.md) (`ch-01`–`ch-24`, zero unread paid ISO/IEC standards; unified in Appendix C).
+- **18 `v1.0` Production Starter Templates** ([Full Index](templates/README.md), aligned to Appendix B `BaseEnvelope`): Draft 2020-12 [`inference-output.schema.json`](templates/inference-output.schema.json), [Memory Entry](templates/memory-entry.en.md) ([中文](templates/memory-entry.md)), [Decision Record](templates/decision-record.en.md) ([中文](templates/decision-record.md)), [Context Pack](templates/context-pack.en.md) ([中文](templates/context-pack.md)), and 14 additional operational schemas.
+- **Dual-Track Legal Boundary Planning Drafts** *(planning drafts only — `LICENSE.md` unchanged)*: [Publishing Bifurcation Plan](docs/PUBLISHING_BIFURCATION_PLAN.md) · [CLA Draft](docs/CLA_DRAFT.md) · [Copyright Cleanroom Checklist](docs/COPYRIGHT_CLEANROOM_CHECKLIST.md).
 - [Illustrative memory update example](examples/memory-update/README.md).
 - [Editorial guide](docs/WRITING_GUIDE.md), [roadmap](docs/ROADMAP.md), [changelog](CHANGELOG.md), and [serialization plan](articles/README.md).
 
@@ -51,10 +54,10 @@ See the [full proposed outline](book/README.en.md). Organizations using off-the-
 
 GitHub maintains the complete manuscript, templates, reproducible experiments, source ledgers, and revision history. Use [Issues](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/issues) for concrete corrections and [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) for architecture questions, counterexamples, and governance practices (Chinese and English both welcome). Review [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request.
 
-## Permissions
+## Permissions and Dual-Track Planning
 
-This repository uses a **custom, noncommercial Learning and Contribution License v0.1**, pending professional legal review. It permits reading, downloading, qualifying unchanged noncommercial sharing, and contributions to this project. Commercial exploitation and certain reuse of protected expression in independent publications require separate permission where the law requires it. Statutory exceptions, appropriate quotation, and independent research remain unaffected.
+This repository currently uses a **custom, noncommercial Learning and Contribution License v0.1**, pending professional legal review. It permits reading, downloading, qualifying unchanged noncommercial sharing, and contributions to this project. Commercial exploitation and certain reuse of protected expression in independent publications require separate permission where the law requires it. Statutory exceptions, appropriate quotation, and independent research remain unaffected.
 
-This is not an OSI-approved open-source license or a Creative Commons license. Contributors retain their rights, and third-party materials keep their own terms. See [LICENSE.md](LICENSE.md) and [docs/USAGE.md](docs/USAGE.md). Citation metadata is in [CITATION.cff](CITATION.cff).
+This is not an OSI-approved open-source license or a Creative Commons license. Contributors retain their rights, and third-party materials keep their own terms. Planning drafts prepared for future commercial print publication ([Publishing Bifurcation Plan](docs/PUBLISHING_BIFURCATION_PLAN.md), [CLA Draft](docs/CLA_DRAFT.md), [Cleanroom Checklist](docs/COPYRIGHT_CLEANROOM_CHECKLIST.md)) are **not yet active**—`LICENSE.md` and `CONTRIBUTING.md` remain completely unchanged pending maintainer and publisher legal sign-off. See [LICENSE.md](LICENSE.md) and [docs/USAGE.md](docs/USAGE.md). Citation metadata is in [CITATION.cff](CITATION.cff).
 
-Current release: **`v0.9.0-rc2`** ([CHANGELOG.md](CHANGELOG.md) · [CITATION.cff](CITATION.cff)). Maintained by [Lucifer-Excelsior](https://github.com/Lucifer-Excelsior).
+Current release: **`v1.0.0-rc1`** ([CHANGELOG.md](CHANGELOG.md) · [CITATION.cff](CITATION.cff)). Maintained by [Lucifer-Excelsior](https://github.com/Lucifer-Excelsior).

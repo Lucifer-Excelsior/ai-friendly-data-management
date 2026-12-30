@@ -139,9 +139,14 @@ def main() -> int:
         for p in (root / "experiments").glob("*.md")
         if p.name != "README.md"
     )
+    appendix_docs = sorted(
+        p.relative_to(root).as_posix()
+        for p in (root / "book").glob("appendix-*.md")
+    )
     exp_zh_docs = [rel for rel in exp_docs if not rel.endswith(".en.md")]
-    frontmatter_docs = FRONTMATTER_STATIC + zh_chapters + en_chapters + exp_docs
-    core_zh_docs = CORE_ZH_STATIC + zh_chapters + [r for r in exp_zh_docs if r not in CORE_ZH_STATIC]
+    appendix_zh_docs = [rel for rel in appendix_docs if not rel.endswith(".en.md")]
+    frontmatter_docs = FRONTMATTER_STATIC + zh_chapters + en_chapters + appendix_docs + exp_docs
+    core_zh_docs = CORE_ZH_STATIC + zh_chapters + appendix_zh_docs + [r for r in exp_zh_docs if r not in CORE_ZH_STATIC]
 
     # Front matter title == H1 check
     for rel in frontmatter_docs:
@@ -174,7 +179,7 @@ def main() -> int:
             if phrase in text:
                 errors.append(f"Banned tone/cliche {phrase!r} found in {rel}")
 
-    # Cross-book terminology, schema, RACI, parity & readability guards (v0.3.0+)
+    # Cross-book terminology, schema, RACI, parity & readability guards (v0.3.0+ & CMP Pre-Pub Audit)
     RETIRED_IN_REVIEWED = [
         "confirmed_rule",
         "episodic_event",
@@ -187,6 +192,16 @@ def main() -> int:
         "ku-refund-delay-04",
         "signature_sha256",
         "幂等防重入",
+        "实测耗时 4 小时 38 分钟",
+        "content_checksum",
+        "shingle=5_words",
+        "（初稿待审）",
+        "*(draft)*",
+        "ISO/IEC 42001",
+        "ISO/IEC 5259",
+        "ISO/IEC 8183",
+        "ISO/IEC 11179",
+        "ISO/IEC 27701",
     ]
     CANONICAL_ZH_RACI_ROLES = [
         "业务负责人",
@@ -212,7 +227,11 @@ def main() -> int:
         # Global EN term & template-link checks across all chapters/articles/experiments
         if rel.endswith(".en.md"):
             if re.search(r"\bthree-account\b", text, re.I):
-                errors.append(f"Retired EN term 'three-account' found in {rel} (use 'three-ledger')")
+                errors.append(f"Retired EN term 'three-account' found in {rel} (use 'three-ledger' or 'three-bucket')")
+            if re.search(r"\bRMB\s+\d", text):
+                errors.append(f"Inconsistent currency 'RMB' found in {rel} (use 'CNY' or 'USD')")
+            if re.search(r"\bgrey\b", text):
+                errors.append(f"British spelling 'grey' found in {rel} (use American 'gray')")
             for tpl in ("memory-entry", "decision-record", "context-pack"):
                 if f"templates/{tpl}.md)" in text:
                     errors.append(f"EN manuscript {rel} links to Chinese templates/{tpl}.md instead of .en.md")
@@ -249,8 +268,11 @@ def main() -> int:
                                 errors.append(f"RACI row must have exactly one **A** (found {a_count}) in {rel}:{j+1}")
                             j += 1
 
-            # Long-sentence check (>75 plain visible chars) on reviewed ZH manuscripts
-            if not rel.endswith(".en.md"):
+            # Long-sentence check (>95 plain visible chars) on reviewed ZH manuscripts
+            # Loosened from 75 -> 95 after China Machine Press Seat 5 prose cadence review
+            # so natural DDIA-grade causal sentences breathe without metronome choppiness.
+            # Exempt bibliography index (appendix-c-references.md), whose entries follow GB/T 7714-2015.
+            if not rel.endswith(".en.md") and rel != "book/appendix-c-references.md":
                 body = re.sub(r"^---\n.*?\n---\n", "", text, count=1, flags=re.S)
                 body = re.sub(r"```.*?```", "", body, flags=re.S)
                 for lno, line in enumerate(body.splitlines(), 1):
@@ -264,9 +286,9 @@ def main() -> int:
                     plain = re.sub(r"^\d+\.\s+", "", plain)
                     for sent in re.split(r"[。！？!?]", plain):
                         sent = sent.strip()
-                        if len(sent) > 75:
+                        if len(sent) > 95:
                             errors.append(
-                                f"Long Chinese prose sentence ({len(sent)} chars > 75) in reviewed doc {rel}: {sent[:45]}..."
+                                f"Long Chinese prose sentence ({len(sent)} chars > 95) in reviewed doc {rel}: {sent[:45]}..."
                             )
 
     # Bilingual ZH <-> EN structural parity check across reviewed pairs

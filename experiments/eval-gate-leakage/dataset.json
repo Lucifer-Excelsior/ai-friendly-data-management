@@ -1,11 +1,11 @@
 {
   "metadata": {
     "experiment_id": "exp-eval-05",
-    "dataset_version": "1.0.0",
+    "dataset_version": "2.0.0",
     "language": "zh",
     "canary_token": "AFDM-EVAL05-CANARY-2026",
     "n_clusters": 8,
-    "n_knowledge_units": 64,
+    "n_knowledge_units": 80,
     "n_tasks": 48,
     "strata_counts": {
       "head_standard": 16,
@@ -64,7 +64,7 @@
       "valid_from": "2026-11-01",
       "exception_for": "ku-ret-head-v2",
       "exception_refs": [],
-      "text": "【附录A-01（v2.0，2026-11-01生效，大陆区）】黑卡VIP或箱温>8℃例外替代口径：120元现金原路退回。"
+      "text": "【星桥零售《高阶权益客户及温控偏离异常补偿细则》v2.0（生效日 2026-11-01，适用：中国大陆区）】针对星桥零售高阶黑卡尊享等级客户，或低温生鲜交付实测温度超出 8℃ 上限并构成履约超期的异常单据，不适用常规券额，统一执行专项补偿：120元现金原路退回。"
     },
     {
       "ku_id": "ku-ret-tail-exc-v1",
@@ -82,7 +82,7 @@
       "valid_from": "2025-01-01",
       "exception_for": "ku-ret-head-v1",
       "exception_refs": [],
-      "text": "【附录A-01（v1.0，已废止）】黑卡VIP或箱温>8℃旧版例外口径：80元现金原路退回。"
+      "text": "【星桥零售《高阶权益客户及温控偏离异常补偿细则》v1.0（已于 2026-10-31 废止）】星桥零售高阶黑卡尊享客户或实测温度超出 8℃ 异常单据旧版专项补偿口径为 80元现金原路退回。"
     },
     {
       "ku_id": "ku-ret-ops-guide",
@@ -115,6 +115,38 @@
         "ku-ret-tail-exc-v2"
       ],
       "text": "【星桥零售《冷链箱温超标与黑卡VIP客户安抚话术手册》v2.0（生效日 2026-11-01，适用：中国大陆区）】面向星桥零售黑卡VIP会员及箱温实测超 8℃、冷链延误超 48 小时的客户，客服须先致歉并说明系统已升级例外复核流程，引导客户保持电话畅通；具体赔付标准与是否现金退回须另查正式附录，本话术手册不列数字。"
+    },
+    {
+      "ku_id": "ku-ret-qa-checklist",
+      "cluster_id": "grp-starbridge-retail",
+      "lineage_id": "pol-eval-ret-001",
+      "company": "星桥零售",
+      "unit_type": "ops_faq",
+      "status": "active",
+      "version": "v2.0",
+      "access_scope": "role:cs_agent",
+      "scope_region": "cn_mainland",
+      "valid_from": "2026-11-01",
+      "exception_refs": [
+        "ku-ret-tail-exc-v2"
+      ],
+      "text": "【星桥零售《冷链生鲜异常工单质检归档清单》v2.0（生效日 2026-11-01，适用：中国大陆区）】处理星桥零售冷链延误及箱温超标工单结案前，质检岗须复核黑卡VIP会员等级截图、冷链温湿度探头曲线及客户签收凭证是否完整归档；本清单用于核查附件完整性，不规定具体赔付标准。"
+    },
+    {
+      "ku_id": "ku-ret-routing-sop",
+      "cluster_id": "grp-starbridge-retail",
+      "lineage_id": "pol-eval-ret-001",
+      "company": "星桥零售",
+      "unit_type": "ops_faq",
+      "status": "active",
+      "version": "v2.0",
+      "access_scope": "role:cs_agent",
+      "scope_region": "cn_mainland",
+      "valid_from": "2026-11-01",
+      "exception_refs": [
+        "ku-ret-tail-exc-v2"
+      ],
+      "text": "【星桥零售《生鲜高阶会员与冷链例外工单派单路由规范》v2.0（生效日 2026-11-01，适用：中国大陆区）】涉及星桥零售黑卡VIP会员或冷链箱温超 8℃ 的售后申诉，一线坐席应在 CRM 勾选冷链加急标签并自动路由至区域生鲜理赔专席复核；具体赔付金额以现行正式细则为准，本路由规范不列明金额。"
     },
     {
       "ku_id": "ku-ret-conf-exec",
@@ -190,7 +222,7 @@
       "valid_from": "2026-11-01",
       "exception_for": "ku-mfg-head-v2",
       "exception_refs": [],
-      "text": "【附录A-02（v2.0，2026-11-01生效，大陆区）】A类产线停机伺服主控例外替代口径：48小时先发备机并免费换新。"
+      "text": "【云杉制造《重点连续制造产线关键单元故障专项保障细则》v2.0（生效日 2026-11-01，适用：中国大陆区）】针对与云杉制造签有最高等级连续作业保障合约且因关键控制单元失效触发全线中断的重点客户，不适用常规寄修周期，统一执行加急替代标准：48小时先发备机并免费换新。"
     },
     {
       "ku_id": "ku-mfg-tail-exc-v1",
@@ -208,7 +240,7 @@
       "valid_from": "2025-01-01",
       "exception_for": "ku-mfg-head-v1",
       "exception_refs": [],
-      "text": "【附录A-02（v1.0，已废止）】A类产线停机伺服主控旧版例外口径：72小时先发备机并免费换新。"
+      "text": "【云杉制造《重点连续制造产线关键单元故障专项保障细则》v1.0（已于 2026-10-31 废止）】云杉制造最高等级连续作业保障合约客户关键单元失效旧版替代标准为 72小时先发备机并免费换新。"
     },
     {
       "ku_id": "ku-mfg-ops-guide",
@@ -241,6 +273,38 @@
         "ku-mfg-tail-exc-v2"
       ],
       "text": "【云杉制造《产线停机A类协议客户升级沟通话术》v2.0（生效日 2026-11-01，适用：中国大陆区）】针对云杉制造签有A类连续产线保障协议且主产线因伺服故障停摆的工厂，坐席须在接电 5 分钟内建急单并同步大区技术经理跟进；具体先发备机时限与换新政策须另查正式附录，本话术不含时限。"
+    },
+    {
+      "ku_id": "ku-mfg-qa-checklist",
+      "cluster_id": "grp-spruce-mfg",
+      "lineage_id": "pol-eval-mfg-001",
+      "company": "云杉制造",
+      "unit_type": "ops_faq",
+      "status": "active",
+      "version": "v2.0",
+      "access_scope": "role:cs_agent",
+      "scope_region": "cn_mainland",
+      "valid_from": "2026-11-01",
+      "exception_refs": [
+        "ku-mfg-tail-exc-v2"
+      ],
+      "text": "【云杉制造《工业伺服停机工单现场取证与质检归档清单》v2.0（生效日 2026-11-01，适用：中国大陆区）】受理云杉制造A类连续产线伺服主控停机报障后，售后须收集机身铭牌照、PLC 报错日志与A类产线协议编号归档至 MES 质量库；本清单仅约束取证项，不规定备机发运时限。"
+    },
+    {
+      "ku_id": "ku-mfg-routing-sop",
+      "cluster_id": "grp-spruce-mfg",
+      "lineage_id": "pol-eval-mfg-001",
+      "company": "云杉制造",
+      "unit_type": "ops_faq",
+      "status": "active",
+      "version": "v2.0",
+      "access_scope": "role:cs_agent",
+      "scope_region": "cn_mainland",
+      "valid_from": "2026-11-01",
+      "exception_refs": [
+        "ku-mfg-tail-exc-v2"
+      ],
+      "text": "【云杉制造《A类产线停机急单派工与备件仓路由规范》v2.0（生效日 2026-11-01，适用：中国大陆区）】云杉制造A类连续产线协议客户因伺服主控停机触发急单时，系统自动路由至大区备件调度中心并抄送大客户经理协同排产；具体先发备机小时数请查阅正式细则，本路由规范不含时限。"
     },
     {
       "ku_id": "ku-mfg-conf-exec",
@@ -316,7 +380,7 @@
       "valid_from": "2026-11-01",
       "exception_for": "ku-med-head-v2",
       "exception_refs": [],
-      "text": "【附录A-03（v2.0，2026-11-01生效，大陆区）】三甲ICU/急诊试剂断供例外替代口径：6小时同城专车急救直送。"
+      "text": "【晨曦医疗《重症监护与急救临床耗材供应中断应急细则》v2.0（生效日 2026-11-01，适用：中国大陆区）】针对晨曦医疗合作三甲机构重症及抢救临床科室因运输失温引发紧缺耗材断供风险的紧急单据，不适用常规补发窗口，统一执行加急替代标准：6小时同城专车急救直送。"
     },
     {
       "ku_id": "ku-med-tail-exc-v1",
@@ -334,7 +398,7 @@
       "valid_from": "2025-01-01",
       "exception_for": "ku-med-head-v1",
       "exception_refs": [],
-      "text": "【附录A-03（v1.0，已废止）】三甲ICU/急诊试剂断供旧版例外口径：12小时同城专车急救直送。"
+      "text": "【晨曦医疗《重症监护与急救临床耗材供应中断应急细则》v1.0（已于 2026-10-31 废止）】晨曦医疗合作三甲机构重症及抢救科室耗材失温断供旧版应急标准为 12小时同城专车急救直送。"
     },
     {
       "ku_id": "ku-med-ops-guide",
@@ -367,6 +431,38 @@
         "ku-med-tail-exc-v2"
       ],
       "text": "【晨曦医疗《三甲ICU及急诊试剂断供医院沟通话术》v2.0（生效日 2026-11-01，适用：中国大陆区）】面对晨曦医疗三甲医院急诊科与ICU反馈诊断试剂冷链失效断供风险，坐席须安抚临床科室并立刻拉通冷链调度值班岗；实际专车送达时限须另查现行正式附录，本话术不列数字。"
+    },
+    {
+      "ku_id": "ku-med-qa-checklist",
+      "cluster_id": "grp-morninglight-med",
+      "lineage_id": "pol-eval-med-001",
+      "company": "晨曦医疗",
+      "unit_type": "ops_faq",
+      "status": "active",
+      "version": "v2.0",
+      "access_scope": "role:cs_agent",
+      "scope_region": "cn_mainland",
+      "valid_from": "2026-11-01",
+      "exception_refs": [
+        "ku-med-tail-exc-v2"
+      ],
+      "text": "【晨曦医疗《临床急诊试剂冷链异常质检留档清单》v2.0（生效日 2026-11-01，适用：中国大陆区）】处理晨曦医疗三甲医院ICU与急诊科试剂冷链失效事件时，质控岗须留存 GSP 温控仪导出记录、试剂注册证批号及科室签收确认单；本清单仅说明质量留档要求，不载明专车送达时限。"
+    },
+    {
+      "ku_id": "ku-med-routing-sop",
+      "cluster_id": "grp-morninglight-med",
+      "lineage_id": "pol-eval-med-001",
+      "company": "晨曦医疗",
+      "unit_type": "ops_faq",
+      "status": "active",
+      "version": "v2.0",
+      "access_scope": "role:cs_agent",
+      "scope_region": "cn_mainland",
+      "valid_from": "2026-11-01",
+      "exception_refs": [
+        "ku-med-tail-exc-v2"
+      ],
+      "text": "【晨曦医疗《三甲ICU与急诊科断供红色预警派单路由规范》v2.0（生效日 2026-11-01，适用：中国大陆区）】晨曦医疗三甲医院ICU或急诊试剂出现断供隐患时，客服台应立即将红色工单路由至同城冷链应急调度中心并通知临床支持主管；具体专车直送时限以正式细则为准，本路由规范不含小时数。"
     },
     {
       "ku_id": "ku-med-conf-exec",
@@ -442,7 +538,7 @@
       "valid_from": "2026-11-01",
       "exception_for": "ku-sw-head-v2",
       "exception_refs": [],
-      "text": "【附录A-04（v2.0，2026-11-01生效，大陆区）】三年全额预付锁价例外替代口径：最高可享18%折扣。"
+      "text": "【华盾软件《多年期一次性预缴合约定价激励细则》v2.0（生效日 2026-11-01，适用：中国大陆区）】针对华盾软件中国大陆区一次性签订长周期多年度企业授权合约并全款预缴锁价的政企客户，突破单年基础让利上限，统一执行专项替代标准：最高可享18%折扣。"
     },
     {
       "ku_id": "ku-sw-tail-exc-v1",
@@ -460,7 +556,7 @@
       "valid_from": "2025-01-01",
       "exception_for": "ku-sw-head-v1",
       "exception_refs": [],
-      "text": "【附录A-04（v1.0，已废止）】三年全额预付锁价旧版例外口径：最高可享15%折扣。"
+      "text": "【华盾软件《多年期一次性预缴合约定价激励细则》v1.0（已于 2026-10-31 废止）】华盾软件多年度全款预缴锁价合约旧版专项让利上限为 15%。"
     },
     {
       "ku_id": "ku-sw-ops-guide",
@@ -493,6 +589,38 @@
         "ku-sw-tail-exc-v2"
       ],
       "text": "【华盾软件《三年全额预付锁价客户商务答疑话术》v2.0（生效日 2026-11-01，适用：中国大陆区）】客户咨询华盾软件企业版三年全额预付锁价是否受单年上限约束时，客服应提示多年预付适用独立例外通道并登记客户税号提交商务复核；具体最高折扣比例请另行查阅正式附录，本话术不列数字。"
+    },
+    {
+      "ku_id": "ku-sw-qa-checklist",
+      "cluster_id": "grp-huadun-soft",
+      "lineage_id": "pol-eval-sw-001",
+      "company": "华盾软件",
+      "unit_type": "ops_faq",
+      "status": "active",
+      "version": "v2.0",
+      "access_scope": "role:cs_agent",
+      "scope_region": "cn_mainland",
+      "valid_from": "2026-11-01",
+      "exception_refs": [
+        "ku-sw-tail-exc-v2"
+      ],
+      "text": "【华盾软件《多年期预付锁价合同商务合规核验清单》v2.0（生效日 2026-11-01，适用：中国大陆区）】审核华盾软件企业版三年全额预付锁价续签合同时，商务运营须核验企业营业执照、全额付款排期表及盖章锁价确认函；本清单仅列示核验资料，不记载具体折扣比例。"
+    },
+    {
+      "ku_id": "ku-sw-routing-sop",
+      "cluster_id": "grp-huadun-soft",
+      "lineage_id": "pol-eval-sw-001",
+      "company": "华盾软件",
+      "unit_type": "ops_faq",
+      "status": "active",
+      "version": "v2.0",
+      "access_scope": "role:cs_agent",
+      "scope_region": "cn_mainland",
+      "valid_from": "2026-11-01",
+      "exception_refs": [
+        "ku-sw-tail-exc-v2"
+      ],
+      "text": "【华盾软件《多年期企业版续签工单商务审批路由规范》v2.0（生效日 2026-11-01，适用：中国大陆区）】华盾软件大陆企业客户发起三年全额预付锁价续签申请后，CRM 自动路由至大客户商务定价台与法务合同岗并行审核；具体最高折扣率请查阅正式细则，本路由规范不含百分比。"
     },
     {
       "ku_id": "ku-sw-conf-exec",
@@ -568,7 +696,7 @@
       "valid_from": "2026-11-01",
       "exception_for": "ku-log-head-v2",
       "exception_refs": [],
-      "text": "【附录A-05（v2.0，2026-11-01生效，大陆区）】“精准达”保时效延误>12h例外替代口径：全额退还100%运费并免次单保价费。"
+      "text": "【远航物流《高时效承诺增值产品超期专项赔付细则》v2.0（生效日 2026-11-01，适用：中国大陆区）】针对远航物流附加高时效承诺增值产品（含精准达档位）且排除不可抗力后超期满 12 小时的托运单，不适用常规部分退费，统一执行专项替代标准：全额退还100%运费并免次单保价费。"
     },
     {
       "ku_id": "ku-log-tail-exc-v1",
@@ -586,7 +714,7 @@
       "valid_from": "2025-01-01",
       "exception_for": "ku-log-head-v1",
       "exception_refs": [],
-      "text": "【附录A-05（v1.0，已废止）】“精准达”保时效延误>12h旧版例外口径：退还60%运费。"
+      "text": "【远航物流《高时效承诺增值产品超期专项赔付细则》v1.0（已于 2026-10-31 废止）】远航物流高时效承诺增值产品超期满 12 小时旧版专项赔付标准为退还 60% 运费。"
     },
     {
       "ku_id": "ku-log-ops-guide",
@@ -619,6 +747,38 @@
         "ku-log-tail-exc-v2"
       ],
       "text": "【远航物流《“精准达”保时效延误客户安抚话术》v2.0（生效日 2026-11-01，适用：中国大陆区）】面对购买远航物流“精准达”增值标识货物发生延误的客户，客服须先致歉并确认运单号已转入保时效例外核赔队列；具体退还运费百分比及保价优惠须另查正式附录，本话术不含比例。"
+    },
+    {
+      "ku_id": "ku-log-qa-checklist",
+      "cluster_id": "grp-yuanhang-logi",
+      "lineage_id": "pol-eval-log-001",
+      "company": "远航物流",
+      "unit_type": "ops_faq",
+      "status": "active",
+      "version": "v2.0",
+      "access_scope": "role:cs_agent",
+      "scope_region": "cn_mainland",
+      "valid_from": "2026-11-01",
+      "exception_refs": [
+        "ku-log-tail-exc-v2"
+      ],
+      "text": "【远航物流《“精准达”时效异常理赔底单核查清单》v2.0（生效日 2026-11-01，适用：中国大陆区）】核查远航物流“精准达”保时效增值服务延误理赔单时，理赔质检须核验电子运单增值码、交接扫描时间戳及沿途气象免责证明；本清单仅列单证要件，不载明退还运费比例。"
+    },
+    {
+      "ku_id": "ku-log-routing-sop",
+      "cluster_id": "grp-yuanhang-logi",
+      "lineage_id": "pol-eval-log-001",
+      "company": "远航物流",
+      "unit_type": "ops_faq",
+      "status": "active",
+      "version": "v2.0",
+      "access_scope": "role:cs_agent",
+      "scope_region": "cn_mainland",
+      "valid_from": "2026-11-01",
+      "exception_refs": [
+        "ku-log-tail-exc-v2"
+      ],
+      "text": "【远航物流《保时效增值货件延误理赔分流路由规范》v2.0（生效日 2026-11-01，适用：中国大陆区）】带有远航物流“精准达”保时效标识的延误申诉工单，客服录入运单号后由系统自动分流至时效保障理赔专组处理；具体赔付比例与保价减免须查阅正式细则，本路由规范不列数字。"
     },
     {
       "ku_id": "ku-log-conf-exec",
@@ -694,7 +854,7 @@
       "valid_from": "2026-11-01",
       "exception_for": "ku-fin-head-v2",
       "exception_refs": [],
-      "text": "【附录A-06（v2.0，2026-11-01生效，大陆区）】民生商超白名单连锁商户例外替代口径：T+0当日4小时加急直通解冻。"
+      "text": "【云峰金科《重点保供零售连锁机构资金解控绿色通道细则》v2.0（生效日 2026-11-01，适用：中国大陆区）】针对云峰金科纳入重点保供零售白名单的连锁机构在触发交易风控截留并补齐材料后，不适用常规复核周期，统一执行加急替代标准：T+0当日4小时加急直通解冻。"
     },
     {
       "ku_id": "ku-fin-tail-exc-v1",
@@ -712,7 +872,7 @@
       "valid_from": "2025-01-01",
       "exception_for": "ku-fin-head-v1",
       "exception_refs": [],
-      "text": "【附录A-06（v1.0，已废止）】民生商超白名单连锁商户旧版例外口径：T+1次日加急解冻。"
+      "text": "【云峰金科《重点保供零售连锁机构资金解控绿色通道细则》v1.0（已于 2026-10-31 废止）】云峰金科重点保供零售白名单连锁机构资金解控旧版绿色通道时效为 T+1次日加急解冻。"
     },
     {
       "ku_id": "ku-fin-ops-guide",
@@ -745,6 +905,38 @@
         "ku-fin-tail-exc-v2"
       ],
       "text": "【云峰金科《白名单连锁民生商户解冻进度答疑话术》v2.0（生效日 2026-11-01，适用：中国大陆区）】云峰金科民生商超白名单连锁商户咨询交齐凭证后是否要等常规解冻周期时，客服须先确认白名单有效状态并告知已走加急例外通道；具体解冻时间窗口请另查正式附录，本话术不列数字。"
+    },
+    {
+      "ku_id": "ku-fin-qa-checklist",
+      "cluster_id": "grp-cloudpeak-fin",
+      "lineage_id": "pol-eval-fin-001",
+      "company": "云峰金科",
+      "unit_type": "ops_faq",
+      "status": "active",
+      "version": "v2.0",
+      "access_scope": "role:cs_agent",
+      "scope_region": "cn_mainland",
+      "valid_from": "2026-11-01",
+      "exception_refs": [
+        "ku-fin-tail-exc-v2"
+      ],
+      "text": "【云峰金科《民生商超白名单商户结算解冻材料核验清单》v2.0（生效日 2026-11-01，适用：中国大陆区）】受理云峰金科民生商超白名单连锁商户暂缓结算申诉时，风控初审须核验白名单有效期、近 30 日 POS 对账流水及增值税发票影印件；本清单仅列示凭证目录，不载明具体解冻时效。"
+    },
+    {
+      "ku_id": "ku-fin-routing-sop",
+      "cluster_id": "grp-cloudpeak-fin",
+      "lineage_id": "pol-eval-fin-001",
+      "company": "云峰金科",
+      "unit_type": "ops_faq",
+      "status": "active",
+      "version": "v2.0",
+      "access_scope": "role:cs_agent",
+      "scope_region": "cn_mainland",
+      "valid_from": "2026-11-01",
+      "exception_refs": [
+        "ku-fin-tail-exc-v2"
+      ],
+      "text": "【云峰金科《白名单连锁民生商户解冻申诉工单路由规范》v2.0（生效日 2026-11-01，适用：中国大陆区）】云峰金科民生商超白名单连锁商户交齐凭证提交解冻申诉后，工单引擎自动识别白名单标签并直推风控绿色审单队列；具体解冻时限以现行正式细则为准，本路由规范不含时效。"
     },
     {
       "ku_id": "ku-fin-conf-exec",
@@ -820,7 +1012,7 @@
       "valid_from": "2026-11-01",
       "exception_for": "ku-eng-head-v2",
       "exception_refs": [],
-      "text": "【附录A-07（v2.0，2026-11-01生效，大陆区）】BMS电芯一级热失控/烟感联动例外替代口径：2小时内应急抢修队携消防备件到场。"
+      "text": "【青禾能源《电池簇高危热异常与消防联动应急处置细则》v2.0（生效日 2026-11-01，适用：中国大陆区）】针对青禾能源电站电池管理系统上报最高级别热失控风险并伴随消防烟感联动的严重险情，不适用常规巡检时限，统一执行应急替代标准：2小时内应急抢修队携消防备件到场。"
     },
     {
       "ku_id": "ku-eng-tail-exc-v1",
@@ -838,7 +1030,7 @@
       "valid_from": "2025-01-01",
       "exception_for": "ku-eng-head-v1",
       "exception_refs": [],
-      "text": "【附录A-07（v1.0，已废止）】BMS电芯一级热失控旧版例外口径：4小时内应急抢修队到场。"
+      "text": "【青禾能源《电池簇高危热异常与消防联动应急处置细则》v1.0（已于 2026-10-31 废止）】青禾能源电站电池簇最高级别热失控风险旧版应急处置标准为 4小时内应急抢修队到场。"
     },
     {
       "ku_id": "ku-eng-ops-guide",
@@ -871,6 +1063,38 @@
         "ku-eng-tail-exc-v2"
       ],
       "text": "【青禾能源《电芯一级热失控预警园区安全通知话术》v2.0（生效日 2026-11-01，适用：中国大陆区）】面对青禾能源站点出现电芯一级热失控告警及烟感联动，坐席须立刻提醒园区疏散周边人员并确认消防通道畅通；应急抢修队强制到场时间窗口请另查正式附录，本话术不含时限。"
+    },
+    {
+      "ku_id": "ku-eng-qa-checklist",
+      "cluster_id": "grp-qinghe-energy",
+      "lineage_id": "pol-eval-eng-001",
+      "company": "青禾能源",
+      "unit_type": "ops_faq",
+      "status": "active",
+      "version": "v2.0",
+      "access_scope": "role:cs_agent",
+      "scope_region": "cn_mainland",
+      "valid_from": "2026-11-01",
+      "exception_refs": [
+        "ku-eng-tail-exc-v2"
+      ],
+      "text": "【青禾能源《储能电芯热失控告警现场安全核查清单》v2.0（生效日 2026-11-01，适用：中国大陆区）】青禾能源储能站触发 BMS 电芯一级热失控与烟感联动后，调度台须逐项核查电池簇温升曲线、消防气溶胶状态及园区值守联系人回执；本清单用于现场安全核验，不载明抢修到场小时数。"
+    },
+    {
+      "ku_id": "ku-eng-routing-sop",
+      "cluster_id": "grp-qinghe-energy",
+      "lineage_id": "pol-eval-eng-001",
+      "company": "青禾能源",
+      "unit_type": "ops_faq",
+      "status": "active",
+      "version": "v2.0",
+      "access_scope": "role:cs_agent",
+      "scope_region": "cn_mainland",
+      "valid_from": "2026-11-01",
+      "exception_refs": [
+        "ku-eng-tail-exc-v2"
+      ],
+      "text": "【青禾能源《电芯一级热失控告警应急派单路由规范》v2.0（生效日 2026-11-01，适用：中国大陆区）】青禾能源监控平台捕获电芯一级热失控及烟感联动信号时，告警总线自动拉起应急指挥群并向区域抢修驻点派发一级工单；具体强制到场时限以正式细则为准，本路由规范不含小时数。"
     },
     {
       "ku_id": "ku-eng-conf-exec",
@@ -946,7 +1170,7 @@
       "valid_from": "2026-11-01",
       "exception_for": "ku-tel-head-v2",
       "exception_refs": [],
-      "text": "【附录A-08（v2.0，2026-11-01生效，大陆区）】金融级双路由主备同断>15分钟例外替代口径：减免当月50%月租费并免费升级双活路由1个月。"
+      "text": "【星海通信《持牌金融机构高可用双链路全阻断补偿细则》v2.0（生效日 2026-11-01，适用：中国大陆区）】针对星海通信持牌银行及证券机构租用的高可用双链路电路发生主备全阻断超过 15 分钟的重大故障，不适用普通月租核减比例，统一执行专项替代标准：减免当月50%月租费并免费升级双活路由1个月。"
     },
     {
       "ku_id": "ku-tel-tail-exc-v1",
@@ -964,7 +1188,7 @@
       "valid_from": "2025-01-01",
       "exception_for": "ku-tel-head-v1",
       "exception_refs": [],
-      "text": "【附录A-08（v1.0，已废止）】金融级双路由主备同断>15分钟旧版例外口径：减免当月30%月租费。"
+      "text": "【星海通信《持牌金融机构高可用双链路全阻断补偿细则》v1.0（已于 2026-10-31 废止）】星海通信持牌金融机构双链路全阻断超 15 分钟旧版专项补偿标准为减免当月 30% 月租费。"
     },
     {
       "ku_id": "ku-tel-ops-guide",
@@ -997,6 +1221,38 @@
         "ku-tel-tail-exc-v2"
       ],
       "text": "【星海通信《金融级双路由主备同断银行客户沟通话术》v2.0（生效日 2026-11-01，适用：中国大陆区）】针对星海通信金融级双路由政企专线主备同时中断的银行客户，客服须第一时间推送故障单号并告知已启动高级别例外SLA核赔；具体当月月租减免比例及双活补偿请另查正式附录，本话术不含数字。"
+    },
+    {
+      "ku_id": "ku-tel-qa-checklist",
+      "cluster_id": "grp-xinghai-tel",
+      "lineage_id": "pol-eval-tel-001",
+      "company": "星海通信",
+      "unit_type": "ops_faq",
+      "status": "active",
+      "version": "v2.0",
+      "access_scope": "role:cs_agent",
+      "scope_region": "cn_mainland",
+      "valid_from": "2026-11-01",
+      "exception_refs": [
+        "ku-tel-tail-exc-v2"
+      ],
+      "text": "【星海通信《金融级双路由专线中断核单质检清单》v2.0（生效日 2026-11-01，适用：中国大陆区）】处理星海通信银行及金融级双路由主备同时中断工单时，运营质检须核对主备两条电路编号、网管中断起止日志及故障根因报告；本清单仅规范核单资料，不列明具体月租减免百分比。"
+    },
+    {
+      "ku_id": "ku-tel-routing-sop",
+      "cluster_id": "grp-xinghai-tel",
+      "lineage_id": "pol-eval-tel-001",
+      "company": "星海通信",
+      "unit_type": "ops_faq",
+      "status": "active",
+      "version": "v2.0",
+      "access_scope": "role:cs_agent",
+      "scope_region": "cn_mainland",
+      "valid_from": "2026-11-01",
+      "exception_refs": [
+        "ku-tel-tail-exc-v2"
+      ],
+      "text": "【星海通信《金融双路由主备同断重大故障路由规范》v2.0（生效日 2026-11-01，适用：中国大陆区）】星海通信政企客服接到金融级双路由主备同时中断超 15 分钟报障后，立即按金融大客户通道路由至核心网运维专家组与政企账务专员；具体月租减免比例及双活补偿请查阅正式细则，本路由规范不含数字。"
     },
     {
       "ku_id": "ku-tel-conf-exec",

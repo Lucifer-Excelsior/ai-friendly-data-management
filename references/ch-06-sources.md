@@ -1,6 +1,6 @@
-# 第 06 章首轮来源核查记录
+# 第 06 章文献与法规核查账本
 
-> 状态：首轮公开资料核查（`v0.2.0-draft`），对应 [第 06 章](../book/ch-06.md)。本表按 [references/README.md](README.md) 规范记录公开技术规范、学术摘要、出版元数据与国际标准目录概览核查结果，不代表已完成全文系统性文献综述或付费 ISO 标准全文条款审读。
+> 状态：出版前文献与法规核查定稿（`v1.0-pub-ready`），对应 [第 06 章](../book/ch-06.md) 与 [附录 C（GB/T 7714-2015 参考文献）](../book/appendix-c-references.md)。本章全部引用均基于公开可全文审读的 W3C 开放标准、学术论文与公开工程博客，已清除未购阅全文的付费 ISO 标准条目。
 
 | reference_id | title / author / date | url / identifier | accessed_at | supports | locator | evidence_type | limitations | reuse_terms |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -8,7 +8,7 @@
 | S2 | *JSON-LD 1.1: A JSON-based Serialization for Linked Data* / Gregg Kellogg, Pierre-Antoine Champin, Dave Longley (eds.), W3C Recommendation / 2020-07-16 | https://www.w3.org/TR/json-ld11/ | 2026-12-30 | `ch-06` §6.3、§6.4：说明如何通过 `@context`、属性作用域上下文及 `@id`/`@type` 在普通 JSON 载荷上附加显式语义绑定，实现跨系统字段含义对齐 | 规范概览与核心语法及 JSON-LD 1.1 关键特性说明（未逐节复核处理算法与 Framing 规范原文） | 开放技术标准（W3C Recommendation） | JSON-LD 1.1 解决的是跨系统关联数据的语义序列化与上下文映射，不保证业务字段取值准确，也不替代数据库约束或权限网关；本书明确其为可选交换载体而非唯一格式 | 仅作规范概念参考与元数据著录，未复制规范原文 |
 | S3 | *Schema.org: Evolution of Structured Data on the Web* / R. V. Guha, Dan Brickley, Steve Macbeth (*Communications of the ACM*, Vol. 59, No. 2, pp. 44–51) / 2016-02 | https://doi.org/10.1145/2844544 | 2026-12-30 | `ch-06` §6.1、§6.7：以互联网结构化数据演化经验说明务实、轻量、渐进可扩展的共享词表比高门槛形式化本体更易获得广泛采纳，作为避免重型本体过度设计的行业依据 | 论文摘要、核心设计理念与大规模采纳背景概述（未逐表复核原文网页抽样统计细节） | 学术论文（期刊） | 原文总结的是开放互联网搜索引擎与网页发布者的结构化标注解法，企业内部复杂财务核算、法务条款与权限治理需求不可直接等同于开放网页标注，本章迁移为轻量建模原则属于作者综合分析 | 仅作学术引述与元数据著录，未复制论文正文 |
 | S4 | *Unifying Large Language Models and Knowledge Graphs: A Roadmap* / Shirui Pan, Linhao Luo, Yufei Wang, Chen Chen, Jiapu Wang, Xindong Wu (*IEEE Transactions on Knowledge and Data Engineering*, Vol. 36, No. 7, pp. 3580–3599) / 2024 | https://doi.org/10.1109/TKDE.2024.3352100 ; https://arxiv.org/abs/2306.08302 | 2026-12-30 | `ch-06` §6.4、§6.7：阐述大语言模型（强泛化、存在事实幻觉风险）与知识图谱（显式结构化关系、构建维护成本高且偏静态）的互补与权衡，界定何时值得引入轻量知识图谱 | 论文摘要与三类融合路线（KG 增强 LLM、LLM 增强 KG、双向协同）及优缺点概述（未逐一复核文中基准实验数据） | 学术论文（期刊综述与路线图） | 属于研究路线图综述，未给出企业级文档改造与图谱运维的统一 ROI 阈值；具体项目中图谱与关系表、Markdown 的取舍仍须结合任务关系跳数与变更频率实测判断 | 仅作学术引述与元数据著录，未复制论文正文 |
-| S5 | *ISO/IEC 11179-1:2023 — Information technology — Metadata registries (MDR) — Part 1: Framework* / ISO/IEC JTC 1/SC 32 / 2023-01 | https://www.iso.org/standard/78914.html ; ISO/IEC 11179-1:2023 | 2026-12-30 | `ch-06` §6.1、§6.3、§6.6：作为元数据注册（MDR）总体概念框架与企业权威指标注册治理思路的国际标准参考（具体数据元定义编写、命名原则与注册流程分属同系列第 4、5、6 部分，非 Part 1 单册规定） | ISO 官方标准目录页与第四版 Part 1 框架范围概览（付费标准全文未查阅，亦未逐册审读第 4—6 部分全文） | 国际技术标准目录概览 | Part 1 仅界定元数据注册总体概念框架与各分册关系，不直接规定数据元定义编写、命名原则或注册细则（分见 Part 4–6），也不规定大语言模型检索增强、政策例外表格式或企业 AI 团队 RACI 细则；仅核验公开目录概览，不构成合规认证依据 | 仅作标准名称、编号与公开范围引述，未复制受版权保护的标准正文 |
+| S5 | *How Airbnb Achieved Metric Consistency at Scale* (Minerva Metric Store) / Amit Pahwa, Cristiana Goman, Jingwei Wu, Airbnb Engineering & Data Science / 2021-09 | https://medium.com/airbnb-engineering/how-airbnb-achieved-metric-consistency-at-scale-f23cc53dea70 | 2026-12-30 | `ch-06` §6.1、§6.3、§6.6：通过统一的权威指标定义注册层（Minerva Metric Store）把业务口径、维度与计算逻辑从下游报表/看板脚本解耦，避免同一经营指标在不同部门间出现多套口径漂移，支撑本章“指标字典 + 单一口径注册”工程架构 | Airbnb 官方工程博客公开全文（核心架构：Metric Definition Repository、版本控制与下游统一消费接口） | 企业公开工程架构案例（全文公开） | Airbnb Minerva 原生面向分析型 BI、A/B 实验与特征消费，面向大模型问答与政策规则推理时仍须补齐时间有效期、作用域与例外表联检机制 | 仅作公开工程架构引述与元数据著录，未复制原文 |
 
 ## 本仓库内部关联材料说明
 

@@ -2,6 +2,21 @@
 
 本文件记录内容与协作规则的重要变化。版本号描述项目整理阶段，不代表全部方法已经验证。
 
+## 1.0.0-rc1 — 2026-12-30
+
+完成面向机械工业出版社的全书出版前总改、三份权威双语附录、18 份 `v1.0` 模板收口、反稻草人洁净 `v2` 实验重跑与双轨出版法律边界规划草案。全库已审定核心文稿由 62 份扩充至 **68 份中英双语文件**（24 章 + 宣言 + 附录 A/B/C + 总纲 + 5 项实验 × 双语），配套洁净实证套件累计归档 **6,597 次真实本地调用 / 6,891 条归档评测记录 + 42 条归档 LLM 通用摘要**：
+
+- **全书 24 章出版级精修与工程深化**：24 章中文正文由 489,225 字瘦身提纯至约 43.4 万字（433,685 字）；新增 **26 段**可运行 Python/SQL/Rego/Bash 工程代码（含 CI/CD 豁免门禁、聚类自助法、KMS Ed25519 验签与灾备墓碑重放 SQL 等）；融入 **10+ 项**可核查真实行业案例（*Moffatt v. Air Canada* 2024 BCCRT 149、FTC *Everalbum* / *WW International–Kurbo*、Airbnb Minerva、Uber Databook 等）；将全书冗余 RACI 宽表由 22 张收敛为 3 张（第 03、23、24 章），其余章节改为紧凑 CDO 决策速览框。
+- **三份权威双语附录与 0 项未读付费 ISO/IEC 标准**：新增并通过审定 [附录 A（术语表）](book/appendix-a-glossary.md)、[附录 B（18 字段 `BaseEnvelope` 总契约）](book/appendix-b-metadata-contract.md) 与 [附录 C（GB/T 7714-2015 文献与法规标准索引）](book/appendix-c-references.md)（含全部 `.en.md`）。彻底清零未读付费 ISO/IEC 标准，改用中国四部核心数据/AI 法律、`GB/T 35273-2020` 与 NIST/OWASP/EU AI Act/W3C/OpenLineage/OpenTelemetry 等 100% 公开可读权威标准。
+- **18 份 `v1.0` 生产起点模板**：扩展 [templates/README.md](templates/README.md) 至 18 份契约与运维模板，全面对齐附录 B `BaseEnvelope`，包含 JSON Schema Draft 2020-12 [`inference-output.schema.json`](templates/inference-output.schema.json) 两阶段校验规范。
+- **洁净 `v2` 实验重跑与全书实证同步（6,597 次真实调用）**：
+  - 升级 [`exp-context-04 v2`](experiments/context-budget.md)（SHA-256 `5532f0cb...`，462 次调用 = 42 次真实在线 `qwen2.5:7b` 通用摘要 + 420 次决策）：移除 v1 预写小抄并启用运行时确定性提取与 4,000 字符公平截断。35B `G1` 达 `95.2%`（40/42、引用 `97.6%`、`695.3` tok `-83.6%`、`2.92 s` `-72.1%`），4K 截断在 `medium_5k` 维持 `85.7%` 后在 `high_10k` 崩至 `0.0%`（总 `42.9%`），真实在线通用摘要跌至 `61.9%` 且引用 `0.0%`、端到端反耗 `4,834` tok；7B `G1` 获 `76.2%`（持平中段 `78.6%` 且省 `84.4%` tok 与 `74.1%` 延迟，胜首尾 `+28.6 pp`、截断 `+59.5 pp`、失真摘要 `+16.7 pp` 及 `+85.7 pp` 引用），诚实标出上下文治理不替代 35B 多步算术或第 18 章工具计算。
+  - 升级 [`exp-eval-05 v2`](experiments/eval-gate-leakage.md)（SHA-256 `ed82ac00...`，480 次调用 / 576 行）：扩展至 80 KU（全部 8 条例外恢复完整企业名与常规标题）并锁定 `C0`/`C2` 公平混合 `top_k=4`。`C0` 在双模型均取得诚实非零长尾 `43.8%`（7/16）；`C2` 将 7B 提至 `95.8%`（`+16.7 pp`）、35B 提至 `87.5%`（`+14.6 pp`），全层零泄漏且较 `C1` 双双省 `27.8%` tok，`7B + C2`（`95.8%`、`940` tok）反超 `35B + C1`（`85.4%`、`1,255` tok、`100%` 机密/已删检索泄漏）；`C1` 骗过双模型纯均分、`E2` 骗过 7B 纯均分（`+8.3 pp`）且唯 `split_lock_group` `100%` 拦截、`E3` 旧标签跌 `-6.2 pp` 触发误回退（`lineage_id` 同步 `0.008 ms` 拦截）；`AFDM Gate-First` 双模型均获 **5/5**。
+  - 同步更新 [BENCHMARK\_SUITE.md](experiments/BENCHMARK_SUITE.md)（[EN](experiments/BENCHMARK_SUITE.en.md)）、[experiments/README.md](experiments/README.md)、[宣言](articles/01-manifesto.md)、[第 01](book/ch-01.md)/[02](book/ch-02.md)/[04](book/ch-04.md)/[23](book/ch-23.md)/[24 章](book/ch-24.md) 及全部顶层目录与索引，移除第 04 章“正在进行 v2 复验”过渡标注。
+- **双轨出版法律边界规划包（规划草案，未修改 `LICENSE.md`）**：新增 [docs/PUBLISHING\_BIFURCATION\_PLAN.md](docs/PUBLISHING_BIFURCATION_PLAN.md)、[docs/CLA\_DRAFT.md](docs/CLA_DRAFT.md) 与 [docs/COPYRIGHT\_CLEANROOM\_CHECKLIST.md](docs/COPYRIGHT_CLEANROOM_CHECKLIST.md)。现行 [LICENSE.md](LICENSE.md)（自定义临时学习与共创许可 v0.1）与 [CONTRIBUTING.md](CONTRIBUTING.md) 保持原状不变，待维护者与出版社法务终审签批。
+
+距离 `v1.0.0` 正式版仍保留以下诚实待办：跨非 Qwen 模型家族（如 Llama、DeepSeek、Mistral 或商用 API）独立复验、更多真实脱敏生产案例、外部媒体账号正式连载发布，以及维护者与出版社对 [LICENSE.md](LICENSE.md) 与双轨规划草案的正式法务终审。
+
 ## 0.9.0-rc2 — 2026-12-30
 
 全书配套零依赖可复现实验套件（**AFDM Empirical Suite**）全量落定并通过主编审定，同步完成全书核心章节双模型实证回嵌。全套累计归档 **5 套实验、6,555 次真实本地推理 / 6,891 条评测记录**（覆盖 `qwen3.6:35b-a3b`、`qwen2.5:7b` 与 `bge-m3`），全库已审定核心文稿扩充至 **62 份中英双语文件**：

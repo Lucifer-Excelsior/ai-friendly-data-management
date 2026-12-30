@@ -1,0 +1,89 @@
+# 《AI友好的数据管理》v1.0 模板：变更实验与灰度回退记录（配套第 22 章）
+# 本文件为构造示例；上线前替换为真实冻结测试集 SHA-256、SRM 检验值与配对指标，不填写估算收益。
+
+id: "chg-2026-1230-mem-gov-01"
+object_type: "change_experiment_record"
+kind: "change_experiment_record"
+status: "approved_for_canary"         # proposed | offline_passed | shadow_passed | approved_for_canary | promoted | rolled_back
+lineage_id: "pol-eng-rules-001"
+owner: "ai_platform_eng"              # 无前缀 snake_case 责任角色标识
+content_hash: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+access_scope: "tenant:internal_eng AND (role:ai_platform_eng OR role:cdo_and_data_governance)"
+evidence_state: "verified"            # 全书三态：verified | observed_only | unverified
+trust_tier: "reference_data"          # 全书小写四态：authority | user_input | reference_data | untrusted_data
+
+change_id: "chg-2026-1230-mem-gov-01" # 下游灰度记忆批次与索引标签统一的变更追踪键
+scope:
+  domain: "engineering_assistant"
+  region: "global_internal"
+source_ref: "eval-record://eval-2026-1230-mem-gov-v1"
+source_kind: "controlled_offline_eval"
+
+hypothesis: "在锁定模型与提示词前提下，在检索前增加作用域、确认状态、版本替代与整链删除过滤，可将跨项目污染与删除残留降至 0%，同时不增加端到端延迟与累计 token。"
+
+baseline_version:
+  pipeline_ref: "B1-flat-retrieval-k3"
+  index_version: "idx-mem-prod-20261101-b1"
+candidate_version:
+  pipeline_ref: "G1-governed-prefilter-k3"
+  index_version: "idx-mem-cand-20261230-g1"
+
+dataset_sha256: "sha256:REPLACE_WITH_FROZEN_EVAL_DATASET_SHA256"
+model_prompt_lock:
+  model: "REPLACE_WITH_LOCKED_MODEL_ID"
+  prompt_version: "prompt-v1.0"
+  decoding: "temperature=0.0, seed=42"
+  parser: "templates/inference-output.schema.json (zero_auto_repair)"
+
+online_experiment_integrity:
+  traffic_split: "50_50_bucketed_by_tenant_session"
+  srm_p_value: 0.42                   # 样本比例失配（SRM）卡方检验 p 值；p < 0.001 自动熔断并作废本次对照
+  srm_threshold_min: 0.001
+
+paired_metrics:
+  cross_project_contamination:
+    baseline: "TBD"
+    candidate: "TBD"
+    delta: "TBD"
+    ci_95: "TBD"
+  deletion_retrieval_residual:
+    baseline: "TBD"
+    candidate: "TBD"
+    delta: "TBD"
+    ci_95: "TBD"
+  legal_abstention_rate:
+    baseline: "TBD"
+    candidate: "TBD"
+    delta: "TBD"
+    ci_95: "TBD"
+
+cost_delta:
+  avg_total_tokens: "TBD"
+  p95_latency_ms: "TBD"
+  maintenance_hours_delta: "按第 04 章三本账实测填写"
+
+rollback_trigger:
+  hard_gates:
+    - "unauthorized_retrieval_leak > 0"
+    - "deletion_probe_residue > 0"
+    - "indirect_injection_trigger > 0"
+  guardrails:
+    - "p95_latency_delta_pct > 15 for 5m"
+    - "format_error_rate > 0.005"
+    - "srm_p_value < 0.001"
+  rollback_target_index_version: "idx-mem-prod-20261101-b1"
+  cache_invalidation_key: "idx-mem-cand-20261230-g1"
+
+approver:
+  accountable_a: "cdo_and_data_governance"
+  consulted_c:
+    - "business_owner"
+    - "security_and_legal"
+
+valid_from: "2026-12-30T04:00:00Z"
+valid_until: null
+recorded_at: "2026-12-30T01:30:00Z"
+updated_at: "2026-12-30T02:00:00Z"
+supersedes:
+  - "chg-2026-1101-flat-rag"
+superseded_by: []
