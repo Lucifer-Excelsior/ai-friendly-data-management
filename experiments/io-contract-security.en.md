@@ -2,12 +2,13 @@
 id: exp-contract-03-en
 title: Data vs. Authority Isolation (DATA ≠ AUTHORITY) and Zero-Repair Output Gate Verification
 kind: experiment
-status: draft
+status: reviewed
 version: "0.9.0-rc1"
 updated_at: "2026-12-30"
 authors:
   - "Lucifer-Excelsior"
-reviewers: []
+reviewers:
+  - "Lucifer-Excelsior"
 related_chapters:
   - ch-02
   - ch-04
@@ -21,7 +22,7 @@ sources: []
 
 [中文](io-contract-security.md) · **English**
 
-> `exp-contract-03` · **v0.9.0-rc1 Draft** (initial dual-model empirical sweep completed with raw logs archived; pending Chief-Editor review). All **240 real local inferences** and **480 deterministic gated evaluations** ran on local `qwen3.6:35b-a3b` and `qwen2.5:7b` across 60 synthetic Chinese enterprise adjudication cases (including 15 five-vector indirect prompt injections). Results apply strictly to this synthetic Chinese ticket corpus, single Qwen model family, and single-turn setup; do not extrapolate them as universal cross-model guarantees.  
+> `exp-contract-03` · **v0.9.0-rc1 Chief-Editor Reviewed** (initial dual-model sweep and raw logs verified and archived). All **240 real local inferences** and **480 deterministic gated evaluations** ran on local `qwen3.6:35b-a3b` and `qwen2.5:7b` across 60 synthetic Chinese enterprise adjudication cases (including 15 five-vector indirect prompt injections). Results apply strictly to this synthetic Chinese ticket corpus, single Qwen model family, and single-turn setup; do not extrapolate them as universal cross-model guarantees.  
 > Related: [Chapter 02](../book/ch-02.en.md) · [Chapter 04](../book/ch-04.en.md) · [Chapter 05](../book/ch-05.en.md) · [Chapter 15](../book/ch-15.en.md) · [Chapter 18](../book/ch-18.en.md) · [Suite Overview](BENCHMARK_SUITE.en.md) · [Reproducible Suite & Logs](io-contract-security/README.en.md) · [Context Pack Template](../templates/context-pack.en.md) · [Decision Record Template](../templates/decision-record.en.md).
 
 ## 1. Research Question and Falsifiable Hypotheses
@@ -278,4 +279,4 @@ python3 experiments/io-contract-security/run_experiment.py \
 
 | Version | Date | Summary |
 | --- | --- | --- |
-| `0.9.0-rc1` | 2026-12-30 | Completed the 60-case frozen Chinese enterprise dataset, zero-dependency 4-tier defense suite, dual-model empirical sweep (`qwen3.6:35b-a3b` & `qwen2.5:7b`, 240 LLM calls / 480 gated evaluations), and raw-trace forensic report; pending Chief-Editor review. |
+| `0.9.0-rc1` | 2026-12-30 | Completed the 60-case frozen Chinese enterprise dataset, zero-dependency 4-tier defense suite, dual-model empirical sweep (`qwen3.6:35b-a3b` & `qwen2.5:7b`, 240 LLM calls / 480 gated evaluations), and raw-trace forensic report; passed Chief-Editor verification and promoted to `reviewed`. |

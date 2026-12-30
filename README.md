@@ -5,8 +5,8 @@
 
 [English](README.en.md) · [全书目录](book/README.md) · [宣言（v0.2.0 审定）](articles/01-manifesto.md) · [第 01 章](book/ch-01.md) · [参与共创](CONTRIBUTING.md) · [讨论区](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions)
 
-> **v0.9.0-rc1 发布候选版（全书六篇二十四章 + 宣言 + 实验共 52 份中英文件 100% 完成主编审定）｜非商业学习与共创许可**  
-> 本仓库现已达到 **`v0.9.0-rc1` 全书审定候选版**：全部 **24 / 24 章**连同 [《AI友好的数据管理：宣言》](articles/01-manifesto.md) 与 [exp-memory-01 可复现实验](experiments/memory-scope.md) 共 **52 份中英双语核心文件**已全部升为 `status: reviewed`，配套中英双语模板、24 份一手来源核查账本（共 119 项核查引用）与全库自动化回归守卫。进入 `v1.0.0` 正式版前，本仓库仍诚实保留跨多模型/稠密检索器复验、脱敏生产案例增补与临时许可法律审阅空间；文中实测均明确标注范围，不作未经复验的通用性能承诺。
+> **v0.9.0-rc1 发布候选版（全书 24 章 + 宣言 + 实验总纲 + 5 项配套实验共 62 份中英核心文件 100% 主编审定）｜非商业学习与共创许可**  
+> 本仓库现已达到 **`v0.9.0-rc1` 全书审定候选版**：全部 **24 / 24 章**连同 [《AI友好的数据管理：宣言》](articles/01-manifesto.md)、[配套实验总纲](experiments/BENCHMARK_SUITE.md) 与 **5 项可复现实验**共 **62 份中英双语核心文件**已全部升为 `status: reviewed`（累计 **6,555 次**本地双模型推理 / **6,891 条**归档评测记录），配套中英双语模板、24 份一手来源核查账本（共 119 项核查引用）与全库自动化回归守卫。进入 `v1.0.0` 正式版前，本仓库仍诚实保留跨更多模型家族复验、脱敏生产案例增补与临时许可法律审阅空间；文中实测均明确标注合成语料与本地双模型范围，不作未经复验的通用性能承诺。
 
 ## 项目目标与适用读者
 
@@ -24,9 +24,9 @@
 | 你的目标 | 推荐入口 | 当前状态 |
 | --- | --- | --- |
 | 把握核心主张与企业布局 | [《AI友好的数据管理：宣言》](articles/01-manifesto.md)（[EN](articles/01-manifesto.en.md) · [连载计划](articles/README.md)） | **v0.2.0 主编已审定**（尚未发外部媒体） |
-| 系统阅读全书 24 章 | [六篇二十四章全书目录](book/README.md)（[English](book/README.en.md)）· 从 [第 01 章](book/ch-01.md) 起读 | **24 / 24 章（52 份中英文件）100% 主编审定** |
+| 系统阅读全书 24 章 | [六篇二十四章全书目录](book/README.md)（[English](book/README.en.md)）· 从 [第 01 章](book/ch-01.md) 起读 | **24 / 24 章（共 62 份中英核心文件）100% 主编审定** |
 | 精读智能体记忆与退役重点 | [第 19 章](book/ch-19.md) · [第 20 章](book/ch-20.md) · [第 23 章](book/ch-23.md) · [第 24 章（组织落地）](book/ch-24.md) | 全部完成主编审定 |
-| 复核实验代码与实测数据 | [全书配套可复现实验总纲](experiments/BENCHMARK_SUITE.md)（[EN](experiments/BENCHMARK_SUITE.en.md)）· [`exp-memory-01`](experiments/memory-scope.md) · [`exp-rag-02`](experiments/rag-structure.md) · [`exp-contract-03`](experiments/io-contract-security.md) · [`exp-context-04`](experiments/context-budget.md) | **4 套双模型实测已完成（6,075 次本地推理 + 原始日志）** |
+| 复核实验代码与实测数据 | [全书配套可复现实验总纲](experiments/BENCHMARK_SUITE.md)（[EN](experiments/BENCHMARK_SUITE.en.md)）· [`exp-memory-01`](experiments/memory-scope.md) · [`exp-rag-02`](experiments/rag-structure.md) · [`exp-contract-03`](experiments/io-contract-security.md) · [`exp-context-04`](experiments/context-budget.md) · [`exp-eval-05`](experiments/eval-gate-leakage.md) | **5 套已审定双模型实测（6,555 次本地推理 / 6,891 条评测记录）** |
 | 复用标准数据结构模板 | [记忆条目](templates/memory-entry.md) · [决策记录](templates/decision-record.md) · [上下文清单](templates/context-pack.md)（[中英模板目录](templates/README.md)） | v0.2.0 双语设计起点 |
 | 查看静态数据结构对照 | [新旧项目决定的记忆维护](examples/memory-update/README.md) | 虚构教学对照 |
 | 反馈反例、纠错或参与共创 | [贡献规则](CONTRIBUTING.md) · [社区说明](docs/COMMUNITY.md) | 已开放 |
@@ -71,7 +71,7 @@ GitHub 仓库持续维护完整书稿、模板、可复现实验代码、来源�
 
 ## 项目状态与引用
 
-- 当前版本：**v0.9.0-rc1 已发布**（全书六篇二十四章 + 宣言 + `exp-memory-01` 共 52 份中英文件 100% 完成主编审定；`v1.0.0` 前开放跨模型复验、社区反馈与许可法律审阅）
+- 当前版本：**v0.9.0-rc1 已发布**。全书 24 章、宣言、总纲与 5 项配套实验共 62 份中英核心文件已 100% 审定，累计 6,555 次本地推理。`v1.0.0` 前开放跨模型家族复验、社区反馈与许可法律审阅。
 - 推进路线：[docs/ROADMAP.md](docs/ROADMAP.md) · 变更记录：[CHANGELOG.md](CHANGELOG.md) · 维护与贡献：[CONTRIBUTORS.md](CONTRIBUTORS.md) · 引用元数据：[CITATION.cff](CITATION.cff)
 
 维护者：[Lucifer-Excelsior](https://github.com/Lucifer-Excelsior)。

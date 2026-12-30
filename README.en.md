@@ -2,9 +2,9 @@
 
 **Engineering, governance, and organizational guidance across the lifecycle of training, inference, and AI agents**
 
-[中文](README.md) · [Book outline](book/README.en.md) · [Manifesto (v0.2.0 reviewed)](articles/01-manifesto.en.md) · [Chapter 1](book/ch-01.en.md) · [Experiment](experiments/memory-scope.en.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [License](LICENSE.md)
+[中文](README.md) · [Book outline](book/README.en.md) · [Manifesto (v0.2.0 reviewed)](articles/01-manifesto.en.md) · [Chapter 1](book/ch-01.en.md) · [Empirical Suite](experiments/BENCHMARK_SUITE.en.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [License](LICENSE.md)
 
-> **v0.9.0-rc1 Release Candidate (100% of all 24 chapters + Manifesto + `exp-memory-01` — 52 bilingual documents Chief-Editor reviewed).** Every chapter across all six parts has now passed Chief-Editor review (`status: reviewed`), backed by bilingual starter templates, 24 verified primary-source ledgers (119 references), and automated cross-book schema/RACI/parity regression guards. Ahead of `v1.0.0`, the release candidate remains open for cross-model and dense-retriever replication of `exp-memory-01`, desensitized enterprise field cases, community feedback, and professional legal review of `LICENSE.md`.
+> **v0.9.0-rc1 Release Candidate (62 bilingual core documents Chief-Editor reviewed: 24 chapters + Manifesto + Suite Overview + 5 companion experiments).** Every chapter across all six parts and the full five-experiment empirical suite (**6,555 real local dual-model calls** / **6,891 archived evaluation rows**) have passed Chief-Editor review (`status: reviewed`), backed by bilingual starter templates, 24 verified primary-source ledgers (119 references), and automated cross-book schema/RACI/parity regression guards. Ahead of `v1.0.0`, the release candidate remains open for replications across additional model families, desensitized enterprise field cases, community feedback, and professional legal review of `LICENSE.md`.
 
 ## Purpose and audience
 
@@ -30,7 +30,7 @@ See the [full proposed outline](book/README.en.md). Organizations using off-the-
 
 ## Available materials
 
-- **Complete Reviewed Bilingual Manuscript (`v0.9.0-rc1`, 52/52 core files `status: reviewed`)**:
+- **Complete Reviewed Bilingual Manuscript (`v0.9.0-rc1`, 62/62 core files `status: reviewed`: 24 chapters + Manifesto + Suite Overview + 5 experiments × 2 languages)**:
   - [Book Outline (English)](book/README.en.md) · [中文目录](book/README.md)
   - [Manifesto (English, v0.2.0 reviewed)](articles/01-manifesto.en.md) · [中文宣言](articles/01-manifesto.md)
   - **Part I — Reviewed (`v0.2.0`)**: [Ch. 01](book/ch-01.en.md) · [Ch. 02](book/ch-02.en.md) · [Ch. 03](book/ch-03.en.md) · [Ch. 04](book/ch-04.en.md)
@@ -39,9 +39,9 @@ See the [full proposed outline](book/README.en.md). Organizations using off-the-
   - **Part IV — Reviewed (`v0.3.0`)**: [Ch. 13](book/ch-13.en.md) · [Ch. 14](book/ch-14.en.md) · [Ch. 15](book/ch-15.en.md) · [Ch. 16](book/ch-16.en.md)
   - **Part V — Reviewed (`v0.2.0` / `v0.9.0-rc1`)**: [Ch. 17](book/ch-17.en.md) · [Ch. 18](book/ch-18.en.md) · [Ch. 19](book/ch-19.en.md) · [Ch. 20](book/ch-20.en.md)
   - **Part VI — Reviewed (`v0.9.0-rc1`)**: [Ch. 21](book/ch-21.en.md) · [Ch. 22](book/ch-22.en.md) · [Ch. 23](book/ch-23.en.md) · [Ch. 24](book/ch-24.en.md)
-  - **Companion Empirical Benchmark Suite (4 Zero-Dependency Suites, 6,075 Real Local Calls across `qwen3.6:35b-a3b`, `qwen2.5:7b` & `bge-m3`)**:
+  - **Companion Empirical Benchmark Suite (5 Reviewed Zero-Dependency Suites, 6,555 Real Local Calls / 6,891 Evaluation Rows across `qwen3.6:35b-a3b`, `qwen2.5:7b` & `bge-m3`)**:
     - [Suite Overview (English)](experiments/BENCHMARK_SUITE.en.md) · [中文总纲](experiments/BENCHMARK_SUITE.md)
-    - [`exp-memory-01` (v1 + v2 Cross-Model/ZH/Dense)](experiments/memory-scope.en.md) · [`exp-rag-02` (Structure & Hybrid RAG)](experiments/rag-structure.en.md) · [`exp-contract-03` (I/O Contracts & Security)](experiments/io-contract-security.en.md) · [`exp-context-04` (5-Slot Context & Compression)](experiments/context-budget.en.md)
+    - [`exp-memory-01` (v1 + v2 Cross-Model/ZH/Dense)](experiments/memory-scope.en.md) · [`exp-rag-02` (Structure & Hybrid RAG)](experiments/rag-structure.en.md) · [`exp-contract-03` (I/O Contracts & Security)](experiments/io-contract-security.en.md) · [`exp-context-04` (5-Slot Context & Compression)](experiments/context-budget.en.md) · [`exp-eval-05` (Eval Decontamination & Gate-First Release)](experiments/eval-gate-leakage.en.md)
 - [Verified chapter source ledgers](references/README.md) (`ch-01`–`ch-24`, 119 verified primary references).
 - Bilingual starter templates ([Index](templates/README.md)): [Memory Entry](templates/memory-entry.en.md) ([中文](templates/memory-entry.md)), [Decision Record](templates/decision-record.en.md) ([中文](templates/decision-record.md)), [Context Pack](templates/context-pack.en.md) ([中文](templates/context-pack.md)).
 - [Illustrative memory update example](examples/memory-update/README.md).

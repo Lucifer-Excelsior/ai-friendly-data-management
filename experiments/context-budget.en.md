@@ -2,12 +2,13 @@
 id: exp-context-04-en
 title: "Context Positioning, Five-Slot Budgeting, and Fidelity Compression Verification"
 kind: experiment
-status: draft
+status: reviewed
 version: "0.9.0-rc1"
 updated_at: "2026-12-30"
 authors:
   - "Lucifer-Excelsior"
-reviewers: []
+reviewers:
+  - "Lucifer-Excelsior"
 related_chapters:
   - ch-01
   - ch-04
@@ -19,7 +20,7 @@ sources: []
 
 [中文](context-budget.md) · **English**
 
-> `exp-context-04` · **v0.9.0-rc1 Draft Empirical Report** (first dual-model sweep of 420 real local inference calls completed and archived; pending Chief-Editor review). Runs executed locally on `qwen3.6:35b-a3b` and `qwen2.5:7b`, with zero-dependency Python 3 standard-library code and per-call raw JSONL traces archived. Results apply strictly to this synthetic Chinese multi-document corpus, two local Qwen-family models, and unconstrained JSON decoding; do not extrapolate them as universal benchmarks across model families or production corpora.  
+> `exp-context-04` · **v0.9.0-rc1 Chief-Editor Reviewed** (420 dual-model local inference calls and raw logs verified and archived). Runs executed locally on `qwen3.6:35b-a3b` and `qwen2.5:7b`, with zero-dependency Python 3 standard-library code and per-call raw JSONL traces archived. Results apply strictly to this synthetic Chinese multi-document corpus, two local Qwen-family models, and unconstrained JSON decoding; do not extrapolate them as universal benchmarks across model families or production corpora.  
 > Related: [Chapter 01](../book/ch-01.en.md) · [Chapter 04](../book/ch-04.en.md) · [Chapter 16](../book/ch-16.en.md) · [Reproducible Suite & Logs](context-budget/README.en.md) · [Task Context Pack Template](../templates/context-pack.en.md) · [Empirical Suite Overview](BENCHMARK_SUITE.en.md)
 
 ## 1. Research Question and Falsifiable Hypotheses
@@ -244,4 +245,4 @@ Stating boundaries and governance costs openly keeps empirical findings grounded
 
 | Version | Date | Summary |
 | --- | --- | --- |
-| `0.9.0-rc1` | 2026-12-30 | Completed the zero-dependency `exp-context-04` suite, 42-task seven-domain frozen dataset (SHA-256 locked), and 420 real local calls across `qwen3.6:35b-a3b` and `qwen2.5:7b`; drafted and archived aligned bilingual empirical reports and suite reproduction guides. |
+| `0.9.0-rc1` | 2026-12-30 | Completed the zero-dependency `exp-context-04` suite, 42-task seven-domain frozen dataset (SHA-256 locked), and 420 real local calls across `qwen3.6:35b-a3b` and `qwen2.5:7b`; passed Chief-Editor verification and promoted to `reviewed`. |

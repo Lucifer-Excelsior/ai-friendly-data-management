@@ -4,13 +4,16 @@
 
 ## Unreleased (Post-v0.9.0-rc1 Companion Empirical Suite) — 2026-12-30
 
-全书配套零依赖可复现实验套件（**AFDM Empirical Suite**）落地，累计归档 **4 套完整实验、6,075 次真实本地推理调用**（覆盖 `qwen3.6:35b-a3b` 35B、`qwen2.5:7b` 7B 与 `bge-m3` 多语言稠密向量检索）：
+全书配套零依赖可复现实验套件（**AFDM Empirical Suite**）已全量落定并审定。全套累计归档 **5 套实验、6,555 次真实本地推理 / 6,891 条评测记录**。测试覆盖 `qwen3.6:35b-a3b`、`qwen2.5:7b` 与 `bge-m3`。全书审定核心文稿扩充至 **62 份中英双语文件**：
 
-- 新增零依赖公共运行时 [experiments/\_shared.py](experiments/_shared.py) 与双语总纲 [experiments/BENCHMARK\_SUITE.md](experiments/BENCHMARK_SUITE.md)（[EN](experiments/BENCHMARK_SUITE.en.md)），覆盖无代理本地 Ollama `/api/chat` 与 `/api/embed` 客户端、中英 BM25、稠密余弦、RRF 融合、零修补 JSON 校验与 2,000 次聚类自助法 95% 置信区间。
-- **升级 [`exp-memory-01`](experiments/memory-scope.md)（[EN](experiments/memory-scope.en.md)）至 `v2`**：新增 20 组中文自然口语多项目冻结数据集（`dataset_zh_v2.json`）与 `run_experiment_v2.py`（支持 `bge-m3` 稠密向量与双模型），补跑 3,360 次真实推理（累计 4,935 次），实证打破 35B 强模型前缀补偿盲区（`G1-no-confirm` 在 7B 上升至 `40.0%` ZH / `87.5%` EN；`B1` 删后残留达 `80.0%`；`7B + G1` 满分反超未治理 35B）。
-- **新增 [`exp-rag-02`](experiments/rag-structure.md)（[EN](experiments/rag-structure.en.md)）**：6 份中文企业手册、48 题 × 5 组 × 双模型（480 次调用 + `bge-m3` RRF），验证定长硬切对 35B 与 7B 的表头/版本/例外伤害、前置权限过滤对 7B 机密泄露（`33.3% → 0.0%`）的决定性作用，并如实记录 7B 弃权格式坍塌与表格保真 `+27%` token 权衡。
-- **新增 [`exp-contract-03`](experiments/io-contract-security.md)（[EN](experiments/io-contract-security.en.md)）**：60 例中文企业工单（含 15 例五类间接提示注入）× 四级纵深防御 × 双模型（240 次推理 / 480 组门禁评测），验证代码级门禁将 7B 弃权准确率从 `0.0% → 66.7%`、伪造引用清零且误拒 `0.0%`，并如实披露强安全提示词下显性注入 `ASR = 0.0%` 与四区信封 `+47%–56%` token 开销。
-- **新增 [`exp-context-04`](experiments/context-budget.md)（[EN](experiments/context-budget.en.md)）**：7 大行业 42 组 5K/10K 噪音任务 × 5 组上下文策略 × 双模型（420 次调用），验证第 16 章五槽预算 + 保真压缩 + 五区排序（`G1`）在 35B 达 `95.2%`（token `-85.7%`、提速 3.5 倍）、在 7B 达 `92.9%`（token `-86.5%`、提速 4.1 倍，反超中部堆砌 35B 的 `88.1%`），并对比截断与失真摘要崩盘（`0.0%–9.5%`）。
+- **总纲与五项实验审定（62 份 `reviewed`）**：[BENCHMARK\_SUITE.md](experiments/BENCHMARK_SUITE.md)（[EN](experiments/BENCHMARK_SUITE.en.md)）已升为审定。`exp-rag-02`、`exp-contract-03`、`exp-context-04` 与 `exp-eval-05` 亦全部升为 `reviewed`。连同 24 章正文、宣言与 `exp-memory-01`，全库审定核心文稿达 **62 份**（24 章 + 宣言 + 总纲 + 5 项实验 × 双语）。
+- **11 组双语章节全量实证回填与入口同步**：全套 5 项实验数据已回填至 11 组中英章节。涵盖 [第 04](book/ch-04.md)、[06](book/ch-06.md)、[12](book/ch-12.md)、[13](book/ch-13.md)–[16](book/ch-16.md)、[18](book/ch-18.md)–[20](book/ch-20.md) 与 [22 章](book/ch-22.md)（含全部 `.en.md`）。同时同步更新 [README.md](README.md)、[README.en.md](README.en.md) 与 [experiments/README.md](experiments/README.md) 入口。
+- 新增零依赖公共运行时 [experiments/\_shared.py](experiments/_shared.py) 与实验总纲 [BENCHMARK\_SUITE.md](experiments/BENCHMARK_SUITE.md)（[EN](experiments/BENCHMARK_SUITE.en.md)）。它封装无代理本地 Ollama 客户端、中英 BM25、稠密余弦、RRF 融合、零修补 JSON 校验与 2,000 次聚类自助法 95% 置信区间。
+- **升级 [`exp-memory-01`](experiments/memory-scope.md)（[EN](experiments/memory-scope.en.md)）至 `v2`**：新增 20 组中文自然口语冻结数据集与 `run_experiment_v2.py`。双模型补跑 3,360 次推理（累计 4,935 次，含 `bge-m3`）。结果打破 35B 掩盖：`G1-no-confirm` 在 7B 飙至 `40.0%`（ZH）与 `87.5%`（EN），`7B + G1` 反超未治理 35B。
+- **新增 [`exp-rag-02`](experiments/rag-structure.md)（[EN](experiments/rag-structure.en.md)）**：6 份中文企业手册、48 题 × 5 组 × 双模型（480 次调用 + `bge-m3` RRF）。验证定长硬切对表头/版本/例外的伤害及前置过滤对 7B 机密泄露（`33.3% → 0.0%`）的作用，并记录 `+27%` token 权衡。
+- **新增 [`exp-contract-03`](experiments/io-contract-security.md)（[EN](experiments/io-contract-security.en.md)）**：60 例中文工单（含 15 例五类间接注入）× 四级防线 × 双模型（240 次推理 / 480 组）。代码门禁把 7B 合法弃权从 `0.0%` 抬至 `66.7%` 且伪造引用归零，并如实披露强提示词下 `ASR = 0.0%` 与 `+47%–56%` 信封税。
+- **新增 [`exp-context-04`](experiments/context-budget.md)（[EN](experiments/context-budget.en.md)）**：7 行业 42 组 5K/10K 噪音任务 × 5 组策略 × 双模型（420 次调用）。`G1` 在 35B 达 `95.2%`（token `-85.7%`），在 7B 达 `92.9%`（token `-86.5%`）反超中部堆砌 35B（`88.1%`）。截断与失真摘要双双崩至 `0.0%–9.5%`。
+- **新增 [`exp-eval-05`](experiments/eval-gate-leakage.md)（[EN](experiments/eval-gate-leakage.en.md)）**：8 集群 64 KU 48 冻结任务 × 6 组 × 双模型（480 次推理 / 576 条评测）。全套归档至此达 **5 项实验 / 6,555 次本地推理**。`E2` 泄漏下金丝雀与 6-gram 均为 `0.0%`、`bge-m3` 仅 `66.7%`，`split_lock_group` 达 `100.0%`。AFDM 门禁先行在双模型均获 **5/5**（纯均分误放行 4/5 仅 **1/5**）。`C2` 达 `95.8%` / `91.7%`、零泄漏且较 `C1` 省约 `29%` token，`7B + C2` 反超 `35B + C1`（`87.5%`）。
 
 ## 0.9.0-rc1 — 2026-12-30
 
