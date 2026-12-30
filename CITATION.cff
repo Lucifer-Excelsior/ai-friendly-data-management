@@ -4,7 +4,7 @@ title: "AI友好的数据管理 / AI-Friendly Data Management"
 authors:
   - name: "Lucifer-Excelsior"
     website: "https://github.com/Lucifer-Excelsior"
-version: 0.3.0
+version: 0.9.0-rc1
 date-released: "2026-12-30"
 url: "https://github.com/Lucifer-Excelsior/ai-friendly-data-management"
 license-url: "https://github.com/Lucifer-Excelsior/ai-friendly-data-management/blob/main/LICENSE.md"
@@ -19,7 +19,7 @@ preferred-citation:
   authors:
     - name: "Lucifer-Excelsior"
       website: "https://github.com/Lucifer-Excelsior"
-  version: 0.3.0
+  version: 0.9.0-rc1
   year: 2026
   url: "https://github.com/Lucifer-Excelsior/ai-friendly-data-management"
-  notes: "公开共创书稿 v0.3.0：宣言、第一篇（第 01–04 章）、第二篇（第 05–08 章）、第四篇（第 13–16 章）、记忆示范双章（第 19–20 章）及 exp-memory-01 实验共 32 份中英文稿已审定；其余 10 章（第 09–12、17–18、21–24 章）保持双语初稿待审状态。Publicly developed manuscript v0.3.0: Manifesto, Parts I/II/IV (Ch. 01–08, 13–16), flagship memory chapters (Ch. 19–20), and exp-memory-01 reviewed (32 bilingual docs); remaining 10 chapters are bilingual working drafts."
+  notes: "公开共创书稿 v0.9.0-rc1 发布候选版：全书六篇二十四章、宣言与 exp-memory-01 实验共 52 份中英核心文件全部完成主编审定；v1.0.0 正式版前保留跨模型实验复验、脱敏生产案例增补与临时许可法律审阅。Publicly developed manuscript v0.9.0-rc1 Release Candidate: all 24 chapters, Manifesto, and exp-memory-01 (52 bilingual core documents) Chief-Editor reviewed; open for cross-model replication, field cases, and legal review of LICENSE.md ahead of v1.0.0."

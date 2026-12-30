@@ -180,6 +180,9 @@ def main() -> int:
         "请填写任务和授权范围",
         "谱系删除传播",
         "确认状态分层",
+        "ku-refund-delay-04",
+        "signature_sha256",
+        "幂等防重入",
     ]
     CANONICAL_ZH_RACI_ROLES = [
         "业务负责人",

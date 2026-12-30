@@ -2,6 +2,21 @@
 
 本文件记录内容与协作规则的重要变化。版本号描述项目整理阶段，不代表全部方法已经验证。
 
+## 0.9.0-rc1 — 2026-12-30
+
+全书六篇二十四章 **100% 主编审定达成（52 / 52 份中英核心文件全部 `status: reviewed`）**，发布 `v0.9.0-rc1` 候选版本：
+
+- **收官审定最后 10 章（20 份中英文件升为 `status: reviewed` / `version: "0.9.0-rc1"`）**：
+  - 第三篇（训练、适配与评测数据）：[第 09 章](book/ch-09.md)（[EN](book/ch-09.en.md)）、[第 10 章](book/ch-10.md)（[EN](book/ch-10.en.md)）、[第 11 章](book/ch-11.md)（[EN](book/ch-11.en.md)）、[第 12 章](book/ch-12.md)（[EN](book/ch-12.en.md)）；
+  - 第五篇余章（智能体执行与工具审计）：[第 17 章](book/ch-17.md)（[EN](book/ch-17.en.md)）、[第 18 章](book/ch-18.md)（[EN](book/ch-18.en.md)）；
+  - 第六篇（持续优化、退役与组织落地）：[第 21 章](book/ch-21.md)（[EN](book/ch-21.en.md)）、[第 22 章](book/ch-22.md)（[EN](book/ch-22.en.md)）、[第 23 章](book/ch-23.md)（[EN](book/ch-23.en.md)）、[第 24 章](book/ch-24.md)（[EN](book/ch-24.en.md)）。
+- **Track B2 全书一致性与技术严谨性终审修复**：
+  - **第三篇阅读路径全链路纠偏**：在 [README.md](README.md)、[README.en.md](README.en.md)、[book/README.md](book/README.md)、[book/README.en.md](book/README.en.md)、[第 03 章](book/ch-03.md)、[第 09 章](book/ch-09.md) 与 [第 12 章](book/ch-12.md) 全链路明确声明“采用现成基础模型的团队可跳过第 09–11 章，但必须保留第 12 章评测数据建设”；将 [第 11 章](book/ch-11.md) 路径 3 准入门槛提至 §11.1 并补入实体分组 `split_lock_group`。
+  - **执行与独立审计 RACI 闭环**：统一全书 24 章执行侧（平台/数据工程 `A/R`）与独立审计/治理标准侧（CDO / 安全与法务 `A`，平台工程严守 `C`）分工，校准 `ch-09 §9.5`、`ch-10 §10.6`、`ch-22 §22.6` 与 `ch-24 §24.3`；修正 `ch-09` Chinchilla 从头预训练范围与“调度器硬门禁”措辞。
+  - **退役凭证、状态字段与跨章词表收口**：修正 `ch-23` 内部时间跨度（4 小时 38 分钟 / 5 小时内）并将 `signature_sha256` 拆分为 `payload_sha256` + 带密钥 `audit_signature`；拆分 `ch-24 §24.5` `status: closed` + `evidence_state: verified` 并补齐 CDO 前 30 天高管推进动作与缩略语注释；统一 `ch-10/18` 为 `ku-refund-sla-04`、修正 `ch-18`“幂等防重”、统一 `ch-21` ABAC 布尔语法与无前缀 `owner`，并将 `ku-refund-delay-04`、`signature_sha256`、`幂等防重入` 加入 `check_manuscript.py` 永久防回退守卫。
+
+距离 `v1.0.0` 正式版仍保留以下诚实待办：跨多模型与稠密检索器的 `exp-memory-01` 独立复验、更多脱敏生产实践案例与潜在第二个轻量实证实验、外部媒体账号正式连载发布，以及 [LICENSE.md](LICENSE.md) 的专业法律审阅。
+
 ## 0.3.0 — 2026-12-30
 
 第二篇（数据获取、组织与治理）与第四篇（检索、推理与上下文）主编审定发版，全书已累计 **32 份中英核心文件（14 / 24 章 + 宣言 + 实验）升为 `reviewed`**：

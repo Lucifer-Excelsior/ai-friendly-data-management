@@ -5,8 +5,8 @@
 
 [English](README.en.md) · [全书目录](book/README.md) · [宣言（v0.2.0 审定）](articles/01-manifesto.md) · [第 01 章](book/ch-01.md) · [参与共创](CONTRIBUTING.md) · [讨论区](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions)
 
-> **v0.3.0 已发布（32 份中英核心书稿完成主编审定：宣言 + 第一/二/四篇 + 第 19–20 章 + 实验；全书 24 章双语正文齐备）｜非商业学习与共创许可**  
-> 本仓库现已发布 **`v0.3.0` 应用实践主线审定版**：累计 **14 / 24 章**（第一篇第 01–04 章、第二篇第 05–08 章、第四篇第 13–16 章、记忆示范双章第 19–20 章）连同 [《AI友好的数据管理：宣言》](articles/01-manifesto.md) 与 [exp-memory-01 可复现实验](experiments/memory-scope.md) 共 **32 份中英双语文件**已升为 `status: reviewed`，配套双语模板与 24 份一手来源核查账本（共 119 项核查引用）；剩余 **10 章（第 09–12、17–18、21–24 章）** 保持 `status: draft` 等待最终轮主编审定。文中实测均明确标注范围，不作未经多模型复验的通用性能承诺。
+> **v0.9.0-rc1 发布候选版（全书六篇二十四章 + 宣言 + 实验共 52 份中英文件 100% 完成主编审定）｜非商业学习与共创许可**  
+> 本仓库现已达到 **`v0.9.0-rc1` 全书审定候选版**：全部 **24 / 24 章**连同 [《AI友好的数据管理：宣言》](articles/01-manifesto.md) 与 [exp-memory-01 可复现实验](experiments/memory-scope.md) 共 **52 份中英双语核心文件**已全部升为 `status: reviewed`，配套中英双语模板、24 份一手来源核查账本（共 119 项核查引用）与全库自动化回归守卫。进入 `v1.0.0` 正式版前，本仓库仍诚实保留跨多模型/稠密检索器复验、脱敏生产案例增补与临时许可法律审阅空间；文中实测均明确标注范围，不作未经复验的通用性能承诺。
 
 ## 项目目标与适用读者
 
@@ -24,8 +24,8 @@
 | 你的目标 | 推荐入口 | 当前状态 |
 | --- | --- | --- |
 | 把握核心主张与企业布局 | [《AI友好的数据管理：宣言》](articles/01-manifesto.md)（[EN](articles/01-manifesto.en.md) · [连载计划](articles/README.md)） | **v0.2.0 主编已审定**（尚未发外部媒体） |
-| 系统阅读全书 24 章 | [六篇二十四章全书目录](book/README.md)（[English](book/README.en.md)）· 从 [第 01 章](book/ch-01.md) 起读 | **第 01–08、13–16、19–20 章（14/24 章）已审定；余 10 章初稿待审** |
-| 精读智能体记忆与退役重点 | [第 19 章](book/ch-19.md) · [第 20 章](book/ch-20.md)（v0.2.0 审定） · [第 23 章](book/ch-23.md) · [第 24 章](book/ch-24.md)（初稿待审） | 记忆示范双章已审定 |
+| 系统阅读全书 24 章 | [六篇二十四章全书目录](book/README.md)（[English](book/README.en.md)）· 从 [第 01 章](book/ch-01.md) 起读 | **24 / 24 章（52 份中英文件）100% 主编审定** |
+| 精读智能体记忆与退役重点 | [第 19 章](book/ch-19.md) · [第 20 章](book/ch-20.md) · [第 23 章](book/ch-23.md) · [第 24 章（组织落地）](book/ch-24.md) | 全部完成主编审定 |
 | 复核实验代码与实测数据 | [项目级记忆治理的行为验证](experiments/memory-scope.md)（[EN](experiments/memory-scope.en.md) · [可复现套件](experiments/memory-scope/README.md)） | **v0.2.0 已审定**（单模型 1,575 次推理，含原始日志） |
 | 复用标准数据结构模板 | [记忆条目](templates/memory-entry.md) · [决策记录](templates/decision-record.md) · [上下文清单](templates/context-pack.md)（[中英模板目录](templates/README.md)） | v0.2.0 双语设计起点 |
 | 查看静态数据结构对照 | [新旧项目决定的记忆维护](examples/memory-update/README.md) | 虚构教学对照 |
@@ -43,7 +43,7 @@
 5. **智能体与分层记忆**：任务状态交接、工具执行审计、记忆分层组织与更新遗忘。
 6. **持续优化、退役与落地**：失败归因反馈、变更验证、跨系统退役核验与组织级落地。
 
-采用现有基础模型的应用可跳过第三篇的训练路径；质量、出处、权限、版本、责任与成本控制则贯穿全部所选环节。
+采用现有基础模型的应用可跳过第三篇的训练与适配章节（第 09–11 章），但仍须阅读第 12 章评测数据建设；质量、出处、权限、版本、责任与成本控制则贯穿全部所选环节。
 
 ## 编辑与证据准则
 
@@ -71,7 +71,7 @@ GitHub 仓库持续维护完整书稿、模板、可复现实验代码、来源�
 
 ## 项目状态与引用
 
-- 当前版本：**v0.3.0 已发布**（宣言 + 第一、二、四篇 + 记忆示范双章 + `exp-memory-01` 共 32 份中英文稿完成审定；其余 10 章保持双语初稿，按篇审定推进中）
+- 当前版本：**v0.9.0-rc1 已发布**（全书六篇二十四章 + 宣言 + `exp-memory-01` 共 52 份中英文件 100% 完成主编审定；`v1.0.0` 前开放跨模型复验、社区反馈与许可法律审阅）
 - 推进路线：[docs/ROADMAP.md](docs/ROADMAP.md) · 变更记录：[CHANGELOG.md](CHANGELOG.md) · 维护与贡献：[CONTRIBUTORS.md](CONTRIBUTORS.md) · 引用元数据：[CITATION.cff](CITATION.cff)
 
 维护者：[Lucifer-Excelsior](https://github.com/Lucifer-Excelsior)。
