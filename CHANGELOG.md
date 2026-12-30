@@ -2,6 +2,21 @@
 
 本文件记录内容与协作规则的重要变化。版本号描述项目整理阶段，不代表全部方法已经验证。
 
+## 0.3.0 — 2026-12-30
+
+第二篇（数据获取、组织与治理）与第四篇（检索、推理与上下文）主编审定发版，全书已累计 **32 份中英核心文件（14 / 24 章 + 宣言 + 实验）升为 `reviewed`**：
+
+- **新增 16 份中英审定稿（`status: reviewed` / `version: "0.3.0"`）**：
+  - 第二篇全四章：[第 05 章](book/ch-05.md)（[EN](book/ch-05.en.md)）、[第 06 章](book/ch-06.md)（[EN](book/ch-06.en.md)）、[第 07 章](book/ch-07.md)（[EN](book/ch-07.en.md)）、[第 08 章](book/ch-08.md)（[EN](book/ch-08.en.md)）；
+  - 第四篇全四章：[第 13 章](book/ch-13.md)（[EN](book/ch-13.en.md)）、[第 14 章](book/ch-14.md)（[EN](book/ch-14.en.md)）、[第 15 章](book/ch-15.md)（[EN](book/ch-15.en.md)）、[第 16 章](book/ch-16.md)（[EN](book/ch-16.en.md)）。
+- **跨章案例与契约核心修复（Track B1 全清）**：
+  - 锁定 `pol-refund-001` 全书唯一条款与编号映射表：`ch-13` 将 `#sec-3.2` 生鲜破损退货单元更名为 `ku-refund-return-03/04` 消除与 `ch-08`/`ch-16` `#sec-4.2`（`ku-refund-sla-03/04`）的碰撞并修正 `v2.0` 双节说明，`ch-06 §6.2` 同步全书坐标并修正 B2B 注释；`ch-15` 将完整输入信封与输出契约示例切换为云杉制造（Spruce Manufacturing）质量索赔判定（`pol-qclaim-001`），兼顾案例多样化与零碰撞。
+  - 统一全书元数据词表：统一三值 `evidence_state`（`verified | observed_only | unverified`）、统一小写 `trust_tier`（`authority | user_input | reference_data | untrusted_data`，仅在视觉分区标签保留大写）、统一 `ch-13/14/15` 的 `object_type: knowledge_unit` + `kind: policy_clause` 规范、补齐 `ch-15 §15.5` JSON Schema Draft 2020-12 对 `resolved` 与 `partial` 的 `allOf` 条件约束、恢复 `ch-16 §16.5` `request_confirmation` 枚举与 ABAC 布尔语法 `access_scope`，并在 `ch-16 §16.5` 增补逻辑清单与五区物理序列化顺序桥接说明。
+  - 统一第二、四篇全部 RACI 为第 03 章 §3.5 标准五角色单一 `A` 格式，细化管道治理归属与审计独立性；全面清零 8 章中所有超 75 字中文正文长句热点并同步中英 100% 结构对齐。
+- **自动化防回退校验升级**：升级 [check_manuscript.py](.agents/skills/afdm-book-style/scripts/check_manuscript.py)（及 [SKILL.md](.agents/skills/afdm-book-style/SKILL.md)），对全部 `status: reviewed` 文件自动拦截禁用旧字段/术语、非标准 RACI 表头与多 `A` 违规、中英结构失配及超 75 字中文长句。
+
+当前尚未完成：剩余 10 章（第三篇第 09–12 章、第 17–18 章、第六篇第 21–24 章）的主编审定与 Track B2 阻断项修复、跨多模型与稠密检索器的实验复验、外部媒体账号正式连载发布，以及临时许可 `LICENSE.md` 的专业法律审阅。
+
 ## 0.2.0 — 2026-12-30
 
 首批核心书稿主编审定发版（16 份中英文件升为 `reviewed`），全书 24 章双语初稿齐备：

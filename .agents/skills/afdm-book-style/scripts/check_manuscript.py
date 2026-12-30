@@ -170,13 +170,124 @@ def main() -> int:
             if phrase in text:
                 errors.append(f"Banned tone/cliche {phrase!r} found in {rel}")
 
+    # Cross-book terminology, schema, RACI, parity & readability guards (v0.3.0+)
+    RETIRED_IN_REVIEWED = [
+        "confirmed_rule",
+        "episodic_event",
+        "折现现金流（NPV）",
+        "trust_tier: UNTRUSTED_DATA",
+        'trust_tier: "UNTRUSTED_DATA"',
+        "请填写任务和授权范围",
+        "谱系删除传播",
+        "确认状态分层",
+    ]
+    CANONICAL_ZH_RACI_ROLES = [
+        "业务负责人",
+        "CDO 与数据治理团队",
+        "数据工程师",
+        "AI 与平台工程师",
+        "安全与法务合规",
+    ]
+
+    reviewed_docs: set[str] = set()
+    for rel in frontmatter_docs:
+        path = root / rel
+        if not path.exists():
+            continue
+        text = path.read_text("utf-8")
+        fm_match = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+        if not fm_match:
+            continue
+        st_match = re.search(r"^status:\s*['\"]?([^'\"\n]+)['\"]?", fm_match.group(1), re.M)
+        if st_match and st_match.group(1).strip() == "reviewed":
+            reviewed_docs.add(rel)
+
+        # Global EN term & template-link checks across all chapters/articles/experiments
+        if rel.endswith(".en.md"):
+            if re.search(r"\bthree-account\b", text, re.I):
+                errors.append(f"Retired EN term 'three-account' found in {rel} (use 'three-ledger')")
+            for tpl in ("memory-entry", "decision-record", "context-pack"):
+                if f"templates/{tpl}.md)" in text:
+                    errors.append(f"EN manuscript {rel} links to Chinese templates/{tpl}.md instead of .en.md")
+            if "experiments/memory-scope/README.md)" in text:
+                errors.append(f"EN manuscript {rel} links to Chinese experiments/memory-scope/README.md")
+
+        # Strict guards on reviewed manuscripts
+        if rel in reviewed_docs:
+            for token in RETIRED_IN_REVIEWED:
+                if token in text:
+                    errors.append(f"Retired schema/term {token!r} found in reviewed doc {rel}")
+            if not rel.endswith(".en.md") and "AI 友好的数据管理" in text:
+                errors.append(f"Spaced title 'AI 友好的数据管理' found in reviewed ZH doc {rel}")
+
+            # RACI single-A & canonical 5-role header check on reviewed ZH chapters
+            if rel.startswith("book/ch-") and not rel.endswith(".en.md"):
+                lines = text.splitlines()
+                for idx, line in enumerate(lines):
+                    is_header = (
+                        line.startswith("|")
+                        and idx + 1 < len(lines)
+                        and re.match(r"^\|\s*:?-{3,}", lines[idx + 1]) is not None
+                    )
+                    if is_header and "业务负责人" in line and "安全与法务合规" in line:
+                        for role in CANONICAL_ZH_RACI_ROLES:
+                            if role not in line:
+                                errors.append(f"Non-canonical RACI header missing {role!r} in {rel}:{idx+1}")
+                        # Inspect subsequent data rows
+                        j = idx + 2
+                        while j < len(lines) and lines[j].startswith("|"):
+                            row = lines[j]
+                            a_count = len(re.findall(r"\*\*A\*\*", row))
+                            if a_count != 1:
+                                errors.append(f"RACI row must have exactly one **A** (found {a_count}) in {rel}:{j+1}")
+                            j += 1
+
+            # Long-sentence check (>75 plain visible chars) on reviewed ZH manuscripts
+            if not rel.endswith(".en.md"):
+                body = re.sub(r"^---\n.*?\n---\n", "", text, count=1, flags=re.S)
+                body = re.sub(r"```.*?```", "", body, flags=re.S)
+                for lno, line in enumerate(body.splitlines(), 1):
+                    s = line.strip()
+                    if not s or s.startswith(("#", "|", ">", "<!--", "---")):
+                        continue
+                    plain = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
+                    plain = re.sub(r"`([^`]+)`", r"\1", plain)
+                    plain = plain.replace("**", "").replace("*", "")
+                    plain = re.sub(r"^[-*]\s+(\[[ x]\]\s+)?", "", plain)
+                    plain = re.sub(r"^\d+\.\s+", "", plain)
+                    for sent in re.split(r"[。！？!?]", plain):
+                        sent = sent.strip()
+                        if len(sent) > 75:
+                            errors.append(
+                                f"Long Chinese prose sentence ({len(sent)} chars > 75) in reviewed doc {rel}: {sent[:45]}..."
+                            )
+
+    # Bilingual ZH <-> EN structural parity check across reviewed pairs
+    for rel in sorted(reviewed_docs):
+        if rel.endswith(".en.md"):
+            continue
+        en_rel = rel[:-3] + ".en.md"
+        if en_rel not in reviewed_docs:
+            errors.append(f"Reviewed ZH doc {rel} has unreviewed or missing EN counterpart {en_rel}")
+            continue
+        zt = (root / rel).read_text("utf-8")
+        et = (root / en_rel).read_text("utf-8")
+        for label, pat in [("H2", r"^## "), ("Mermaid", r"^```mermaid"), ("Checkboxes", r"^- \[ \] ")]:
+            zc = len(re.findall(pat, zt, re.M))
+            ec = len(re.findall(pat, et, re.M))
+            if zc != ec:
+                errors.append(f"Bilingual parity mismatch {rel} vs {en_rel} on {label}: ZH={zc} EN={ec}")
+
     if errors:
         print("MANUSCRIPT CHECK FAILED:")
         for err in errors:
             print(" -", err)
         return 1
 
-    print("MANUSCRIPT CHECK PASSED (links, front matter, line endings, dual-tone, privacy).")
+    print(
+        f"MANUSCRIPT CHECK PASSED (links, front matter, line endings, dual-tone, privacy, "
+        f"{len(reviewed_docs)} reviewed schema/RACI/parity/sentence guards)."
+    )
     return 0
 
 

@@ -82,4 +82,4 @@ Run from the repository root before committing:
 python3 .agents/skills/afdm-book-style/scripts/check_manuscript.py
 ```
 
-The validator checks relative links across all `.md` files, YAML `title == H1`, LF endings, trailing newlines, privacy/placeholders, and banned AI stamps, slang, and grey bureaucratic words.
+The validator checks relative links across all `.md` files, YAML `title == H1`, LF endings, trailing newlines, privacy/placeholders, banned AI stamps/slang/grey words, EN `three-ledger` & English template link hygiene, and—on all `status: reviewed` manuscripts—retired schema/terminology guards, canonical five-role single-`A` RACI tables, ZH↔EN structural parity, and Chinese prose sentence length (`<= 75` visible chars).

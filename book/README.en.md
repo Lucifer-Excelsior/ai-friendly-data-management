@@ -2,7 +2,7 @@
 
 [中文](README.md) · **English**
 
-> Status: **`v0.2.0` released.** **Part I (Chapters 01–04) and the flagship agent-memory pair (Chapters 19–20)** have passed Chief-Editor review (`status: reviewed`). All 24 of 24 chapters across six parts are available in English and Chinese (backed by 24 verified primary-source ledgers); the remaining 18 chapters remain `status: draft` pending part-by-part editorial review.
+> Status: **`v0.3.0` released.** **Parts I, II, and IV (Chapters 01–08, 13–16) and the flagship agent-memory pair (Chapters 19–20)**—14 of 24 chapters—have passed Chief-Editor review (`status: reviewed`). All 24 chapters across six parts are available in English and Chinese (backed by 24 verified primary-source ledgers); the remaining 10 chapters remain `status: draft` pending the final review pass.
 
 This book addresses one central question for practitioners and data leaders alike: **How should organizations organize, supply, update, and retire data and its runtime derivatives so AI systems deliver verifiable task performance, controlled risk, and reasonable lifecycle cost?**
 
@@ -21,10 +21,10 @@ The outline serves both frontline practitioners (model developers, AI applicatio
 
 | Ch. | Proposed Chapter Title | Core Question Addressed | Planned Deliverables |
 | --- | --- | --- | --- |
-| 05 | [Data Acquisition and Provenance Registration](ch-05.en.md) *(draft · [中文](ch-05.md))* | How do business, public, and human-curated inputs preserve source, usage terms, and applicability? | Provenance registry template, ingestion log, onboarding checklist |
-| 06 | [Semantics and Structure for Comprehension and Use](ch-06.en.md) *(draft · [中文](ch-06.md))* | How should entities, relations, terminology, scopes, rules, and exceptions be represented for reliable citation? | Document vs. structured comparisons, semantic spec template, structuring principles |
-| 07 | [Multimodal Linking and Alignment](ch-07.en.md) *(draft · [中文](ch-07.md))* | How do text, images, audio, video, and time-series data retain shared identifiers, spatial coordinates, and timestamps? | Multimodal linkage examples, alignment records, quality checks |
-| 08 | [Runtime Data Governance](ch-08.en.md) *(draft · [中文](ch-08.md))* | How do quality, permissions, lineage, and versions stay synchronized across source data and derivatives? | Governance checklist, change-impact log, permission & ownership patterns |
+| 05 | [Data Acquisition and Provenance Registration](ch-05.en.md) *(v0.3.0 reviewed · [中文](ch-05.md))* | How do business, public, and human-curated inputs preserve source, usage terms, and applicability? | Provenance registry template, ingestion log, onboarding checklist |
+| 06 | [Semantics and Structure for Comprehension and Use](ch-06.en.md) *(v0.3.0 reviewed · [中文](ch-06.md))* | How should entities, relations, terminology, scopes, rules, and exceptions be represented for reliable citation? | Document vs. structured comparisons, semantic spec template, structuring principles |
+| 07 | [Multimodal Linking and Alignment](ch-07.en.md) *(v0.3.0 reviewed · [中文](ch-07.md))* | How do text, images, audio, video, and time-series data retain shared identifiers, spatial coordinates, and timestamps? | Multimodal linkage examples, alignment records, quality checks |
+| 08 | [Runtime Data Governance](ch-08.en.md) *(v0.3.0 reviewed · [中文](ch-08.md))* | How do quality, permissions, lineage, and versions stay synchronized across source data and derivatives? | Governance checklist, change-impact log, permission & ownership patterns |
 
 ## Part III: Training, Adaptation, and Evaluation Data
 
@@ -41,10 +41,10 @@ Chapter 12 focuses on building and governing evaluation datasets as assets; Chap
 
 | Ch. | Proposed Chapter Title | Core Question Addressed | Planned Deliverables |
 | --- | --- | --- | --- |
-| 13 | [Knowledge Preparation for Retrieval](ch-13.en.md) *(draft · [中文](ch-13.md))* | How do raw materials become searchable, locatable, updatable knowledge units? | Parsing/chunking examples, knowledge-unit schema, source-anchor & update patterns |
-| 14 | [Task-Oriented Retrieval and Evidence Supply](ch-14.en.md) *(draft · [中文](ch-14.md))* | How should query formulation, deterministic filtering, ranking, and evidence packaging serve the active task? | Retrieval diagnostic checklist, evidence pack examples, coverage & relevance checks |
-| 15 | [Inference Inputs, Outputs, and Data Contracts](ch-15.en.md) *(draft · [中文](ch-15.md))* | How do we specify input semantics, hard constraints, and strict output schemas—and catch conflicts or missing data? | I/O data contracts, structured output examples, validation & exception checklist |
-| 16 | [Context Selection, Assembly, and Compression](ch-16.en.md) *(draft · [中文](ch-16.md))* | Within a bounded budget, what belongs in context, in what order, and how should it be updated or compressed? | Context pack checklist, budget allocation patterns, compression fidelity checks |
+| 13 | [Knowledge Preparation for Retrieval](ch-13.en.md) *(v0.3.0 reviewed · [中文](ch-13.md))* | How do raw materials become searchable, locatable, updatable knowledge units? | Parsing/chunking examples, knowledge-unit schema, source-anchor & update patterns |
+| 14 | [Task-Oriented Retrieval and Evidence Supply](ch-14.en.md) *(v0.3.0 reviewed · [中文](ch-14.md))* | How should query formulation, deterministic filtering, ranking, and evidence packaging serve the active task? | Retrieval diagnostic checklist, evidence pack examples, coverage & relevance checks |
+| 15 | [Inference Inputs, Outputs, and Data Contracts](ch-15.en.md) *(v0.3.0 reviewed · [中文](ch-15.md))* | How do we specify input semantics, hard constraints, and strict output schemas—and catch conflicts or missing data? | I/O data contracts, structured output examples, validation & exception checklist |
+| 16 | [Context Selection, Assembly, and Compression](ch-16.en.md) *(v0.3.0 reviewed · [中文](ch-16.md))* | Within a bounded budget, what belongs in context, in what order, and how should it be updated or compressed? | Context pack checklist, budget allocation patterns, compression fidelity checks |
 
 ## Part V: Agents and Layered Memory
 

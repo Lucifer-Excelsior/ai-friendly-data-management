@@ -12,5 +12,5 @@
 
 ## 本仓库内部关联材料说明
 
-- **跨章契约与模板对齐**：[第 01 章](../book/ch-01.md)（工作定义与语义失效点）、[第 02 章](../book/ch-02.md)（原则 P2 语义清晰与来源可追溯）、[第 03 章](../book/ch-03.md)（§3.3 `lineage_id` 血缘与 §3.5 基准五角色 RACI 矩阵）、[第 04 章](../book/ch-04.md)（公平基线对照与 §4.4 三账目成本核算）、[第 13 章](../book/ch-13.md) 至 [第 16 章](../book/ch-16.md)（`pol-refund-001` 跨章统一章节映射与下游消费契约），以及仓库模板 [templates/memory-entry.md](../templates/memory-entry.md)、[templates/decision-record.md](../templates/decision-record.md) 与 [templates/context-pack.md](../templates/context-pack.md)。
+- **跨章契约与模板对齐**：[第 01 章](../book/ch-01.md)（工作定义与语义失效点）、[第 02 章](../book/ch-02.md)（原则 P2 语义清晰与来源可追溯）、[第 03 章](../book/ch-03.md)（§3.3 `lineage_id` 血缘与 §3.5 基准五角色 RACI 矩阵）、[第 04 章](../book/ch-04.md)（公平基线对照与 §4.4 三账目成本核算）、[第 08 章](../book/ch-08.md)、[第 13 章](../book/ch-13.md)、[第 14 章](../book/ch-14.md) 与 [第 16 章](../book/ch-16.md)（`pol-refund-001` 及子政策 `pol-refund-shipping-001` 跨章统一章节映射；第 15 章改用云杉制造质量索赔示例 `pol-qclaim-001`），以及仓库模板 [templates/memory-entry.md](../templates/memory-entry.md)、[templates/decision-record.md](../templates/decision-record.md) 与 [templates/context-pack.md](../templates/context-pack.md)。
 - **示例与验证状态说明**：本章 6.2 节与 6.3 节的“云杉制造”合并毛利率指标及“星桥零售”退换货政策例外表、6.7 节的三类反例，均为独立构造的教学示例，不涉及任何未授权的真实企业数据；6.5 节第 4 步给出的小样本前后对照方案属于待执行验证设计，不附带虚构性能提升数字。

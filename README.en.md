@@ -4,7 +4,7 @@
 
 [中文](README.md) · [Book outline](book/README.en.md) · [Manifesto (v0.2.0 reviewed)](articles/01-manifesto.en.md) · [Chapter 1](book/ch-01.en.md) · [Experiment](experiments/memory-scope.en.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [License](LICENSE.md)
 
-> **v0.2.0 released (16 core bilingual documents Chief-Editor reviewed; all 24/24 chapters available in English & Chinese).** In `v0.2.0`, the [Manifesto](articles/01-manifesto.en.md), **Part I (Chapters 01–04)**, the **flagship agent-memory pair (Chapters 19–20)**, and [exp-memory-01](experiments/memory-scope.en.md) have passed Chief-Editor review (`status: reviewed`), accompanied by bilingual starter templates and 24 verified primary-source ledgers (119 references). The remaining 18 chapters (Ch. 05–18 and Ch. 21–24) remain openly marked `status: draft` as part-by-part editorial review continues.
+> **v0.3.0 released (32 core bilingual documents Chief-Editor reviewed: Manifesto, Parts I/II/IV, Ch. 19–20, and `exp-memory-01`; all 24/24 chapters available in English & Chinese).** In `v0.3.0`, **Part II (Chapters 05–08)** and **Part IV (Chapters 13–16)** join the previously reviewed [Manifesto](articles/01-manifesto.en.md), **Part I (Chapters 01–04)**, **flagship agent-memory pair (Chapters 19–20)**, and [exp-memory-01](experiments/memory-scope.en.md) at `status: reviewed` (14/24 chapters reviewed), backed by bilingual starter templates, 24 verified primary-source ledgers (119 references), and upgraded automated regression guards. The remaining 10 chapters (Ch. 09–12, 17–18, 21–24) remain openly marked `status: draft` pending the final review pass.
 
 ## Purpose and audience
 
@@ -30,13 +30,13 @@ See the [full proposed outline](book/README.en.md). Organizations using off-the-
 
 ## Available materials
 
-- **Bilingual Manuscript (`v0.2.0`, 16 reviewed core files + 18 open bilingual draft chapters)**:
+- **Bilingual Manuscript (`v0.3.0`, 32 reviewed core files + 10 open bilingual draft chapters)**:
   - [Book Outline (English)](book/README.en.md) · [中文目录](book/README.md)
   - [Manifesto (English, v0.2.0 reviewed)](articles/01-manifesto.en.md) · [中文宣言](articles/01-manifesto.md)
   - **Part I — Reviewed (`v0.2.0`)**: [Ch. 01](book/ch-01.en.md) · [Ch. 02](book/ch-02.en.md) · [Ch. 03](book/ch-03.en.md) · [Ch. 04](book/ch-04.en.md)
-  - **Part II — Working Draft**: [Ch. 05](book/ch-05.en.md) · [Ch. 06](book/ch-06.en.md) · [Ch. 07](book/ch-07.en.md) · [Ch. 08](book/ch-08.en.md)
+  - **Part II — Reviewed (`v0.3.0`)**: [Ch. 05](book/ch-05.en.md) · [Ch. 06](book/ch-06.en.md) · [Ch. 07](book/ch-07.en.md) · [Ch. 08](book/ch-08.en.md)
   - **Part III — Working Draft**: [Ch. 09](book/ch-09.en.md) · [Ch. 10](book/ch-10.en.md) · [Ch. 11](book/ch-11.en.md) · [Ch. 12](book/ch-12.en.md)
-  - **Part IV — Working Draft**: [Ch. 13](book/ch-13.en.md) · [Ch. 14](book/ch-14.en.md) · [Ch. 15](book/ch-15.en.md) · [Ch. 16](book/ch-16.en.md)
+  - **Part IV — Reviewed (`v0.3.0`)**: [Ch. 13](book/ch-13.en.md) · [Ch. 14](book/ch-14.en.md) · [Ch. 15](book/ch-15.en.md) · [Ch. 16](book/ch-16.en.md)
   - **Part V — Flagship Memory Pair Reviewed (`v0.2.0`)**: [Ch. 17](book/ch-17.en.md) *(draft)* · [Ch. 18](book/ch-18.en.md) *(draft)* · [Ch. 19](book/ch-19.en.md) *(reviewed)* · [Ch. 20](book/ch-20.en.md) *(reviewed)*
   - **Part VI — Working Draft**: [Ch. 21](book/ch-21.en.md) · [Ch. 22](book/ch-22.en.md) · [Ch. 23](book/ch-23.en.md) · [Ch. 24](book/ch-24.en.md)
   - [Memory-Scope Verification Experiment (English, v0.2.0 reviewed)](experiments/memory-scope.en.md) · [中文实验报告](experiments/memory-scope.md) · [Reproducible Code & Logs](experiments/memory-scope/README.en.md)
@@ -55,4 +55,4 @@ This repository uses a **custom, noncommercial Learning and Contribution License
 
 This is not an OSI-approved open-source license or a Creative Commons license. Contributors retain their rights, and third-party materials keep their own terms. See [LICENSE.md](LICENSE.md) and [docs/USAGE.md](docs/USAGE.md). Citation metadata is in [CITATION.cff](CITATION.cff).
 
-Current release: **`v0.2.0`** ([CHANGELOG.md](CHANGELOG.md) · [CITATION.cff](CITATION.cff)). Maintained by [Lucifer-Excelsior](https://github.com/Lucifer-Excelsior).
+Current release: **`v0.3.0`** ([CHANGELOG.md](CHANGELOG.md) · [CITATION.cff](CITATION.cff)). Maintained by [Lucifer-Excelsior](https://github.com/Lucifer-Excelsior).
