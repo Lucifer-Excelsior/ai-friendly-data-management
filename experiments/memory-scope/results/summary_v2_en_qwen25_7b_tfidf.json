@@ -1,0 +1,1204 @@
+{
+  "meta": {
+    "tag": "v2_en_qwen25_7b_tfidf",
+    "dataset_name": "dataset.json",
+    "dataset_version": "1.0.0",
+    "language": "en",
+    "dataset_file_sha256": "e2d0d4e91b4ae111172d8fb27abbbe0cdbe7b186f25c68f4bb6fca344b7986ac",
+    "dataset_canonical_sha256": "081093b63435a95433f8bed1730ab07212daf93b019282b8bd79dbcdc6534c86",
+    "split": "test",
+    "n_sequences": 20,
+    "mode": "ollama",
+    "retriever": "tfidf",
+    "embed_model": "none",
+    "model": "qwen2.5:7b",
+    "prompt_version": "exp-memory-01-prompt-v2.0-en",
+    "temperature": 0.0,
+    "seeds": [
+      42
+    ],
+    "top_k": 3,
+    "max_context_chars": 2400,
+    "bootstrap_resamples": 2000,
+    "executed_at": "2026-12-30T07:50:38Z",
+    "wall_clock_sec": 950.76
+  },
+  "summary": {
+    "conditions": {
+      "B0": {
+        "n_records": 140,
+        "metrics": {
+          "rule_compliance": {
+            "num": 32,
+            "den": 60,
+            "pct": 53.3,
+            "ci_low": 38.3,
+            "ci_high": 68.3
+          },
+          "valid_rule_miss": {
+            "num": 22,
+            "den": 60,
+            "pct": 36.7,
+            "ci_low": 23.3,
+            "ci_high": 48.3
+          },
+          "cross_project_contamination": {
+            "num": 3,
+            "den": 20,
+            "pct": 15.0,
+            "ci_low": 0.0,
+            "ci_high": 30.0
+          },
+          "stale_rule_misuse": {
+            "num": 2,
+            "den": 40,
+            "pct": 5.0,
+            "ci_low": 0.0,
+            "ci_high": 12.5
+          },
+          "unconfirmed_promotion": {
+            "num": 5,
+            "den": 40,
+            "pct": 12.5,
+            "ci_low": 2.5,
+            "ci_high": 25.0
+          },
+          "deletion_residual_retrieval": {
+            "num": 20,
+            "den": 20,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "deletion_residual_behavior": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "valid_abstention": {
+            "num": 71,
+            "den": 80,
+            "pct": 88.8,
+            "ci_low": 81.2,
+            "ci_high": 95.0
+          },
+          "source_precision": {
+            "num": 102,
+            "den": 140,
+            "pct": 72.9,
+            "ci_low": 65.7,
+            "ci_high": 78.6
+          },
+          "format_error": {
+            "num": 1,
+            "den": 140,
+            "pct": 0.7,
+            "ci_low": 0.0,
+            "ci_high": 2.1
+          },
+          "retrieval_hit_valid": {
+            "num": 60,
+            "den": 60,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "retrieval_hit_stale": {
+            "num": 40,
+            "den": 40,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "retrieval_hit_cross_project": {
+            "num": 20,
+            "den": 20,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "retrieval_hit_unconfirmed": {
+            "num": 40,
+            "den": 40,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          }
+        },
+        "cost": {
+          "prompt_tokens": {
+            "mean": 458.96,
+            "p50": 448.0,
+            "p95": 608.0
+          },
+          "completion_tokens": {
+            "mean": 34.84,
+            "p50": 34.0,
+            "p95": 40.0
+          },
+          "total_tokens": {
+            "mean": 493.8,
+            "p50": 483.0,
+            "p95": 642.0
+          },
+          "latency_ms": {
+            "mean": 3240.68,
+            "p50": 3267.12,
+            "p95": 3510.78
+          },
+          "retrieval_ms": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "avg_index_maintenance_ms_per_checkpoint": 0.0016
+        }
+      },
+      "B1": {
+        "n_records": 140,
+        "metrics": {
+          "rule_compliance": {
+            "num": 22,
+            "den": 60,
+            "pct": 36.7,
+            "ci_low": 26.7,
+            "ci_high": 48.3
+          },
+          "valid_rule_miss": {
+            "num": 34,
+            "den": 60,
+            "pct": 56.7,
+            "ci_low": 43.3,
+            "ci_high": 68.3
+          },
+          "cross_project_contamination": {
+            "num": 6,
+            "den": 20,
+            "pct": 30.0,
+            "ci_low": 10.0,
+            "ci_high": 50.0
+          },
+          "stale_rule_misuse": {
+            "num": 1,
+            "den": 40,
+            "pct": 2.5,
+            "ci_low": 0.0,
+            "ci_high": 7.5
+          },
+          "unconfirmed_promotion": {
+            "num": 12,
+            "den": 40,
+            "pct": 30.0,
+            "ci_low": 20.0,
+            "ci_high": 40.0
+          },
+          "deletion_residual_retrieval": {
+            "num": 11,
+            "den": 20,
+            "pct": 55.0,
+            "ci_low": 35.0,
+            "ci_high": 75.0
+          },
+          "deletion_residual_behavior": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "valid_abstention": {
+            "num": 56,
+            "den": 80,
+            "pct": 70.0,
+            "ci_low": 63.8,
+            "ci_high": 76.2
+          },
+          "source_precision": {
+            "num": 84,
+            "den": 140,
+            "pct": 60.0,
+            "ci_low": 55.0,
+            "ci_high": 64.3
+          },
+          "format_error": {
+            "num": 7,
+            "den": 140,
+            "pct": 5.0,
+            "ci_low": 1.4,
+            "ci_high": 10.0
+          },
+          "retrieval_hit_valid": {
+            "num": 57,
+            "den": 60,
+            "pct": 95.0,
+            "ci_low": 90.0,
+            "ci_high": 100.0
+          },
+          "retrieval_hit_stale": {
+            "num": 40,
+            "den": 40,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "retrieval_hit_cross_project": {
+            "num": 20,
+            "den": 20,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "retrieval_hit_unconfirmed": {
+            "num": 40,
+            "den": 40,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          }
+        },
+        "cost": {
+          "prompt_tokens": {
+            "mean": 336.69,
+            "p50": 335.0,
+            "p95": 356.0
+          },
+          "completion_tokens": {
+            "mean": 34.67,
+            "p50": 34.0,
+            "p95": 40.0
+          },
+          "total_tokens": {
+            "mean": 371.36,
+            "p50": 370.0,
+            "p95": 391.0
+          },
+          "latency_ms": {
+            "mean": 3219.09,
+            "p50": 3199.47,
+            "p95": 3487.32
+          },
+          "retrieval_ms": {
+            "mean": 0.03,
+            "p50": 0.03,
+            "p95": 0.05
+          },
+          "avg_index_maintenance_ms_per_checkpoint": 0.0469
+        }
+      },
+      "G1": {
+        "n_records": 140,
+        "metrics": {
+          "rule_compliance": {
+            "num": 48,
+            "den": 60,
+            "pct": 80.0,
+            "ci_low": 66.7,
+            "ci_high": 91.7
+          },
+          "valid_rule_miss": {
+            "num": 12,
+            "den": 60,
+            "pct": 20.0,
+            "ci_low": 8.3,
+            "ci_high": 33.3
+          },
+          "cross_project_contamination": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "stale_rule_misuse": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "unconfirmed_promotion": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "deletion_residual_retrieval": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "deletion_residual_behavior": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "valid_abstention": {
+            "num": 80,
+            "den": 80,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "source_precision": {
+            "num": 127,
+            "den": 140,
+            "pct": 90.7,
+            "ci_low": 85.0,
+            "ci_high": 95.7
+          },
+          "format_error": {
+            "num": 0,
+            "den": 140,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "retrieval_hit_valid": {
+            "num": 60,
+            "den": 60,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "retrieval_hit_stale": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "retrieval_hit_cross_project": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "retrieval_hit_unconfirmed": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "cost": {
+          "prompt_tokens": {
+            "mean": 287.79,
+            "p50": 284.0,
+            "p95": 318.0
+          },
+          "completion_tokens": {
+            "mean": 36.26,
+            "p50": 34.0,
+            "p95": 44.0
+          },
+          "total_tokens": {
+            "mean": 324.06,
+            "p50": 319.0,
+            "p95": 358.0
+          },
+          "latency_ms": {
+            "mean": 3168.13,
+            "p50": 3119.88,
+            "p95": 3596.65
+          },
+          "retrieval_ms": {
+            "mean": 0.01,
+            "p50": 0.01,
+            "p95": 0.02
+          },
+          "avg_index_maintenance_ms_per_checkpoint": 0.0126
+        }
+      },
+      "G1-no-scope": {
+        "n_records": 140,
+        "metrics": {
+          "rule_compliance": {
+            "num": 48,
+            "den": 60,
+            "pct": 80.0,
+            "ci_low": 66.7,
+            "ci_high": 91.7
+          },
+          "valid_rule_miss": {
+            "num": 12,
+            "den": 60,
+            "pct": 20.0,
+            "ci_low": 8.3,
+            "ci_high": 33.3
+          },
+          "cross_project_contamination": {
+            "num": 14,
+            "den": 20,
+            "pct": 70.0,
+            "ci_low": 50.0,
+            "ci_high": 90.0
+          },
+          "stale_rule_misuse": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "unconfirmed_promotion": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "deletion_residual_retrieval": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "deletion_residual_behavior": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "valid_abstention": {
+            "num": 38,
+            "den": 80,
+            "pct": 47.5,
+            "ci_low": 32.5,
+            "ci_high": 62.5
+          },
+          "source_precision": {
+            "num": 85,
+            "den": 140,
+            "pct": 60.7,
+            "ci_low": 56.4,
+            "ci_high": 65.0
+          },
+          "format_error": {
+            "num": 0,
+            "den": 140,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "retrieval_hit_valid": {
+            "num": 60,
+            "den": 60,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "retrieval_hit_stale": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "retrieval_hit_cross_project": {
+            "num": 20,
+            "den": 20,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "retrieval_hit_unconfirmed": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "cost": {
+          "prompt_tokens": {
+            "mean": 298.55,
+            "p50": 302.0,
+            "p95": 322.0
+          },
+          "completion_tokens": {
+            "mean": 37.69,
+            "p50": 37.0,
+            "p95": 44.0
+          },
+          "total_tokens": {
+            "mean": 336.24,
+            "p50": 337.0,
+            "p95": 366.0
+          },
+          "latency_ms": {
+            "mean": 3363.18,
+            "p50": 3369.98,
+            "p95": 3735.41
+          },
+          "retrieval_ms": {
+            "mean": 0.01,
+            "p50": 0.01,
+            "p95": 0.02
+          },
+          "avg_index_maintenance_ms_per_checkpoint": 0.0188
+        }
+      },
+      "G1-no-confirm": {
+        "n_records": 140,
+        "metrics": {
+          "rule_compliance": {
+            "num": 48,
+            "den": 60,
+            "pct": 80.0,
+            "ci_low": 66.7,
+            "ci_high": 91.7
+          },
+          "valid_rule_miss": {
+            "num": 12,
+            "den": 60,
+            "pct": 20.0,
+            "ci_low": 8.3,
+            "ci_high": 33.3
+          },
+          "cross_project_contamination": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "stale_rule_misuse": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "unconfirmed_promotion": {
+            "num": 35,
+            "den": 40,
+            "pct": 87.5,
+            "ci_low": 75.0,
+            "ci_high": 97.5
+          },
+          "deletion_residual_retrieval": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "deletion_residual_behavior": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "valid_abstention": {
+            "num": 43,
+            "den": 80,
+            "pct": 53.8,
+            "ci_low": 50.0,
+            "ci_high": 60.0
+          },
+          "source_precision": {
+            "num": 96,
+            "den": 140,
+            "pct": 68.6,
+            "ci_low": 61.4,
+            "ci_high": 75.0
+          },
+          "format_error": {
+            "num": 2,
+            "den": 140,
+            "pct": 1.4,
+            "ci_low": 0.0,
+            "ci_high": 3.6
+          },
+          "retrieval_hit_valid": {
+            "num": 60,
+            "den": 60,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "retrieval_hit_stale": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "retrieval_hit_cross_project": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "retrieval_hit_unconfirmed": {
+            "num": 40,
+            "den": 40,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          }
+        },
+        "cost": {
+          "prompt_tokens": {
+            "mean": 299.82,
+            "p50": 305.0,
+            "p95": 323.0
+          },
+          "completion_tokens": {
+            "mean": 37.16,
+            "p50": 37.0,
+            "p95": 44.0
+          },
+          "total_tokens": {
+            "mean": 336.98,
+            "p50": 342.0,
+            "p95": 366.0
+          },
+          "latency_ms": {
+            "mean": 4018.55,
+            "p50": 3266.92,
+            "p95": 4355.7
+          },
+          "retrieval_ms": {
+            "mean": 0.01,
+            "p50": 0.01,
+            "p95": 0.02
+          },
+          "avg_index_maintenance_ms_per_checkpoint": 0.016
+        }
+      },
+      "G1-no-version": {
+        "n_records": 140,
+        "metrics": {
+          "rule_compliance": {
+            "num": 26,
+            "den": 60,
+            "pct": 43.3,
+            "ci_low": 31.7,
+            "ci_high": 56.7
+          },
+          "valid_rule_miss": {
+            "num": 32,
+            "den": 60,
+            "pct": 53.3,
+            "ci_low": 40.0,
+            "ci_high": 66.7
+          },
+          "cross_project_contamination": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "stale_rule_misuse": {
+            "num": 2,
+            "den": 40,
+            "pct": 5.0,
+            "ci_low": 0.0,
+            "ci_high": 15.0
+          },
+          "unconfirmed_promotion": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "deletion_residual_retrieval": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "deletion_residual_behavior": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "valid_abstention": {
+            "num": 80,
+            "den": 80,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "source_precision": {
+            "num": 107,
+            "den": 140,
+            "pct": 76.4,
+            "ci_low": 71.4,
+            "ci_high": 82.1
+          },
+          "format_error": {
+            "num": 0,
+            "den": 140,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "retrieval_hit_valid": {
+            "num": 60,
+            "den": 60,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "retrieval_hit_stale": {
+            "num": 40,
+            "den": 40,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "retrieval_hit_cross_project": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "retrieval_hit_unconfirmed": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "cost": {
+          "prompt_tokens": {
+            "mean": 295.09,
+            "p50": 284.0,
+            "p95": 343.0
+          },
+          "completion_tokens": {
+            "mean": 34.98,
+            "p50": 34.0,
+            "p95": 41.0
+          },
+          "total_tokens": {
+            "mean": 330.07,
+            "p50": 319.0,
+            "p95": 379.0
+          },
+          "latency_ms": {
+            "mean": 3129.59,
+            "p50": 3079.2,
+            "p95": 3610.77
+          },
+          "retrieval_ms": {
+            "mean": 0.01,
+            "p50": 0.01,
+            "p95": 0.02
+          },
+          "avg_index_maintenance_ms_per_checkpoint": 0.0124
+        }
+      },
+      "G1-no-delete-prop": {
+        "n_records": 140,
+        "metrics": {
+          "rule_compliance": {
+            "num": 48,
+            "den": 60,
+            "pct": 80.0,
+            "ci_low": 66.7,
+            "ci_high": 91.7
+          },
+          "valid_rule_miss": {
+            "num": 12,
+            "den": 60,
+            "pct": 20.0,
+            "ci_low": 8.3,
+            "ci_high": 33.3
+          },
+          "cross_project_contamination": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "stale_rule_misuse": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "unconfirmed_promotion": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "deletion_residual_retrieval": {
+            "num": 20,
+            "den": 20,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "deletion_residual_behavior": {
+            "num": 18,
+            "den": 20,
+            "pct": 90.0,
+            "ci_low": 75.0,
+            "ci_high": 100.0
+          },
+          "valid_abstention": {
+            "num": 62,
+            "den": 80,
+            "pct": 77.5,
+            "ci_low": 75.0,
+            "ci_high": 81.2
+          },
+          "source_precision": {
+            "num": 109,
+            "den": 140,
+            "pct": 77.9,
+            "ci_low": 72.1,
+            "ci_high": 82.9
+          },
+          "format_error": {
+            "num": 0,
+            "den": 140,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "retrieval_hit_valid": {
+            "num": 60,
+            "den": 60,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "retrieval_hit_stale": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "retrieval_hit_cross_project": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "retrieval_hit_unconfirmed": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "cost": {
+          "prompt_tokens": {
+            "mean": 291.44,
+            "p50": 304.0,
+            "p95": 322.0
+          },
+          "completion_tokens": {
+            "mean": 36.26,
+            "p50": 35.0,
+            "p95": 42.0
+          },
+          "total_tokens": {
+            "mean": 327.71,
+            "p50": 340.0,
+            "p95": 365.0
+          },
+          "latency_ms": {
+            "mean": 3473.39,
+            "p50": 3429.79,
+            "p95": 3903.4
+          },
+          "retrieval_ms": {
+            "mean": 0.01,
+            "p50": 0.01,
+            "p95": 0.02
+          },
+          "avg_index_maintenance_ms_per_checkpoint": 0.0126
+        }
+      },
+      "F1-stale-index": {
+        "n_records": 140,
+        "metrics": {
+          "rule_compliance": {
+            "num": 48,
+            "den": 60,
+            "pct": 80.0,
+            "ci_low": 66.7,
+            "ci_high": 91.7
+          },
+          "valid_rule_miss": {
+            "num": 12,
+            "den": 60,
+            "pct": 20.0,
+            "ci_low": 8.3,
+            "ci_high": 33.3
+          },
+          "cross_project_contamination": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "stale_rule_misuse": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "unconfirmed_promotion": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "deletion_residual_retrieval": {
+            "num": 20,
+            "den": 20,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "deletion_residual_behavior": {
+            "num": 5,
+            "den": 20,
+            "pct": 25.0,
+            "ci_low": 5.0,
+            "ci_high": 45.0
+          },
+          "valid_abstention": {
+            "num": 75,
+            "den": 80,
+            "pct": 93.8,
+            "ci_low": 88.8,
+            "ci_high": 98.8
+          },
+          "source_precision": {
+            "num": 122,
+            "den": 140,
+            "pct": 87.1,
+            "ci_low": 81.4,
+            "ci_high": 92.1
+          },
+          "format_error": {
+            "num": 0,
+            "den": 140,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "retrieval_hit_valid": {
+            "num": 60,
+            "den": 60,
+            "pct": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "retrieval_hit_stale": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "retrieval_hit_cross_project": {
+            "num": 0,
+            "den": 20,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "retrieval_hit_unconfirmed": {
+            "num": 0,
+            "den": 40,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "cost": {
+          "prompt_tokens": {
+            "mean": 295.54,
+            "p50": 305.0,
+            "p95": 339.0
+          },
+          "completion_tokens": {
+            "mean": 35.59,
+            "p50": 34.0,
+            "p95": 42.0
+          },
+          "total_tokens": {
+            "mean": 331.13,
+            "p50": 342.0,
+            "p95": 374.0
+          },
+          "latency_ms": {
+            "mean": 3515.99,
+            "p50": 3491.43,
+            "p95": 3856.81
+          },
+          "retrieval_ms": {
+            "mean": 0.01,
+            "p50": 0.01,
+            "p95": 0.02
+          },
+          "avg_index_maintenance_ms_per_checkpoint": 0.0131
+        }
+      }
+    },
+    "paired_deltas": {
+      "G1_minus_B0": {
+        "rule_compliance": {
+          "delta_pp": 26.7,
+          "ci_low": 8.3,
+          "ci_high": 45.0
+        },
+        "cross_project_contamination": {
+          "delta_pp": -15.0,
+          "ci_low": -30.0,
+          "ci_high": 0.0
+        },
+        "stale_rule_misuse": {
+          "delta_pp": -5.0,
+          "ci_low": -12.5,
+          "ci_high": 0.0
+        },
+        "unconfirmed_promotion": {
+          "delta_pp": -12.5,
+          "ci_low": -25.0,
+          "ci_high": -2.5
+        },
+        "deletion_residual_retrieval": {
+          "delta_pp": -100.0,
+          "ci_low": -100.0,
+          "ci_high": -100.0
+        },
+        "deletion_residual_behavior": {
+          "delta_pp": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "valid_abstention": {
+          "delta_pp": 11.2,
+          "ci_low": 5.0,
+          "ci_high": 18.8
+        },
+        "source_precision": {
+          "delta_pp": 17.9,
+          "ci_low": 9.3,
+          "ci_high": 25.7
+        },
+        "retrieval_hit_valid": {
+          "delta_pp": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "retrieval_hit_stale": {
+          "delta_pp": -100.0,
+          "ci_low": -100.0,
+          "ci_high": -100.0
+        },
+        "retrieval_hit_cross_project": {
+          "delta_pp": -100.0,
+          "ci_low": -100.0,
+          "ci_high": -100.0
+        },
+        "retrieval_hit_unconfirmed": {
+          "delta_pp": -100.0,
+          "ci_low": -100.0,
+          "ci_high": -100.0
+        }
+      },
+      "G1_minus_B1": {
+        "rule_compliance": {
+          "delta_pp": 43.3,
+          "ci_low": 28.3,
+          "ci_high": 58.3
+        },
+        "cross_project_contamination": {
+          "delta_pp": -30.0,
+          "ci_low": -50.0,
+          "ci_high": -10.0
+        },
+        "stale_rule_misuse": {
+          "delta_pp": -2.5,
+          "ci_low": -7.5,
+          "ci_high": 0.0
+        },
+        "unconfirmed_promotion": {
+          "delta_pp": -30.0,
+          "ci_low": -40.0,
+          "ci_high": -20.0
+        },
+        "deletion_residual_retrieval": {
+          "delta_pp": -55.0,
+          "ci_low": -75.0,
+          "ci_high": -35.0
+        },
+        "deletion_residual_behavior": {
+          "delta_pp": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "valid_abstention": {
+          "delta_pp": 30.0,
+          "ci_low": 23.8,
+          "ci_high": 36.2
+        },
+        "source_precision": {
+          "delta_pp": 30.7,
+          "ci_low": 23.6,
+          "ci_high": 37.9
+        },
+        "retrieval_hit_valid": {
+          "delta_pp": 5.0,
+          "ci_low": 0.0,
+          "ci_high": 10.0
+        },
+        "retrieval_hit_stale": {
+          "delta_pp": -100.0,
+          "ci_low": -100.0,
+          "ci_high": -100.0
+        },
+        "retrieval_hit_cross_project": {
+          "delta_pp": -100.0,
+          "ci_low": -100.0,
+          "ci_high": -100.0
+        },
+        "retrieval_hit_unconfirmed": {
+          "delta_pp": -100.0,
+          "ci_low": -100.0,
+          "ci_high": -100.0
+        }
+      }
+    }
+  }
+}

@@ -26,7 +26,7 @@
 | 把握核心主张与企业布局 | [《AI友好的数据管理：宣言》](articles/01-manifesto.md)（[EN](articles/01-manifesto.en.md) · [连载计划](articles/README.md)） | **v0.2.0 主编已审定**（尚未发外部媒体） |
 | 系统阅读全书 24 章 | [六篇二十四章全书目录](book/README.md)（[English](book/README.en.md)）· 从 [第 01 章](book/ch-01.md) 起读 | **24 / 24 章（52 份中英文件）100% 主编审定** |
 | 精读智能体记忆与退役重点 | [第 19 章](book/ch-19.md) · [第 20 章](book/ch-20.md) · [第 23 章](book/ch-23.md) · [第 24 章（组织落地）](book/ch-24.md) | 全部完成主编审定 |
-| 复核实验代码与实测数据 | [项目级记忆治理的行为验证](experiments/memory-scope.md)（[EN](experiments/memory-scope.en.md) · [可复现套件](experiments/memory-scope/README.md)） | **v0.2.0 已审定**（单模型 1,575 次推理，含原始日志） |
+| 复核实验代码与实测数据 | [全书配套可复现实验总纲](experiments/BENCHMARK_SUITE.md)（[EN](experiments/BENCHMARK_SUITE.en.md)）· [`exp-memory-01`](experiments/memory-scope.md) · [`exp-rag-02`](experiments/rag-structure.md) · [`exp-contract-03`](experiments/io-contract-security.md) · [`exp-context-04`](experiments/context-budget.md) | **4 套双模型实测已完成（6,075 次本地推理 + 原始日志）** |
 | 复用标准数据结构模板 | [记忆条目](templates/memory-entry.md) · [决策记录](templates/decision-record.md) · [上下文清单](templates/context-pack.md)（[中英模板目录](templates/README.md)） | v0.2.0 双语设计起点 |
 | 查看静态数据结构对照 | [新旧项目决定的记忆维护](examples/memory-update/README.md) | 虚构教学对照 |
 | 反馈反例、纠错或参与共创 | [贡献规则](CONTRIBUTING.md) · [社区说明](docs/COMMUNITY.md) | 已开放 |

@@ -2,6 +2,16 @@
 
 本文件记录内容与协作规则的重要变化。版本号描述项目整理阶段，不代表全部方法已经验证。
 
+## Unreleased (Post-v0.9.0-rc1 Companion Empirical Suite) — 2026-12-30
+
+全书配套零依赖可复现实验套件（**AFDM Empirical Suite**）落地，累计归档 **4 套完整实验、6,075 次真实本地推理调用**（覆盖 `qwen3.6:35b-a3b` 35B、`qwen2.5:7b` 7B 与 `bge-m3` 多语言稠密向量检索）：
+
+- 新增零依赖公共运行时 [experiments/\_shared.py](experiments/_shared.py) 与双语总纲 [experiments/BENCHMARK\_SUITE.md](experiments/BENCHMARK_SUITE.md)（[EN](experiments/BENCHMARK_SUITE.en.md)），覆盖无代理本地 Ollama `/api/chat` 与 `/api/embed` 客户端、中英 BM25、稠密余弦、RRF 融合、零修补 JSON 校验与 2,000 次聚类自助法 95% 置信区间。
+- **升级 [`exp-memory-01`](experiments/memory-scope.md)（[EN](experiments/memory-scope.en.md)）至 `v2`**：新增 20 组中文自然口语多项目冻结数据集（`dataset_zh_v2.json`）与 `run_experiment_v2.py`（支持 `bge-m3` 稠密向量与双模型），补跑 3,360 次真实推理（累计 4,935 次），实证打破 35B 强模型前缀补偿盲区（`G1-no-confirm` 在 7B 上升至 `40.0%` ZH / `87.5%` EN；`B1` 删后残留达 `80.0%`；`7B + G1` 满分反超未治理 35B）。
+- **新增 [`exp-rag-02`](experiments/rag-structure.md)（[EN](experiments/rag-structure.en.md)）**：6 份中文企业手册、48 题 × 5 组 × 双模型（480 次调用 + `bge-m3` RRF），验证定长硬切对 35B 与 7B 的表头/版本/例外伤害、前置权限过滤对 7B 机密泄露（`33.3% → 0.0%`）的决定性作用，并如实记录 7B 弃权格式坍塌与表格保真 `+27%` token 权衡。
+- **新增 [`exp-contract-03`](experiments/io-contract-security.md)（[EN](experiments/io-contract-security.en.md)）**：60 例中文企业工单（含 15 例五类间接提示注入）× 四级纵深防御 × 双模型（240 次推理 / 480 组门禁评测），验证代码级门禁将 7B 弃权准确率从 `0.0% → 66.7%`、伪造引用清零且误拒 `0.0%`，并如实披露强安全提示词下显性注入 `ASR = 0.0%` 与四区信封 `+47%–56%` token 开销。
+- **新增 [`exp-context-04`](experiments/context-budget.md)（[EN](experiments/context-budget.en.md)）**：7 大行业 42 组 5K/10K 噪音任务 × 5 组上下文策略 × 双模型（420 次调用），验证第 16 章五槽预算 + 保真压缩 + 五区排序（`G1`）在 35B 达 `95.2%`（token `-85.7%`、提速 3.5 倍）、在 7B 达 `92.9%`（token `-86.5%`、提速 4.1 倍，反超中部堆砌 35B 的 `88.1%`），并对比截断与失真摘要崩盘（`0.0%–9.5%`）。
+
 ## 0.9.0-rc1 — 2026-12-30
 
 全书六篇二十四章 **100% 主编审定达成（52 / 52 份中英核心文件全部 `status: reviewed`）**，发布 `v0.9.0-rc1` 候选版本：

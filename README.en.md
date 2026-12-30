@@ -39,7 +39,9 @@ See the [full proposed outline](book/README.en.md). Organizations using off-the-
   - **Part IV — Reviewed (`v0.3.0`)**: [Ch. 13](book/ch-13.en.md) · [Ch. 14](book/ch-14.en.md) · [Ch. 15](book/ch-15.en.md) · [Ch. 16](book/ch-16.en.md)
   - **Part V — Reviewed (`v0.2.0` / `v0.9.0-rc1`)**: [Ch. 17](book/ch-17.en.md) · [Ch. 18](book/ch-18.en.md) · [Ch. 19](book/ch-19.en.md) · [Ch. 20](book/ch-20.en.md)
   - **Part VI — Reviewed (`v0.9.0-rc1`)**: [Ch. 21](book/ch-21.en.md) · [Ch. 22](book/ch-22.en.md) · [Ch. 23](book/ch-23.en.md) · [Ch. 24](book/ch-24.en.md)
-  - [Memory-Scope Verification Experiment (English, v0.2.0 reviewed)](experiments/memory-scope.en.md) · [中文实验报告](experiments/memory-scope.md) · [Reproducible Code & Logs](experiments/memory-scope/README.en.md)
+  - **Companion Empirical Benchmark Suite (4 Zero-Dependency Suites, 6,075 Real Local Calls across `qwen3.6:35b-a3b`, `qwen2.5:7b` & `bge-m3`)**:
+    - [Suite Overview (English)](experiments/BENCHMARK_SUITE.en.md) · [中文总纲](experiments/BENCHMARK_SUITE.md)
+    - [`exp-memory-01` (v1 + v2 Cross-Model/ZH/Dense)](experiments/memory-scope.en.md) · [`exp-rag-02` (Structure & Hybrid RAG)](experiments/rag-structure.en.md) · [`exp-contract-03` (I/O Contracts & Security)](experiments/io-contract-security.en.md) · [`exp-context-04` (5-Slot Context & Compression)](experiments/context-budget.en.md)
 - [Verified chapter source ledgers](references/README.md) (`ch-01`–`ch-24`, 119 verified primary references).
 - Bilingual starter templates ([Index](templates/README.md)): [Memory Entry](templates/memory-entry.en.md) ([中文](templates/memory-entry.md)), [Decision Record](templates/decision-record.en.md) ([中文](templates/decision-record.md)), [Context Pack](templates/context-pack.en.md) ([中文](templates/context-pack.md)).
 - [Illustrative memory update example](examples/memory-update/README.md).

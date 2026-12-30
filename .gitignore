@@ -4,6 +4,7 @@ __pycache__/
 *.pyc
 *.tmp
 *.bak
+*embed_cache.json
 .env
 .env.*
 !.env.example

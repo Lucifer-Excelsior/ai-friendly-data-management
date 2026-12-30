@@ -21,8 +21,6 @@ CORE_ZH_STATIC = [
 FRONTMATTER_STATIC = [
     "articles/01-manifesto.md",
     "articles/01-manifesto.en.md",
-    "experiments/memory-scope.md",
-    "experiments/memory-scope.en.md",
 ]
 
 BANNED_ZH_TONE = [
@@ -127,7 +125,7 @@ def main() -> int:
                 if token in text:
                     errors.append(f"Disallowed token {token!r} in {rel}")
 
-    # Dynamically discover all chapter files (ch-01..ch-24, zh & en)
+    # Dynamically discover all chapter files (ch-01..ch-24, zh & en) and top-level experiment reports
     zh_chapters = sorted(
         p.relative_to(root).as_posix()
         for p in (root / "book").glob("ch-[0-9][0-9].md")
@@ -136,8 +134,14 @@ def main() -> int:
         p.relative_to(root).as_posix()
         for p in (root / "book").glob("ch-[0-9][0-9].en.md")
     )
-    frontmatter_docs = FRONTMATTER_STATIC + zh_chapters + en_chapters
-    core_zh_docs = CORE_ZH_STATIC + zh_chapters
+    exp_docs = sorted(
+        p.relative_to(root).as_posix()
+        for p in (root / "experiments").glob("*.md")
+        if p.name != "README.md"
+    )
+    exp_zh_docs = [rel for rel in exp_docs if not rel.endswith(".en.md")]
+    frontmatter_docs = FRONTMATTER_STATIC + zh_chapters + en_chapters + exp_docs
+    core_zh_docs = CORE_ZH_STATIC + zh_chapters + [r for r in exp_zh_docs if r not in CORE_ZH_STATIC]
 
     # Front matter title == H1 check
     for rel in frontmatter_docs:
