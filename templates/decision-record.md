@@ -10,9 +10,12 @@ source_refs: []
 supersedes: []
 superseded_by: []
 review_after: null
+# 可选扩展：lineage_id（关联记忆与派生物血缘）、access_scope（由系统执行的访问边界）
 ---
 
 # 决策记录模板
+
+**中文** · [English](decision-record.en.md)
 
 > 设计示例；占位内容与 proposed 状态表示尚未形成有效决定。
 

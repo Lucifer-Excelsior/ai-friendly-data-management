@@ -2,9 +2,16 @@
 
 本文件记录内容与协作规则的重要变化。版本号描述项目整理阶段，不代表全部方法已经验证。
 
-## Unreleased (v0.2.0-draft) — 2026-12-28 / 2026-12-29
+## 0.2.0 — 2026-12-30
 
-首轮研究书稿、实验实测与文风重塑（待审定）：
+首批核心书稿主编审定发版（16 份中英文件升为 `reviewed`），全书 24 章双语初稿齐备：
+
+- **主编审定与 Track A 治理对齐（16 份中英文件正式升为 `status: reviewed` / `version: 0.2.0`）**：
+  - 范围：[《AI友好的数据管理：宣言》](articles/01-manifesto.md)（[EN](articles/01-manifesto.en.md)）、第一篇全四章（[第 01 章](book/ch-01.md)、[第 02 章](book/ch-02.md)、[第 03 章](book/ch-03.md)、[第 04 章](book/ch-04.md) 及其英文版）、记忆示范双章（[第 19 章](book/ch-19.md)、[第 20 章](book/ch-20.md) 及其英文版）与 [exp-memory-01 实验报告](experiments/memory-scope.md)（[EN](experiments/memory-scope.en.md)）。
+  - 治理红线与词表收敛：将第 04、19、20 章 RACI 全部统一回第 03 章 §3.5 五角色单一 `A` 标准，严禁平台与 AI 工程自审删除残留；统一记忆逻辑枚举 `kind`（`decision | fact | observation | hypothesis` + 可选扩展）并修正 `templates/context-pack.md` 任务范围与访问边界混写；修正金融术语“净现值（NPV）”、Data Mesh 官方链接、英文 `three-ledger` 术语及 `ch-20.en.md` 实验套件链接，并完成 `ch-02/04/19/20` 与 `exp-memory-01` 高密度长句拆分。
+  - 新增三份核心模板的完整英文版：[memory-entry.en.md](templates/memory-entry.en.md)、[decision-record.en.md](templates/decision-record.en.md)、[context-pack.en.md](templates/context-pack.en.md)，同步更新 [templates/README.md](templates/README.md)、[CITATION.cff](CITATION.cff)、[docs/ROADMAP.md](docs/ROADMAP.md)、[CONTRIBUTORS.md](CONTRIBUTORS.md) 及中英文首页/目录入口。
+
+以下为 `v0.2.0` 周期内完成的书稿撰写、实证实验与全书骨架工作（2026-12-28 至 2026-12-30）：
 
 - 新增并校准 [《AI友好的数据管理：宣言》初稿](articles/01-manifesto.md) 与 [第 01 章《从任务出发：AI友好的数据管理是什么》初稿](book/ch-01.md)：确立专业、克制、偏实战指导的企业专著文风，兼顾一线员工执行路径（失败归因、任务需求表、最小数据结构与核查清单）与 CDO 顶层治理布局（AI 派生物纳管、分级投入、平台化权限与综合成本核算），并保留 6 列来源核查表与实测边界说明。
 - 新增 [experiments/](experiments/README.md) 目录及 [项目级记忆治理的行为验证](experiments/memory-scope.md)（受 [Discussion #3](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions/3#discussioncomment-20834490) 启发），并配套零依赖可复现实验套件 [experiments/memory-scope/](experiments/memory-scope/README.md)（冻结 10 开发 + 20 测试多项目序列数据集、8 组对照/消融/故障注入实现、在本地 `qwen3.6:35b-a3b` 上完成 1,575 次推理的首轮探索性实测与原始日志归档）。
@@ -35,7 +42,7 @@
   - [第 21 章（从运行记录到改进反馈）](book/ch-21.md)（[EN](book/ch-21.en.md)）、[第 22 章（持续改进与变更验证）](book/ch-22.md)（[EN](book/ch-22.en.md)）、[第 23 章（数据更新、归档与退役）](book/ch-23.md)（[EN](book/ch-23.en.md)）、[第 24 章（从个人实践到组织落地）](book/ch-24.md)（[EN](book/ch-24.en.md)）；
   - 配套新增 4 份 9 列来源核查账本（[references/README.md](references/README.md)），并完成全书 24 章（48 份中英文正文 + 24 份来源账本、共 119 项核查引用）跨章直链收口与总目录、首页同步。
 
-当前尚未完成：主编逐章终审定稿、跨多模型与稠密检索器的实验复验、正式媒体连载发布与版本 `v0.2.0` 正式打标。
+当前尚未完成：其余 18 章（第二、三、四、六篇及第 17—18 章）的逐篇主编终审与 Track B 跨章一致性修复、跨多模型与稠密检索器的实验复验、外部媒体账号正式连载发布，以及临时许可 `LICENSE.md` 的专业法律审阅。
 
 ## 0.1.0 — 2026-10-24
 

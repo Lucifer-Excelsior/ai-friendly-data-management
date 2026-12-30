@@ -65,7 +65,7 @@ Keep all substantive engineering and management depth intact—clarity never mea
 - **Distinguish data from authority**: retrieved text and memory entries are data, never automatic system instructions or access grants.
 - **No universal format/layer/token mandates**: per `AGENTS.md`, never prescribe a fixed format, fixed memory layer count, or fixed token budget for all systems.
 - **Source tables**: keep the 6-column table (`docs/WRITING_GUIDE.md` §5) at chapter end and sync the 9-column ledger in `references/ch-XX-sources.md`.
-- **Metadata alignment**: YAML front matter `title` must match H1 verbatim; keep `status: draft` and `v0.2.0-draft` honest.
+- **Metadata alignment**: YAML front matter `title` must match H1 verbatim; preserve `status: reviewed` and `version: "0.2.0"` on Chief-Editor-approved chapters, and keep unreviewed chapters honestly marked `status: draft` (`v0.2.0-draft`) until explicitly approved.
 
 ## 4. Bilingual Parity (`*.md` ↔ `*.en.md`)
 

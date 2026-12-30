@@ -11,6 +11,6 @@
 
 | 实验标识 | 主题 | 关联章节 | 当前状态 |
 | --- | --- | --- | --- |
-| `exp-memory-01` | [项目级记忆治理的行为验证](memory-scope.md)（[English](memory-scope.en.md) · [可复现套件](memory-scope/README.md) · [主实测报告](memory-scope/results/report_test_test_all8_t0.md)） | 第 01、04、19、20、23 章 | 首轮探索性实测已完成（`v0.2.0-draft`，单一本地模型 `qwen3.6:35b-a3b`，1,575 次推理） |
+| `exp-memory-01` | [项目级记忆治理的行为验证](memory-scope.md)（[English](memory-scope.en.md) · [可复现套件](memory-scope/README.md) · [主实测报告](memory-scope/results/report_test_test_all8_t0.md)） | 第 01、04、18、19、20、23 章 | `v0.2.0` 已审定（首轮单一本地模型 `qwen3.6:35b-a3b`，1,575 次推理，待跨模型复验） |
 
 新增实验或提交复现结果请遵循 [写作指南（第 6 节）](../docs/WRITING_GUIDE.md) 与 [贡献规则](../CONTRIBUTING.md)。

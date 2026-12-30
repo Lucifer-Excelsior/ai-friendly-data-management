@@ -1,26 +1,35 @@
 ---
 id: "mem-example-001"
 title: "示例记忆条目：请替换为具体主题"
-kind: "decision"
-status: "proposed"
+kind: "decision"          # 推荐核心枚举：decision | fact | observation | hypothesis（可选扩展：preference | external_note）
+status: "proposed"        # 业务状态：proposed | active | superseded | retired（可按系统扩展）
 scope: "请填写适用项目、任务或用户范围"
 subject: "请填写信息涉及的对象"
 source_ref: "请填写可核查的来源位置"
 source_kind: "user_statement"
-evidence_state: "unverified"
+evidence_state: "unverified"  # 核验状态：verified | observed_only | unverified
 valid_from: null
 valid_until: null
 review_after: null
 updated_at: null
 supersedes: []
 superseded_by: []
-access_scope: "请填写由系统实际执行的访问范围"
+access_scope: "请填写由系统实际执行的访问边界"
 owner: "请填写维护角色"
+# --- 以下为第 20 章推荐的可选运行时生命周期扩展字段（按需启用，不强制统一格式） ---
+# lineage_id: "lin-example-001"
+# recorded_at: null
+# value: "请填写结构化键值或规则值"
+# authority_level: "data_only"
+# index_version: null
+# tombstone_reason: null
 ---
 
 # 示例记忆条目
 
-> 这是可改填的教学模板。当前占位信息不是可以用于决策的事实。字段是设计建议，不是统一的记忆标准。
+**中文** · [English](memory-entry.en.md)
+
+> 这是可改填的教学模板。当前占位信息不是可以用于决策的事实。字段和存储格式（Markdown、YAML、JSON、关系表等）均为设计建议，不是全行业统一的记忆标准。
 
 ## 核心内容
 

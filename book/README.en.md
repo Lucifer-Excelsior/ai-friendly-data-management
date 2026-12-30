@@ -2,7 +2,7 @@
 
 [中文](README.md) · **English**
 
-> Status: **All 24 of 24 chapters** across all six parts are now available as bilingual working drafts (`v0.2.0-draft`, English & Chinese, backed by 24 verified primary-source ledgers), open for editorial review, replication, and community feedback.
+> Status: **`v0.2.0` released.** **Part I (Chapters 01–04) and the flagship agent-memory pair (Chapters 19–20)** have passed Chief-Editor review (`status: reviewed`). All 24 of 24 chapters across six parts are available in English and Chinese (backed by 24 verified primary-source ledgers); the remaining 18 chapters remain `status: draft` pending part-by-part editorial review.
 
 This book addresses one central question for practitioners and data leaders alike: **How should organizations organize, supply, update, and retire data and its runtime derivatives so AI systems deliver verifiable task performance, controlled risk, and reasonable lifecycle cost?**
 
@@ -12,10 +12,10 @@ The outline serves both frontline practitioners (model developers, AI applicatio
 
 | Ch. | Proposed Chapter Title | Core Question Addressed | Planned Deliverables |
 | --- | --- | --- | --- |
-| 01 | [Start from the Task: What Is AI-Friendly Data Management?](ch-01.en.md) *(draft · [中文](ch-01.md))* | Who is "friendliness" for, under what task and constraints, and how does it connect to existing governance? | Working definition, conceptual boundaries, task & data requirements sheet, practitioner/CDO rollout guide |
-| 02 | [Manifesto and Core Operating Principles](ch-02.en.md) *(draft · [中文](ch-02.md))* | How do value priorities translate into actionable, inspectable engineering and governance rules? | Inspectable P1–P6 rules, conflict trade-off matrix, waiver schema, counterexamples |
-| 03 | [Full-Lifecycle Reference Framework](ch-03.en.md) *(draft · [中文](ch-03.md))* | How does data flow across training, inference, and agent loops—and get updated and retired afterward? | 7-stage lifecycle model, cross-stage state transitions, 5-role enterprise RACI matrix |
-| 04 | [Evaluating AI-Friendliness](ch-04.en.md) *(draft · [中文](ch-04.md))* | How do we jointly measure task quality, latency, total cost, risk, and maintenance burden? | 5-dimensional metric catalog, fair baseline rules, task-level evaluation scorecard |
+| 01 | [Start from the Task: What Is AI-Friendly Data Management?](ch-01.en.md) *(v0.2.0 reviewed · [中文](ch-01.md))* | Who is "friendliness" for, under what task and constraints, and how does it connect to existing governance? | Working definition, conceptual boundaries, task & data requirements sheet, practitioner/CDO rollout guide |
+| 02 | [Manifesto and Core Operating Principles](ch-02.en.md) *(v0.2.0 reviewed · [中文](ch-02.md))* | How do value priorities translate into actionable, inspectable engineering and governance rules? | Inspectable P1–P6 rules, conflict trade-off matrix, waiver schema, counterexamples |
+| 03 | [Full-Lifecycle Reference Framework](ch-03.en.md) *(v0.2.0 reviewed · [中文](ch-03.md))* | How does data flow across training, inference, and agent loops—and get updated and retired afterward? | 7-stage lifecycle model, cross-stage state transitions, 5-role enterprise RACI matrix |
+| 04 | [Evaluating AI-Friendliness](ch-04.en.md) *(v0.2.0 reviewed · [中文](ch-04.md))* | How do we jointly measure task quality, latency, total cost, risk, and maintenance burden? | 5-dimensional metric catalog, fair baseline rules, task-level evaluation scorecard |
 
 ## Part II: Data Acquisition, Organization, and Governance
 
@@ -52,8 +52,8 @@ Chapter 12 focuses on building and governing evaluation datasets as assets; Chap
 | --- | --- | --- | --- |
 | 17 | [Agent Task State and Collaboration Data](ch-17.en.md) *(draft · [中文](ch-17.md))* | How should goals, plans, progress, dependencies, and handoffs be structured for sustained execution? | Task state schema, handoff records, multi-agent boundary & conflict examples |
 | 18 | [Tool Calls, Observations, and Execution Logs](ch-18.en.md) *(draft · [中文](ch-18.md))* | How are tool inputs, outputs, side effects, and failures recorded and verified? | Tool data contracts, auditable execution logs, retry & anomaly checklist |
-| 19 | [Memory Content and Layered Organization](ch-19.en.md) *(demo draft · [中文](ch-19.md))* | What merits retention, and how should facts, preferences, events, lessons, and working state be separated? | Memory taxonomy & flexible layering patterns, Markdown/structured schemas, access scoping |
-| 20 | [Memory Writing, Updating, Conflict Resolution, and Forgetting](ch-20.en.md) *(demo draft · [中文](ch-20.md))* | How does new information enter memory, and how are outdated entries superseded, resolved, or removed? | Lifecycle state machine, deterministic conflict arbitration, lineage-aware deletion & `exp-memory-01` forensics |
+| 19 | [Memory Content and Layered Organization](ch-19.en.md) *(v0.2.0 flagship reviewed · [中文](ch-19.md))* | What merits retention, and how should facts, preferences, events, lessons, and working state be separated? | Memory taxonomy & flexible layering patterns, Markdown/structured schemas, access scoping |
+| 20 | [Memory Writing, Updating, Conflict Resolution, and Forgetting](ch-20.en.md) *(v0.2.0 flagship reviewed · [中文](ch-20.md))* | How does new information enter memory, and how are outdated entries superseded, resolved, or removed? | Lifecycle state machine, deterministic conflict arbitration, lineage-aware deletion & `exp-memory-01` forensics |
 
 Layered memory is studied as an architectural pattern without prescribing a fixed number of layers or a single storage format. Authority and access rules must always remain separated from ordinary memory content.
 

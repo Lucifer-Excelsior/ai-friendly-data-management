@@ -4,11 +4,14 @@ task_id: "请填写任务标识"
 status: "draft"
 prepared_at: null
 data_as_of: null
-scope: "请填写任务和授权范围"
+scope: "请填写适用任务与业务范围"
+access_scope: "请填写由系统实际执行的访问边界"
 source_refs: []
 ---
 
 # 任务上下文清单
+
+**中文** · [English](context-pack.en.md)
 
 > 设计示例。上下文应按实际任务准备；不预设通用的最大长度或固定预算。
 

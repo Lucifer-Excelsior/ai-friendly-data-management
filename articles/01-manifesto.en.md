@@ -2,12 +2,12 @@
 id: article-01
 title: "AI-Friendly Data Management: A Manifesto"
 kind: article
-status: draft
-version: 0.2.0-draft
-updated_at: "2026-12-29"
+status: reviewed
+version: "0.2.0"
+updated_at: "2026-12-30"
 authors:
   - "Lucifer-Excelsior"
-reviewers: []
+reviewers: ["Lucifer-Excelsior"]
 related_chapters:
   - ch-01
   - ch-02
@@ -24,7 +24,7 @@ sources:
 
 [中文](01-manifesto.md) · **English**
 
-> `v0.2.0-draft` · Working draft (adapted from [Chapter 01](../book/ch-01.en.md), open for review; feedback and real-world counterexamples are welcome in [GitHub Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions)).
+> `v0.2.0` Chief-Editor Reviewed. This manifesto synthesizes Part I ([Chapter 01](../book/ch-01.en.md)–[Chapter 04](../book/ch-04.en.md)). It is openly maintained on GitHub and has not yet been formally published to external media accounts. Part I (Ch. 01–04), the flagship memory chapters ([Chapter 19](../book/ch-19.en.md)–[Chapter 20](../book/ch-20.en.md)), and [exp-memory-01](../experiments/memory-scope.en.md) are now `v0.2.0` reviewed. The remaining 18 bilingual chapters (Ch. 05–18, Ch. 21–24) stay `v0.2.0-draft`, open for chapter-by-chapter review. Empirical figures come from a single-model exploratory benchmark and reflect only those test conditions. Feedback and real-world counterexamples are welcome in [GitHub Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions).
 
 ## 1. Why Adding a Vector Store and Long-Term Memory Often Causes More Errors
 
@@ -53,7 +53,7 @@ Data management for AI therefore cannot stop at "clean once before ingestion." I
 
 ## 2. Working Definition: What Is AI-Friendly Data Management?
 
-"AI-friendly" does not mean converting every file into one universal format. It means making sure AI systems can reliably draw on the right, valid data for the current task—strictly within authorized permissions. In an AI system, governance covers not just source documents and business databases, but also runtime derivatives such as chunks, indexes, assembled contexts, and agent memory. This book adopts the following working definition (open for community review):
+"AI-friendly" does not mean converting every file into one universal format. It means making sure AI systems can reliably draw on the right, valid data for the current task—strictly within authorized permissions. In an AI system, governance covers not just source documents and business databases, but also runtime derivatives such as chunks, indexes, assembled contexts, and agent memory. This book adopts the following working definition (continuously refined through community practice):
 
 > **AI-Friendly Data Management** designs and continuously governs both source data and runtime data derivatives around explicit AI tasks and constraints. It spans acquisition, organization, supply, updating, and retirement so AI systems accurately understand and apply valid evidence within authorized boundaries. Success is measured by verifiable task performance, compliance risk, and full-lifecycle cost.
 
@@ -92,7 +92,7 @@ Instead of dumping all documents into a store once and walking away, pick the ex
 
 ### 4. End-to-End Task Verification and Transparent Limits over Intuition and Proxy Metrics
 
-Neat chunks, high vector recall, and sleek compression ratios do not prove the final task got better. In `exp-memory-01`, flat vector search (`B1`) reached **98.3%** valid-rule hit rate, yet end-to-end cross-project contamination still jumped to **75.0%**. Proxy metrics help diagnose problems, but they cannot replace end-to-end task acceptance. Evaluate every change against a fair baseline under matched conditions—weighing quality, latency, compute spend, and human review effort together—and publish failure cases and limits openly. An untested idea is an experiment design, never a proven gain. Let fair comparisons speak and disclose boundaries upfront so teams avoid costly detours.
+Neat chunks, high vector recall, and shorter prompts do not prove the final task improved. In `exp-memory-01`, flat vector search (`B1`) achieved a **98.3%** (59/60) valid-rule hit rate at the retrieval layer. On active-rule checkpoints, its end-to-end rule compliance rate was likewise **98.3%** (59/60). Looking only at a retrieval proxy or positive-case behavioral compliance hides serious boundary failures, though. When switching to a project with no rules set, `B1`'s cross-project contamination still jumped to **75.0%** (15/20), while valid abstention fell to **62.5%** (50/80). Proxy metrics help diagnose local components, but they cannot replace end-to-end acceptance across both positive and boundary cases. Evaluate every change against a fair baseline under matched conditions—weighing quality, latency, compute spend, and human review effort together—and publish failure cases and limits openly. An untested idea is an experiment design, never a proven gain. Let fair comparisons speak and disclose boundaries upfront so teams avoid costly detours.
 
 ### 5. Controlled Use and Clear Accountability over Unrestricted Access
 
@@ -106,7 +106,7 @@ These six propositions establish what to protect first when priorities collide; 
 
 ## 4. Full-Lifecycle Reference Framework: Seven Steps from Entry to Exit
 
-AI-friendly data management is not a one-way pipeline; it is a continuous loop of seven connected activities. Applications built on existing foundation models can skip Step 3 ("Train & Adapt") and go straight from Step 2 to Step 4. Six essentials—quality, permissions, provenance, versioning, ownership, and cost control—run through every active stage.
+AI-friendly data management is not a one-way pipeline; it is a continuous loop of seven connected activities. Applications built on existing foundation models can skip Step 3 ("Train & Adapt") and go straight from Step 2 to Step 4. Five cross-cutting essentials—quality, provenance, permissions, versioning, and cost with accountability—run through every active stage (aligned with [Chapter 03](../book/ch-03.en.md) §3.2).
 
 ```mermaid
 flowchart LR
@@ -133,26 +133,27 @@ flowchart LR
 | 6. Evaluate & Feedback | Eval sets, error attribution, user feedback, controlled tests | Isolate data-layer root causes, verify real gains, and catch regressions | Parts I, III & VI (Ch. 04, 12, 21–22) |
 | 7. Update & Retire | Source records plus derived indexes, caches, summaries, and memories | Stop expired or deleted records from returning to active decisions | Part VI (Ch. 23–24) |
 
-All 24 chapters across six parts are now available as bilingual working drafts—see the [Book Outline](../book/README.en.md) ([Chapter 01](../book/ch-01.en.md) through [Chapter 24](../book/ch-24.en.md), open for community review). With this seven-step map, teams debugging a production outage or planning an annual roadmap can pinpoint exactly where the breakdown sits.
+All 24 chapters across six parts are available in Chinese and English (see the [Book Outline](../book/README.en.md)). Part I ([Chapter 01](../book/ch-01.en.md)–[Chapter 04](../book/ch-04.en.md)) and the flagship memory chapters ([Chapter 19](../book/ch-19.en.md)–[Chapter 20](../book/ch-20.en.md)) are now `v0.2.0` reviewed. The remaining 18 chapters (Ch. 05–18, Ch. 21–24) stay `v0.2.0-draft`, open for chapter-by-chapter review. With this seven-step map, teams debugging a production outage or planning an annual roadmap can pinpoint exactly where the breakdown sits.
 
 ## 5. How to Start: What Practitioners Can Do Tomorrow and CDOs Can Decide Today
 
-Adopting AI-friendly data management stalls when frontline teams only tweak prompts while executives write abstract strategy decks. The safest start moves both layers together: frontline teams ship one small change to get real numbers, while the Chief Data Officer (CDO) and technical leaders put asset, permission, and accountability rules in place.
+Adopting AI-friendly data management stalls when frontline teams only tweak prompts while executives write abstract strategy decks. The safest start moves both layers together. Frontline teams ship one small change to get real numbers, while the Chief Data Officer (CDO) and technical leaders put asset, permission, and accountability rules in place.
 
 ### Frontline Teams: Govern One Reliable Memory Loop in Four Steps
 
-You do not need a full platform rewrite—start with one small workflow that fails often. Take our opening example ("Project A uses `pnpm`", inspired by community [Discussion #3](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions/3#discussioncomment-20834490)). Before coding, familiarize yourself with 11 practical metadata fields that give every memory entry clear identity, ownership, and validity:
+You do not need a full platform rewrite—start with one small workflow that fails often. Take our opening example ("Project A uses `pnpm`", inspired by community [Discussion #3](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions/3#discussioncomment-20834490)). Before coding, familiarize yourself with 14 practical metadata fields. Store them in SQL tables, JSON, YAML, or Markdown—never lock into one format:
 
-- **Identity & ownership**: `id` is the unique identifier, and `kind` separates confirmed rules, log observations, and model guesses. `status` marks the current state (such as `active`, `superseded`, or `deleted`), and `owner` names who maintains the record.
-- **Scope & permissions (must stay separate)**: `scope` answers "which project does this rule apply to," while `access_scope` answers "who is the system allowed to let read it." An engineer authorized to view both Project A and Project B should still not have Project A's rules injected into Project B.
-- **Versioning & dual timestamps**: `lineage_id` links old and new versions of the same rule into one family line, while `supersedes` and `superseded_by` track which version replaced which. `recorded_at` logs when the record entered storage, and `valid_from` marks when it takes effect in operations—tracking both prevents timeline mix-ups.
+- **Identity & evidence tier (4 fields)**: `id` is the unique identifier. `kind` distinguishes entry types using the canonical core enum `decision`, `fact`, `observation`, and `hypothesis`. `evidence_state` tracks verification: confirmed rules use `kind: decision` with `evidence_state: verified`, kept strictly apart from unverified guesses. `status` marks the lifecycle state (such as `proposed`, `active`, `superseded`, `retired`, or `deleted`).
+- **Provenance & ownership (3 fields)**: `source_ref` points to the verifiable original location, and `source_kind` tags the source type (such as user statement, ticket, or log). `owner` names the sole accountable maintainer.
+- **Scope & permissions, strictly separated (2 fields)**: `scope` answers "which project does this rule apply to," while `access_scope` answers "who is the system allowed to let read it." An engineer authorized to view both Project A and Project B should still not have Project A's rules injected into Project B.
+- **Version chain & dual timestamps (5 fields)**: `lineage_id` links old and new versions of the same rule into one family line. `supersedes` and `superseded_by` track which version replaced which. `recorded_at` logs when the record entered storage, and `valid_from` marks when it takes effect in operations—tracking both prevents timeline mix-ups.
 
-With these fields in place, a frontline team can build a minimal governed workflow in four steps:
+With these 14 fields in place, a frontline team can build a minimal governed workflow in four steps:
 
-1. **Tag core fields on write**: Alongside the rule text, record `id`, `kind`, `scope`, `access_scope`, `source` (original reference), `status=active`, and `owner`. Keep user-confirmed rules strictly separated from logs and guesses (start from the [Memory Entry Template](../templates/memory-entry.md)).
-2. **Filter by conditions first, rank by similarity second**: Before running similarity search, filter out irrelevant candidates by project `scope`, user `access_scope`, and `status=active`. Rank only the valid records that pass.
-3. **Maintain a replacement chain on updates**: When a rule changes from `npm` to `pnpm`, mark the old entry `superseded` and link old and new versions with `supersedes` and `superseded_by`. Record both `recorded_at` and `valid_from` so old and new versions never enter the context together (see the static comparison in [Memory Maintenance for Old vs. New Project Decisions](../examples/memory-update/README.md)).
-4. **Purge ancestors and derived indexes together on deletion**: When a user deletes a rule, follow `lineage_id` and the replacement chain to clear both the latest version and every older ancestor from active storage. Purge derived vector indexes in sync so deleting the newest version cannot revive an older one.
+1. **Tag core fields on write**: Alongside the rule text, record `id`, `kind`, `evidence_state`, `status=active`, and `owner`. Fill in `scope`, `access_scope`, `source_ref`, and `source_kind` at the same time. Keep confirmed decisions strictly separated from logs (`observation`) and guesses (`hypothesis`). Start from the [Memory Entry Template](../templates/memory-entry.en.md).
+2. **Filter by conditions first, rank by similarity second**: Before running similarity search, filter out irrelevant candidates by `scope`, `access_scope`, `status=active`, and verification state. Rank only the valid records that pass.
+3. **Maintain a replacement chain on updates**: When a rule changes from `npm` to `pnpm`, mark the old entry `superseded`. Link old and new versions with `supersedes` and `superseded_by`, and record both `recorded_at` and `valid_from`. See the static comparison in [Memory Maintenance for Old vs. New Project Decisions](../examples/memory-update/README.md).
+4. **Purge ancestors and derived indexes together on deletion**: On a deletion request, follow `lineage_id` to mark both the latest version and every older ancestor `deleted` and clear them from active storage. Purge derived vector indexes in sync so deleting the newest version cannot revive an older one.
 
 In the first controlled run of [exp-memory-01](../experiments/memory-scope.en.md), we locked the model, system prompt, and underlying retriever. Applying only these four data-layer controls (`G1`) improved results across both the 20 main test sequences and the 3-seed stability check at `temp=0.3` (first 5 sequences):
 
@@ -162,19 +163,19 @@ In the first controlled run of [exp-memory-01](../experiments/memory-scope.en.md
 | `B1` (Flat Search) | 75.0% (15/20) | 85.0% / 15.0% | 62.5% (50/80) | 77.9% (109/140) | 2.9% (1/35) | 419.2 | 4116 ms |
 | `G1` (4-Step Governance) | **0.0%** (0/20) | **0.0% / 0.0%** | **100.0%** (80/80) | **100.0%** (140/140) | **0.0%** (0/35) | **360.8** | **3534 ms** |
 
-- **Quality and cost improved together**: Compared with `B0` and `B1`, `G1` cut average total tokens by **33.6%** and **13.9%**, and reduced average latency by **17.2%** and **14.1%**. Pre-filtering shrank the candidate pool, dropping index compute time from `0.1212 ms/cp` to `0.0243 ms/cp`. Note one statistical boundary: `G1`'s reduction in deletion behavioral residual versus `B1` is **-15.0 percentage points** (95% CI `[-30.0, +0.0]`). On 20 sequences, that is a borderline signal that must be evaluated alongside retrieval residuals and error traces.
-- **Negative ablations and strong-model limits are equally clear**: Skipping ancestor-chain cleanup (`G1-no-delete-prop`) or leaving the vector index stale (fault injection `F1-stale-index`) drove behavioral residual to **100.0%** (20/20). By contrast, `B0` answered correctly while leaving **100.0%** (20/20) storage residual—proving that a right answer does not mean the data is clean. Turning off confirmation or version filtering (`G1-no-confirm` / `G1-no-version`) caused **100.0%** leakage at the retrieval layer, and the former slowed latency by 230 ms. Although the 35B model relied on short English text prefixes to hold behavioral errors at **0.0%** (0/40), that holds only for this single model; on smaller models or casual natural-language logs, neither filter can be skipped.
+- **Quality and cost improved together**: Compared with `B0` and `B1`, `G1` cut average total tokens by **33.6%** and **13.9%**. It also cut average latency by **17.2%** and **14.1%**. Note one statistical boundary: `G1`'s reduction in deletion behavioral residual versus `B1` is **-15.0 percentage points** (95% CI `[-30.0, +0.0]`), a borderline signal on 20 sequences.
+- **Negative ablations and strong-model limits are equally clear**: Skipping ancestor-chain cleanup (`G1-no-delete-prop`) drove behavioral residual straight to **100.0%** (20/20). Deleting primary storage while leaving the vector index stale (fault injection `F1-stale-index`) produced the exact same result. By contrast, `B0` answered correctly while leaving **100.0%** (20/20) storage residual—proving that a right answer does not mean the data is clean. Turning off confirmation or version filtering (`G1-no-confirm` / `G1-no-version`) caused **100.0%** leakage at the retrieval layer. Although the 35B model relied on short English text prefixes to hold behavioral errors at **0.0%** (0/40), that holds only for this single model. On smaller models or casual natural-language logs, neither filter can be skipped.
 
-Frontline teams do not have to wait for a company-wide platform; tomorrow, pick your most error-prone knowledge base, add these four steps, and run a fair side-by-side test.
+For the full eight-condition scorecard, confidence intervals, and trace-level forensic breakdown, see [Chapter 04](../book/ch-04.en.md) §4.5 and [Chapter 20](../book/ch-20.en.md) §20.6. Frontline teams do not have to wait for a company-wide platform; tomorrow, pick your most error-prone knowledge base, add these four steps, and run a fair side-by-side test.
 
 ### CDOs and Technical Leaders: Decide Four Things First
 
 A leader's focus is not writing filter queries by hand, but bringing scattered departmental AI data under shared rules. Start by locking down four decisions:
 
 1. **Bring AI-derived data into the enterprise asset catalog**: Register departmental RAG knowledge bases, vector indexes, context templates, and agent memory stores in one inventory. Placing them under change control closes the "shadow AI data layer" that currently bypasses permission audits.
-2. **Tier investment by "reuse frequency × failure cost"**: Give high-frequency, tightly regulated, or high-loss workflows (such as customer-support policy Q&A, financial checks, and core engineering assistants) full metadata standards and pre-launch gates. Keep low-frequency experiments lightweight—avoid one-size-fits-all bureaucracy.
-3. **Assign single-owner RACI roles and enforce permissions in a shared platform**: RACI defines four roles: Responsible (`R`, executes the work), Accountable (`A`, single final owner), Consulted (`C`, reviews beforehand), and Informed (`I`, notified afterward). The iron rule is **exactly one `A` per activity**, preventing shared oversight from becoming zero accountability (see the full five-role matrix in [Chapter 03](../book/ch-03.en.md), Section 3.5). Hold three non-negotiable lines in rollout. First, business owners hold `A` for rule definitions and conflict resolution. Second, the platform team enforces permission filtering inside shared retrieval and tool gateways (`A/R`). Third, separate deletion execution from compliance verification—never let the same party delete data and audit its own cleanup.
-4. **Judge AI data projects on one unified ledger**: Stop evaluating initiatives by "how many documents were vectorized" or a lone accuracy score. Require teams to place quality, latency, token spend, compliance risk, and ongoing governance hours on the same table—and prove value in a pilot before scaling up (see the three-account method in [Chapter 04](../book/ch-04.en.md), Section 4.4).
+2. **Tier investment by "reuse frequency × failure cost"**: Give high-frequency, tightly regulated, or high-loss core workflows (such as customer-support Q&A, financial checks, and engineering assistants) full metadata standards and pre-launch gates. Keep low-frequency experiments lightweight—avoid one-size-fits-all bureaucracy.
+3. **Assign single-owner RACI roles and enforce permissions in a shared platform**: RACI defines Responsible (`R`, executes), Accountable (`A`, sole final owner), Consulted (`C`, reviews beforehand), and Informed (`I`, notified afterward). The iron rule is **exactly one `A` per activity**, preventing shared oversight from becoming zero accountability (see the five-role matrix in [Chapter 03](../book/ch-03.en.md) §3.5). Hold three non-negotiable lines in rollout. First, the Business Owner holds `A` for rule definitions and conflict resolution. Second, AI & Platform Engineering enforces permission filtering inside shared retrieval and tool gateways (`A/R`). Third, separate cleanup execution from independent compliance verification. Security & Legal Compliance holds final sign-off (`A/R`), CDO & Data Governance runs spot-checks (`R`), and AI & Platform Engineering is strictly `C` (supplying logs and probe evidence)—never auditing its own deletions.
+4. **Judge AI data projects on one unified ledger**: Stop evaluating initiatives by "how many documents were vectorized" or a lone accuracy score. Require teams to place quality, latency, token spend, compliance risk, and governance hours on one table—and prove value in a pilot before scaling up (see the three-ledger cost model in [Chapter 04](../book/ch-04.en.md) §4.4).
 
 Once assets are visible, owners are named, permissions live in the platform, and outcomes share one ledger, AI data governance turns from constant firefighting into a steady operating capability.
 
@@ -184,7 +185,7 @@ Before launching a new knowledge base or upgrading agent memory, leads and front
 
 - [ ] **Clear task and hard lines**: Have you written down the target task, acceptance criteria, cost of a single failure, and permission red lines?
 - [ ] **Verified root cause**: Have you sampled recent failures to confirm the problem sits in data supply rather than a model or tool bug?
-- [ ] **Core fields in place**: Do critical records carry `scope`, `access_scope`, `kind`, `status`, `owner`, and original source references?
+- [ ] **Core fields in place**: Do critical records carry `scope`, `access_scope`, `kind`, `evidence_state`, and `status`? Are `owner` and `source_ref` clearly filled?
 - [ ] **Synced updates and deletions**: When a rule changes or is deleted, does your system automatically clear derived indexes, caches, and superseded versions?
 - [ ] **Fair comparison**: Does testing lock the same model, prompt, and parser while logging quality, latency, token spend, and maintenance hours together?
 
@@ -211,10 +212,11 @@ AI-friendly data management is not old data-governance jargon wearing a new labe
 ### Currently Available Materials and How to Join
 
 - **Project Home**: [README.en.md](../README.en.md) ([中文 README](../README.md))
-- **Book Drafts**: All 24 chapters across six parts are now available as bilingual working drafts (`v0.2.0-draft`, open for review; full index in [book/README.en.md](../book/README.en.md)), including Part I ([Chapter 01](../book/ch-01.en.md) · [Chapter 02](../book/ch-02.en.md) · [Chapter 03](../book/ch-03.en.md) · [Chapter 04](../book/ch-04.en.md)), the Memory Demonstration Chapters ([Chapter 19](../book/ch-19.en.md) · [Chapter 20](../book/ch-20.en.md)), and all chapters through [Chapter 24](../book/ch-24.en.md)
-- **Experiments & Examples**: [Behavioral Verification of Project-Scoped Memory Governance](../experiments/memory-scope.en.md) ([Reproducible Suite & Raw Logs](../experiments/memory-scope/README.en.md)), [Memory Maintenance for Old vs. New Project Decisions](../examples/memory-update/README.md)
-- **Reusable Templates**: [Memory Entry](../templates/memory-entry.md), [Decision Record](../templates/decision-record.md), [Task Context Pack](../templates/context-pack.md)
-- **Co-Creation & License**: [GitHub Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [Contribution Terms](../CONTRIBUTING.md) · [Custom Provisional Learning and Contribution License v0.1](../LICENSE.md) (plain-language overview in [Usage Guide](../docs/USAGE.md); this summary does not replace the formal terms)
+- **Reviewed Chapters (`v0.2.0`)**: [Chapter 01](../book/ch-01.en.md) · [Chapter 02](../book/ch-02.en.md) · [Chapter 03](../book/ch-03.en.md) · [Chapter 04](../book/ch-04.en.md) · [Chapter 19](../book/ch-19.en.md) · [Chapter 20](../book/ch-20.en.md).
+- **Drafts Open for Review (`v0.2.0-draft`)**: The remaining 18 chapters (Ch. 05–18, Ch. 21–24; see [book/README.en.md](../book/README.en.md)).
+- **Experiments & Examples**: [Behavioral Verification of Project-Scoped Memory Governance](../experiments/memory-scope.en.md) (`v0.2.0` reviewed; [Reproducible Suite & Logs](../experiments/memory-scope/README.en.md)), [Memory Maintenance for Old vs. New Project Decisions](../examples/memory-update/README.md)
+- **Reusable Templates**: [Memory Entry](../templates/memory-entry.en.md), [Decision Record](../templates/decision-record.en.md), [Task Context Pack](../templates/context-pack.en.md)
+- **Co-Creation & License**: [GitHub Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [Contribution Terms](../CONTRIBUTING.md) · [Custom Provisional Learning and Contribution License v0.1](../LICENSE.md). Plain-language overview in [Usage Guide](../docs/USAGE.md); it does not replace the formal terms.
 
 Whether you bring a factual correction, a tough production counterexample, or a cross-model replication, your input pulls this book closer to real-world practice.
 
@@ -235,6 +237,9 @@ The external references below were verified against public abstracts, publicatio
 
 ### Revision History
 
-- `0.2.0-draft` (2026-12-29): Rewrote the English edition to full parity with the textbook-clarity Chinese rewrite (`01-manifesto.md`)—removing foggy jargon, tightening sentences, enforcing Claim → Evidence → Takeaway structure, and adding the 11-field metadata breakdown, single-Accountable RACI rules, five-point pre-launch checklist, and complete `exp-memory-01` benchmark table with negative ablations and 95% CIs.
-- `0.2.0-draft` (2026-12-29): Published full English edition calibrated for practitioners and CDOs, preserving all measured results and source verification boundaries.
-- `0.2.0-draft` (2026-12-28): Completed initial manifesto draft and source verification (Chinese edition).
+| Version | Date | Summary |
+| --- | --- | --- |
+| `0.2.0-draft` | 2026-12-28 | Completed initial Chinese manifesto draft and S1–S4 source verification. |
+| `0.2.0-draft` | 2026-12-29 | Published full English edition calibrated for practitioners and CDOs, preserving all measured results and source boundaries. |
+| `0.2.0-draft` | 2026-12-29 | Clarity rewrite: tightened prose to textbook standard and added metadata breakdown, single-`A` RACI rules, pre-launch checklist, and `exp-memory-01` table. |
+| `0.2.0` | 2026-12-30 | Chief-Editor review & Track A alignment: promoted status to `reviewed` and clarified `v0.2.0` scope across Part I, Ch. 19–20, and `exp-memory-01`; clarified `B1` 98.3% (59/60) retrieval hit vs. active-rule compliance in §3.4; reconciled §4 to Ch. 03 §3.2's five cross-cutting essentials; reconciled §5 to 14 template-aligned fields with canonical `kind` enum, trimmed micro-telemetry with pointers to Ch. 04 §4.5 and Ch. 20 §20.6, aligned RACI independent audit roles (AI & Platform Engineering strictly `C`), standardized cost-model wording to `three-ledger`, and updated template links to `.en.md`. |
