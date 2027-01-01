@@ -5,8 +5,8 @@
 
 [English](README.en.md) · [全书目录](book/README.md) · [宣言（审定）](articles/01-manifesto.md) · [第 01 章](book/ch-01.md) · [附录 A/B/C](book/appendix-a-glossary.md) · [18 套模板](templates/README.md) · [参与共创](CONTRIBUTING.md) · [讨论区](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions)
 
-> **v1.0.0-rc1 出版候选版（全书 24 章 + 宣言 + 附录 A/B/C + 实验总纲 + 5 项洁净实验共 68 份中英核心文件 100% 主编审定）｜非商业学习与共创许可**  
-> 本仓库现已达到 **`v1.0.0-rc1` 机械工业出版社出版级候选版**：全部 **24 / 24 章**（中文正文由 489,225 字精炼至约 43.4 万字、新增 26 段可运行 Python/SQL/Rego/Bash 工程代码、融入 10+ 真实行业案例、冗余 RACI 表由 22 张收敛为 3 张、0 项未读付费 ISO/IEC 标准）连同 [宣言](articles/01-manifesto.md)、[附录 A/B/C](book/appendix-a-glossary.md)、[配套实验总纲](experiments/BENCHMARK_SUITE.md) 与 **5 项洁净双模型实验**共 **68 份中英核心文件**全部通过主编审定（`status: reviewed`）。实测套件累计 **6,597 次**本地真实推理 / **6,891 条**归档评测记录 + **42 条**归档 LLM 通用摘要（含 `exp-context-04 v2` 零小抄公平重跑与 `exp-eval-05 v2` 80 KU 公平混合重跑），配套 **18 份 `v1.0` 生产模板**（含 Draft 2020-12 [`inference-output.schema.json`](templates/inference-output.schema.json)）、统一 GB/T 7714-2015 文献体系与双轨出版法律边界规划草案（现行 [`LICENSE.md`](LICENSE.md) 保持不变）。文中实测均明确标注合成语料与本地双模型范围，不作未经复验的通用性能承诺。
+> **v2.0.0-rc1 畅销书体出版审稿版（中文宣言 + 全书 24 章 100% 图书化重塑，英文版保持 `v1.0.0-rc1` 待同步）｜非商业学习与共创许可**  
+> 本仓库中文正文现已全面升级至 **`v2.0.0-rc1` 畅销书体出版审稿版**：[《AI友好的数据管理宣言》](articles/01-manifesto.md)与全书 **24 / 24 章**（正文约 16.4 万汉字 / 连同代码块与图表约 24 万字符，全面去除技术文档壳与行内代码胶囊、改用“敏捷宣言立旗 + 单一贯穿场景 + 钢骨因果主线 + `【工程手记】` / `【给管理者的决策笔记】` 双栏分层 + `[1]..[n]` 出版尾注”）全部通过 `v2.0` 自动化门禁与实机代码验证；[附录 A/B/C](book/appendix-a-glossary.md)、[配套实验总纲](experiments/BENCHMARK_SUITE.md) 与 **5 项洁净双模型实验**（累计 **6,597 次**本地推理 / **6,891 条**评测记录 + **42 条**在线摘要）、**18 份 `v1.0` 生产模板**（含 Draft 2020-12 [`inference-output.schema.json`](templates/inference-output.schema.json)）、24 份一手溯源账本与双轨出版法律边界规划草案同步维护（现行 [`LICENSE.md`](LICENSE.md) 保持不变）。英文版（`*.en.md`）当前保持 `v1.0.0-rc1` 完整审定基线，待中文出版定稿后同步跟进。文中实测均明确标注合成语料与本地双模型范围，不作未经复验的通用性能承诺。
 
 ## 项目目标与适用读者
 
@@ -23,8 +23,8 @@
 
 | 你的目标 | 推荐入口 | 当前状态 |
 | --- | --- | --- |
-| 把握核心主张与企业布局 | [《AI友好的数据管理：宣言》](articles/01-manifesto.md)（[EN](articles/01-manifesto.en.md) · [连载计划](articles/README.md)） | **`v1.0.0-draft` 主编已审定**（尚未发外部媒体） |
-| 系统阅读全书 24 章 | [六篇二十四章全书目录](book/README.md)（[English](book/README.en.md)）· 从 [第 01 章](book/ch-01.md) 起读 | **24 / 24 章（共 68 份中英核心文件）100% 主编审定** |
+| 把握核心主张与企业布局 | [《AI友好的数据管理宣言》](articles/01-manifesto.md)（[EN](articles/01-manifesto.en.md) · [连载计划](articles/README.md)） | **中文 `v2.0.0-rc1` 敏捷宣言体已审定**（尚未发外部媒体） |
+| 系统阅读全书 24 章 | [六篇二十四章全书目录](book/README.md)（[English](book/README.en.md)）· 从 [第 01 章](book/ch-01.md) 起读 | **中文 24 / 24 章 `v2.0.0-rc1` 畅销书体已审定**（EN 保持 `v1.0.0-rc1` 待同步） |
 | 查阅权威附录与国标文献 | [附录 A（术语表）](book/appendix-a-glossary.md) · [附录 B（元数据总契约）](book/appendix-b-metadata-contract.md) · [附录 C（GB/T 7714-2015 文献与标准）](book/appendix-c-references.md) | 全部双语审定（0 项未读付费 ISO/IEC 标准） |
 | 精读智能体记忆与退役重点 | [第 19 章](book/ch-19.md) · [第 20 章](book/ch-20.md) · [第 23 章](book/ch-23.md) · [第 24 章（组织落地）](book/ch-24.md) | 全部完成出版级精修与审定 |
 | 复核实验代码与实测数据 | [全书配套可复现实验总纲](experiments/BENCHMARK_SUITE.md)（[EN](experiments/BENCHMARK_SUITE.en.md)）· [`exp-memory-01`](experiments/memory-scope.md) · [`exp-rag-02`](experiments/rag-structure.md) · [`exp-contract-03`](experiments/io-contract-security.md) · [`exp-context-04 v2`](experiments/context-budget.md) · [`exp-eval-05 v2`](experiments/eval-gate-leakage.md) | **5 套洁净双模型实测（6,597 次推理 / 6,891 条评测 + 42 条摘要）** |
@@ -74,7 +74,7 @@ GitHub 仓库持续维护完整书稿、模板、可复现实验代码、来源�
 
 ## 项目状态与引用
 
-- 当前版本：**v1.0.0-rc1 出版候选版**。全书 24 章、宣言、附录 A/B/C、总纲与 5 项洁净实验共 68 份中英核心文件已 100% 审定，累计 6,597 次本地推理与 18 份 `v1.0` 模板。`v1.0.0` 正式发版前开放跨模型家族复验、社区反馈与出版法务终审。
+- 当前版本：**中文 `v2.0.0-rc1` 畅销书体出版审稿版**（中文宣言 + 24 章全部升级为畅销书体并通过 `v2.0` 门禁与实机代码验证；英文版保持 `v1.0.0-rc1` 待同步；累计 6,597 次本地推理、18 份 `v1.0` 模板与附录 A/B/C）。正式印行前开放跨模型家族复验、社区反馈与出版法务终审。
 - 推进路线：[docs/ROADMAP.md](docs/ROADMAP.md) · 变更记录：[CHANGELOG.md](CHANGELOG.md) · 维护与贡献：[CONTRIBUTORS.md](CONTRIBUTORS.md) · 引用元数据：[CITATION.cff](CITATION.cff)
 
 维护者：[Lucifer-Excelsior](https://github.com/Lucifer-Excelsior)。

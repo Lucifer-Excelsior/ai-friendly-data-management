@@ -2,6 +2,7 @@
 """Automated editorial & integrity validator for AI-Friendly Data Management manuscripts.
 
 Zero external dependencies (Python 3 standard library only).
+Supports both v1.x (reviewed bilingual) and v2.0+ (bestseller print-book edition) checks.
 """
 
 from __future__ import annotations
@@ -79,6 +80,22 @@ BANNED_ZH_TONE = [
     "刚性约束",
 ]
 
+# Extra v2.0 bestseller prose guards (only applied to v2.0+ book-edition manuscripts)
+V2_EXTRA_BANNED_GREY = [
+    "抓手",
+    "赋能",
+    "范式",
+]
+
+V2_BANNED_DOC_CHROME = [
+    "主编审定版",
+    "主编审定基线",
+    "外部文献核查见章末附注",
+    "先明确相邻章节分工",
+    "### 修订记录",
+    "## 附注：来源与修订记录",
+]
+
 DISALLOWED_SECRETS_OR_PLACEHOLDERS = [
     "/Users/",
     "gho_",
@@ -87,12 +104,17 @@ DISALLOWED_SECRETS_OR_PLACEHOLDERS = [
 ]
 
 
+def parse_version_major(fm_text: str) -> int:
+    m = re.search(r'^version:\s*["\']?(\d+)\.', fm_text, re.M)
+    return int(m.group(1)) if m else 0
+
+
 def main() -> int:
     root = pathlib.Path.cwd().resolve()
     errors: list[str] = []
 
     for md in sorted(root.rglob("*.md")):
-        if ".git" in md.parts:
+        if ".git" in md.parts or "dist" in md.parts:
             continue
         rel = md.relative_to(root).as_posix()
         raw = md.read_bytes()
@@ -148,6 +170,8 @@ def main() -> int:
     frontmatter_docs = FRONTMATTER_STATIC + zh_chapters + en_chapters + appendix_docs + exp_docs
     core_zh_docs = CORE_ZH_STATIC + zh_chapters + appendix_zh_docs + [r for r in exp_zh_docs if r not in CORE_ZH_STATIC]
 
+    doc_versions: dict[str, int] = {}
+
     # Front matter title == H1 check
     for rel in frontmatter_docs:
         path = root / rel
@@ -159,6 +183,7 @@ def main() -> int:
             errors.append(f"Missing YAML front matter in {rel}")
             continue
         fm = fm_match.group(1)
+        doc_versions[rel] = parse_version_major(fm)
         t_match = re.search(r"^title:\s*(.+)$", fm, re.M)
         h1_match = re.search(r"^#\s+(.+)$", text[fm_match.end() :], re.M)
         if not t_match or not h1_match:
@@ -179,7 +204,6 @@ def main() -> int:
             if phrase in text:
                 errors.append(f"Banned tone/cliche {phrase!r} found in {rel}")
 
-    # Cross-book terminology, schema, RACI, parity & readability guards (v0.3.0+ & CMP Pre-Pub Audit)
     RETIRED_IN_REVIEWED = [
         "confirmed_rule",
         "episodic_event",
@@ -212,6 +236,8 @@ def main() -> int:
     ]
 
     reviewed_docs: set[str] = set()
+    v2_book_docs: list[str] = []
+
     for rel in frontmatter_docs:
         path = root / rel
         if not path.exists():
@@ -224,10 +250,10 @@ def main() -> int:
         if st_match and st_match.group(1).strip() == "reviewed":
             reviewed_docs.add(rel)
 
-        # Global EN term & template-link checks across all chapters/articles/experiments
+        # Global EN term & template-link checks
         if rel.endswith(".en.md"):
             if re.search(r"\bthree-account\b", text, re.I):
-                errors.append(f"Retired EN term 'three-account' found in {rel} (use 'three-ledger' or 'three-bucket')")
+                errors.append(f"Retired EN term 'three-account' found in {rel}")
             if re.search(r"\bRMB\s+\d", text):
                 errors.append(f"Inconsistent currency 'RMB' found in {rel} (use 'CNY' or 'USD')")
             if re.search(r"\bgrey\b", text):
@@ -259,7 +285,6 @@ def main() -> int:
                         for role in CANONICAL_ZH_RACI_ROLES:
                             if role not in line:
                                 errors.append(f"Non-canonical RACI header missing {role!r} in {rel}:{idx+1}")
-                        # Inspect subsequent data rows
                         j = idx + 2
                         while j < len(lines) and lines[j].startswith("|"):
                             row = lines[j]
@@ -269,13 +294,15 @@ def main() -> int:
                             j += 1
 
             # Long-sentence check (>95 plain visible chars) on reviewed ZH manuscripts
-            # Loosened from 75 -> 95 after China Machine Press Seat 5 prose cadence review
-            # so natural DDIA-grade causal sentences breathe without metronome choppiness.
-            # Exempt bibliography index (appendix-c-references.md), whose entries follow GB/T 7714-2015.
             if not rel.endswith(".en.md") and rel != "book/appendix-c-references.md":
                 body = re.sub(r"^---\n.*?\n---\n", "", text, count=1, flags=re.S)
                 body = re.sub(r"```.*?```", "", body, flags=re.S)
-                for lno, line in enumerate(body.splitlines(), 1):
+                # Exclude formal bibliography endnotes in v2.0+ book manuscripts
+                if doc_versions.get(rel, 0) >= 2 and "### 注释与延伸阅读" in body:
+                    body_prose = body.split("### 注释与延伸阅读", 1)[0]
+                else:
+                    body_prose = body
+                for lno, line in enumerate(body_prose.splitlines(), 1):
                     s = line.strip()
                     if not s or s.startswith(("#", "|", ">", "<!--", "---")):
                         continue
@@ -291,13 +318,59 @@ def main() -> int:
                                 f"Long Chinese prose sentence ({len(sent)} chars > 95) in reviewed doc {rel}: {sent[:45]}..."
                             )
 
-    # Bilingual ZH <-> EN structural parity check across reviewed pairs
+            # v2.0+ Bestseller Book-Edition Guards (ZH manifesto & chapters)
+            if not rel.endswith(".en.md") and doc_versions.get(rel, 0) >= 2 and (
+                rel == "articles/01-manifesto.md" or rel.startswith("book/ch-")
+            ):
+                v2_book_docs.append(rel)
+                body = re.sub(r"^---\n.*?\n---\n", "", text, count=1, flags=re.S)
+                no_code = re.sub(r"```.*?```", "", body, flags=re.S)
+                for g in V2_EXTRA_BANNED_GREY:
+                    if g in no_code:
+                        errors.append(f"v2.0 banned grey word {g!r} found in {rel}")
+                for chrome in V2_BANNED_DOC_CHROME:
+                    if chrome in no_code:
+                        errors.append(f"v2.0 banned tech-doc chrome {chrome!r} found in {rel}")
+                if "### 注释与延伸阅读" not in no_code:
+                    errors.append(f"v2.0 book manuscript {rel} missing '### 注释与延伸阅读' endnotes section")
+                else:
+                    main_part, endnotes_part = no_code.split("### 注释与延伸阅读", 1)
+                    # Check zero (S1) parenthetical citations in main prose
+                    if re.search(r"（S\d+[^）]*）|\(S\d+[^)]*\)", main_part):
+                        errors.append(f"v2.0 book manuscript {rel} contains raw (Sn) citation tag in prose (use [1]..[n])")
+                    # Check 1-to-1 footnote parity
+                    # Strip markdown links [label](url) first so numeric labels aren't misread
+                    main_nolink = re.sub(r"\[[^\]]+\]\([^)]+\)", "", main_part)
+                    body_fns = sorted({int(x) for x in re.findall(r"\[(\d+)\]", main_nolink)})
+                    note_fns = sorted({int(x) for x in re.findall(r"^\[(\d+)\]", endnotes_part, re.M)})
+                    if body_fns != note_fns or (body_fns and body_fns != list(range(1, len(body_fns) + 1))):
+                        errors.append(
+                            f"v2.0 footnote mismatch in {rel}: body={body_fns} vs endnotes={note_fns}"
+                        )
+                    # Check zero raw experiment codes in narrative prose outside blockquotes (工程手记) & tables
+                    narr_lines = [
+                        ln.strip()
+                        for ln in main_part.splitlines()
+                        if ln.strip() and not ln.strip().startswith(("#", "|", ">", "---"))
+                    ]
+                    narr_text = "\n".join(narr_lines)
+                    raw_exp_hits = re.findall(r"`(?:B0|B1|B2|G1|C0|C1|C2|seq-test-[^`]+|exp-[a-z0-9-]+)`", narr_text)
+                    if raw_exp_hits:
+                        errors.append(
+                            f"v2.0 narrative prose in {rel} contains raw experiment codes {raw_exp_hits[:5]} (translate to plain Chinese)"
+                        )
+
+    # Bilingual ZH <-> EN structural parity check ONLY when both share the same major version
+    en_pending_sync = 0
     for rel in sorted(reviewed_docs):
         if rel.endswith(".en.md"):
             continue
         en_rel = rel[:-3] + ".en.md"
         if en_rel not in reviewed_docs:
             errors.append(f"Reviewed ZH doc {rel} has unreviewed or missing EN counterpart {en_rel}")
+            continue
+        if doc_versions.get(rel, 0) != doc_versions.get(en_rel, 0):
+            en_pending_sync += 1
             continue
         zt = (root / rel).read_text("utf-8")
         et = (root / en_rel).read_text("utf-8")
@@ -315,7 +388,8 @@ def main() -> int:
 
     print(
         f"MANUSCRIPT CHECK PASSED (links, front matter, line endings, dual-tone, privacy, "
-        f"{len(reviewed_docs)} reviewed schema/RACI/parity/sentence guards)."
+        f"{len(reviewed_docs)} reviewed docs, {len(v2_book_docs)} v2.0 book-edition guards, "
+        f"{en_pending_sync} EN docs pending v2.0 sync)."
     )
     return 0
 

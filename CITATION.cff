@@ -4,8 +4,8 @@ title: "AI友好的数据管理 / AI-Friendly Data Management"
 authors:
   - name: "Lucifer-Excelsior"
     website: "https://github.com/Lucifer-Excelsior"
-version: 1.0.0-rc1
-date-released: "2026-12-31"
+version: 2.0.0-rc1
+date-released: "2027-01-01"
 url: "https://github.com/Lucifer-Excelsior/ai-friendly-data-management"
 license-url: "https://github.com/Lucifer-Excelsior/ai-friendly-data-management/blob/main/LICENSE.md"
 keywords:
@@ -19,7 +19,7 @@ preferred-citation:
   authors:
     - name: "Lucifer-Excelsior"
       website: "https://github.com/Lucifer-Excelsior"
-  version: 1.0.0-rc1
-  year: 2026
+  version: 2.0.0-rc1
+  year: 2027
   url: "https://github.com/Lucifer-Excelsior/ai-friendly-data-management"
-  notes: "公开共创书稿 v1.0.0-rc1 出版审定候选版：全书六篇二十四章、宣言、附录 A/B/C（含 GB/T 7714-2015 统一文献索引）、配套实验总纲与 5 套零依赖双模型可复现实验（累计 6,597 次本地推理 / 6,891 条评测记录 + 42 条在线摘要归档）共 68 份中英核心文件全部完成审定，配套 18 套 v1.0 模板（含 JSON Schema Draft 2020-12）与 26 段实机验证工程代码，彻底清退未审读付费 ISO 标准。Publicly developed manuscript v1.0.0-rc1 Pre-Publication Release Candidate: all 24 chapters, Manifesto, Appendices A/B/C (unified GB/T 7714-2015 bibliography), Benchmark Suite Overview, and 5 zero-dependency dual-model reproducible benchmarks (6,597 local LLM calls / 6,891 archived JSONL rows + 42 archived LLM summaries; 68 bilingual core documents) reviewed, with 18 v1.0 operational templates, 26 verified code listings, and zero unread paywalled ISO references."
+  notes: "公开共创书稿中文 v2.0.0-rc1 畅销书体出版审稿版（英文版维持 v1.0.0-rc1 待同步）：宣言与六篇二十四章全面完成图书化叙事与钢骨因果重塑（含【工程手记】与【给管理者的决策笔记】双栏分层、25 篇零禁用词与零超 95 字长句校验、全书实机代码验证），配套附录 A/B/C（GB/T 7714-2015 统一文献索引）、5 套零依赖双模型可复现实验（累计 6,597 次本地推理 / 6,891 条评测记录 + 42 条在线摘要）与 18 套 v1.0 模板（含 JSON Schema Draft 2020-12），零未审读付费 ISO 标准。Publicly developed manuscript v2.0.0-rc1 Chinese Bestseller Book-Edition Release Candidate (English edition at v1.0.0-rc1 pending sync)."
