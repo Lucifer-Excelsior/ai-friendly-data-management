@@ -2,7 +2,7 @@
 
 **中文** · [English](README.en.md)
 
-> 状态：**中文 `v2.0.0-rc1` 畅销书体出版审稿版**（中文宣言与全书六篇二十四章已 100% 完成畅销书体图书化重塑与实机代码验证；英文版 `*.en.md` 当前维持 `v1.0.0-rc1` 审定基线待同步）。全书遵循[《写作指南 v2.0》](../docs/WRITING_GUIDE.md)：单一贯穿场景 + 钢骨因果主线 + `【工程手记】` / `【给管理者的决策笔记】` 双栏分层 + `[1]..[n]` 出版尾注，配套三份权威附录（附录 A / B / C）、**18 份 `v1.0` 生产起点模板**、**6,597 次**本地双模型实测（6,891 条评测记录 + 42 条在线摘要）、24 份一手来源核查账本与双轨出版法律边界规划草案（现行 `LICENSE.md` 保持不变）。
+> 状态：**中英双语 `v2.0.0-rc1` 畅销书体出版审稿版**（中文与英文宣言及全书六篇二十四章 50 / 50 已 100% 完成畅销书体图书化重塑、结构对称核验与实机代码验证）。全书遵循[《写作指南 v2.0》](../docs/WRITING_GUIDE.md)：单一贯穿场景 + 钢骨因果主线 + `【工程手记】` / `【给管理者的决策笔记】` 双栏分层 + `[1]..[n]` 出版尾注，配套三份权威附录（附录 A / B / C）、**18 份 `v1.0` 生产起点模板**、**6,597 次**本地双模型实测（6,891 条评测记录 + 42 条在线摘要）、24 份一手来源核查账本与双轨出版法律边界规划草案（现行 `LICENSE.md` 保持不变）。
 
 本书致力于回答一个面向实践的核心问题：**如何系统地组织、供给、更新与退出数据及其衍生资产，使 AI 在具体业务任务中实现可验证的效果提升、风险可控与全周期成本合理？**
 
@@ -72,9 +72,9 @@
 
 | 附录编号 | 附录标题与状态 | 核心内容与用途 |
 | --- | --- | --- |
-| 附录 A | [全书核心术语与英文缩略语中英对照表](appendix-a-glossary.md)（v2.0.0-rc1 畅销书体 · [EN](appendix-a-glossary.en.md)） | 统一全书核心术语定义、规范译法、缩略语与禁用别名对照 |
-| 附录 B | [全书权威元数据总契约与可复用模板总索引](appendix-b-metadata-contract.md)（v2.0.0-rc1 畅销书体 · [EN](appendix-b-metadata-contract.en.md)） | 18 字段 `BaseEnvelope` 公共信封总契约与全书 [18 份 `v1.0` 生产模板](../templates/README.md)总目 |
-| 附录 C | [参考文献与法规标准索引（GB/T 7714-2015）](appendix-c-references.md)（v2.0.0-rc1 畅销书体 · [EN](appendix-c-references.en.md)） | 按 GB/T 7714-2015 统一著录全书公开文献、中国四部核心数据/AI 法规、GB/T 35273-2020 及 NIST/OWASP/W3C/OpenLineage/OpenTelemetry 开放标准（0 项未读付费 ISO/IEC 标准） |
+| 附录 A | [全书核心术语与英文缩略语中英对照表](appendix-a-glossary.md)（v1.0.0-rc1 已审定 · [EN](appendix-a-glossary.en.md)） | 统一全书核心术语定义、规范译法、缩略语与禁用别名对照 |
+| 附录 B | [全书权威元数据总契约与可复用模板总索引](appendix-b-metadata-contract.md)（v1.0.0-rc1 已审定 · [EN](appendix-b-metadata-contract.en.md)） | 18 字段 `BaseEnvelope` 公共信封总契约与全书 [18 份 `v1.0` 生产模板](../templates/README.md)总目 |
+| 附录 C | [参考文献与法规标准索引（GB/T 7714-2015）](appendix-c-references.md)（v1.0.0-rc1 已审定 · [EN](appendix-c-references.en.md)） | 按 GB/T 7714-2015 统一著录全书公开文献、中国四部核心数据/AI 法规、GB/T 35273-2020 及 NIST/OWASP/W3C/OpenLineage/OpenTelemetry 开放标准（0 项未读付费 ISO/IEC 标准） |
 
 ## 阅读与参与
 

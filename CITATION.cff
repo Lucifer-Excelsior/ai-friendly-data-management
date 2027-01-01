@@ -22,4 +22,4 @@ preferred-citation:
   version: 2.0.0-rc1
   year: 2027
   url: "https://github.com/Lucifer-Excelsior/ai-friendly-data-management"
-  notes: "公开共创书稿中文 v2.0.0-rc1 畅销书体出版审稿版（英文版维持 v1.0.0-rc1 待同步）：宣言与六篇二十四章全面完成图书化叙事与钢骨因果重塑（含【工程手记】与【给管理者的决策笔记】双栏分层、25 篇零禁用词与零超 95 字长句校验、全书实机代码验证），配套附录 A/B/C（GB/T 7714-2015 统一文献索引）、5 套零依赖双模型可复现实验（累计 6,597 次本地推理 / 6,891 条评测记录 + 42 条在线摘要）与 18 套 v1.0 模板（含 JSON Schema Draft 2020-12），零未审读付费 ISO 标准。Publicly developed manuscript v2.0.0-rc1 Chinese Bestseller Book-Edition Release Candidate (English edition at v1.0.0-rc1 pending sync)."
+  notes: "公开共创书稿中英双语 v2.0.0-rc1 畅销书体出版审稿版（50 篇中英核心书稿 100% 同步升级，0 篇待同步）：中英双语宣言与六篇二十四章全面完成图书化叙事与钢骨因果重塑（中文约 16.4 万汉字、英文约 11.5 万词，含【工程手记】/[Engineering Note] 与【给管理者的决策笔记】/[Decision Notes for Leaders] 双栏分层、50 篇 v2.0 门禁 0 报错与全书 Python/SQL/JSON 实机代码验证），配套附录 A/B/C（GB/T 7714-2015 统一文献索引）、5 套零依赖双模型可复现实验（累计 6,597 次本地推理 / 6,891 条评测记录 + 42 条在线摘要）与 18 套 v1.0 模板（含 JSON Schema Draft 2020-12），零未审读付费 ISO 标准。Publicly developed manuscript v2.0.0-rc1 Bilingual Bestseller Book-Edition Release Candidate (100% ZH + EN parity across the Manifesto and all 24 chapters)."

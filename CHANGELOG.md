@@ -4,15 +4,15 @@
 
 ## 2.0.0-rc1 — 2027-01-01
 
-完成全书中文正文向**“畅销书体 + 钢骨因果逻辑”出版级形态**的全面重塑，升级写作规范与自动化质检门禁，并同步重出 16 开实体书版 PDF 与可编辑 Word（`.docx`）审稿全稿（英文版 `*.en.md` 维持 `v1.0.0-rc1` 完整基线待后续双语同步）：
+完成全书**中英双语（50 篇核心书稿：宣言 + 六篇二十四章 × 中英双语）**向**“畅销书体 + 钢骨因果逻辑”出版级形态**的 100% 同步重塑，升级双语写作规范与自动化质检门禁，并同步重出 16 开实体书版 PDF 与可编辑 Word（`.docx`）中文出版审稿全稿：
 
-- **中文全书 25 篇核心正文 100% 去文档化重塑（宣言 + 六篇二十四章）**：
-  - [《AI友好的数据管理宣言》](articles/01-manifesto.md)重构为真正的**《敏捷宣言》体**：首屏直立六条中性对称价值取舍（任务可用 > 规模扩张 / 语义可溯 > 格式统一 / 动态供给 > 全量入库 / 端到端验证 > 均分与直觉 / 可控问责 > 便捷开放 / 资产沉淀 > 单点速成），文末附高管会五条上线一票否决卡。
-  - 全书 24 章（正文约 16.4 万汉字、85 张三线简表、26 幅 Mermaid 图）全面剔除 GitHub 版本状态框、内部“章节分工”套语、`(S1)` 括注、每章重复修订表/6 列 URL 核查表/勾选框，以及正文散文中的 `B0`/`B1`/`G1`/`seq-test-` 机器代号（正文行内代码胶囊锐减约 96%），统一采用**单一贯穿场景 + 钢骨因果推演 + `【工程手记】` / `【给管理者的决策笔记】` 双栏分层 + 深度技术节前“管理者速读提示” + `[1]..[n]` 出版尾注**（一手 9 列溯源台账继续沉淀于 `references/ch-XX-sources.md` 与 [附录 C](book/appendix-c-references.md)）。
-  - 保留全书三张标准五角色单 `**A**` RACI 矩阵（[第 03](book/ch-03.md)、[23](book/ch-23.md)、[24 章](book/ch-24.md)），并确保全部 24 章 `【给管理者的决策笔记】` 具备本章专属的采购拷问、SLA 熔断、FinOps 指标或审计机制（零复读套话）。
-- **代码硬伤修复与全书实跑验证**：重构第 14 章 PostgreSQL + `pgvector 0.8` SQL 为显式**三信号混合检索**（`vec_raw/vec_hits` + GIN 精确编码 + 中文词法、参数化 `data_as_of` 与父文档去重）；升级第 16 章 Python 保真守卫与五槽组装器（支持 `-18°C` 负数、框式否定 `除……外`、幻觉数字拦截与 `conflict_group` 互斥对原子保护）并实跑 5/5 断言通过；全书 17 段 Python、8 段 SQL、4 段 JSON 全部通过语法与行为校验。
-- **写作规范与门禁同步升级**：更新 [.agents/skills/afdm-book-style/SKILL.md](.agents/skills/afdm-book-style/SKILL.md)、[docs/WRITING_GUIDE.md](docs/WRITING_GUIDE.md) 与 [check_manuscript.py](.agents/skills/afdm-book-style/scripts/check_manuscript.py)，新增 `v2.0` 去文档化红线、正文零原始实验代号、`[1]..[n]` 尾注 1 对 1 映射与 95 字单句硬门禁（全仓 68 份核心文稿与 25 篇 `v2.0` 畅销书体文稿 0 报错通过）。
-- **实体书版出版物输出（本地 `dist/cmp-submission-v2.0.0-rc1/`，gitignored）**：升级 16 开书宋排版管线，产出完整畅销书版 PDF、5 章精选样章包 PDF 及嵌入全部 26 幅矢量转高清 PNG 流程图的可编辑 `.docx` 全稿。
+- **中英双语 50 篇核心正文 100% 去文档化同步重塑（中文 25 篇 + 英文 25 篇，0 篇待同步）**：
+  - [《AI友好的数据管理宣言》](articles/01-manifesto.md)（[EN](articles/01-manifesto.en.md)）中英双语同步重构为真正的**《敏捷宣言》体**：首屏直立六条中性对称价值取舍（任务可用 > 规模扩张 / 语义可溯 > 格式统一 / 动态供给 > 全量入库 / 端到端验证 > 均分与直觉 / 可控问责 > 便捷开放 / 资产沉淀 > 单点速成），文末附高管会五条上线一票否决卡。
+  - 全书 24 章中英双语（中文正文约 16.4 万汉字、英文正文约 11.5 万词，85 张三线简表、25 幅核心 Mermaid 图）全面剔除 GitHub 版本状态框、内部“章节分工”套语、`(S1)` 括注、每章重复修订表/6 列 URL 核查表/勾选框，以及正文散文中的 `B0`/`B1`/`G1`/`seq-test-` 机器代号（正文行内代码胶囊锐减约 96%），统一采用**单一贯穿场景 + 钢骨因果推演 + `【工程手记】` / `[Engineering Note]` 与 `【给管理者的决策笔记】` / `[Decision Notes for Leaders]` 双栏分层 + 深度技术节前“管理者速读提示” / `Executive fast-track` + `[1]..[n]` 出版尾注**（一手 9 列溯源台账继续沉淀于 `references/ch-XX-sources.md` 与 [附录 C](book/appendix-c-references.md)）。
+  - 英文全书（`articles/01-manifesto.en.md` 与 `book/ch-01..24.en.md`）按 O'Reilly 经典工程专著叙事语感深度编译，与中文 `v2.0.0-rc1` 实现 H2/H3、Mermaid、三线表、双栏框、尾注与三张标准五角色单 `**A**` RACI 矩阵（[第 03](book/ch-03.en.md)、[23](book/ch-23.en.md)、[24 章](book/ch-24.en.md)）**100% 结构对称**，严格统一美式拼写（`gray`）、`CNY`/`USD`、`three-ledger` 与 `.en.md` 站内相对链接，并确保全部 24 章决策笔记具备本章专属采购拷问、SLA 熔断、FinOps 指标或审计机制（零复读套话）。
+- **代码硬伤修复与中英双语全书实跑验证**：重构第 14 章 PostgreSQL + `pgvector 0.8` SQL 为显式**三信号混合检索**（`vec_raw/vec_hits` + GIN 精确编码 + 中文词法、参数化 `data_as_of` 与父文档去重）；升级第 16 章 Python 保真守卫与五槽组装器（支持 `-18°C` 负数、框式否定 `除……外`、幻觉数字拦截与 `conflict_group` 互斥对原子保护）并实跑 5/5 断言通过；中英文书稿各自 17 段 Python、8 段 SQL、4 段 JSON 全部通过语法与行为校验。
+- **双语写作规范与门禁同步升级**：更新 [.agents/skills/afdm-book-style/SKILL.md](.agents/skills/afdm-book-style/SKILL.md)、[docs/WRITING_GUIDE.md](docs/WRITING_GUIDE.md) 与 [check_manuscript.py](.agents/skills/afdm-book-style/scripts/check_manuscript.py)，新增中英双语 `v2.0` 去文档化红线、正文零原始实验代号、`[1]..[n]` 尾注 1 对 1 映射与 95 字中文单句硬门禁（全仓 **68 份**审定核心文稿、**50 篇** `v2.0` 畅销书体守卫、**0 篇**英文待同步，0 报错通过）。
+- **实体书版出版物输出（本地 `dist/cmp-submission-v2.0.0-rc1/`，gitignored）**：升级 16 开书宋排版管线，产出完整中文畅销书版 PDF（344 页）、5 章精选样章包 PDF 及嵌入全部 26 幅矢量转高清 PNG 流程图的可编辑 `.docx` 全稿。
 
 ## 1.0.0-rc1 — 2026-12-30
 

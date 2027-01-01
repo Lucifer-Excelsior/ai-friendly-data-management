@@ -96,6 +96,13 @@ V2_BANNED_DOC_CHROME = [
     "## 附注：来源与修订记录",
 ]
 
+V2_EN_BANNED_DOC_CHROME = [
+    "Chief-Editor Reviewed",
+    "### Revision History",
+    "## Notes: Sources and Revision History",
+    "## Source Verification & Revision History",
+]
+
 DISALLOWED_SECRETS_OR_PLACEHOLDERS = [
     "/Users/",
     "gho_",
@@ -358,6 +365,41 @@ def main() -> int:
                     if raw_exp_hits:
                         errors.append(
                             f"v2.0 narrative prose in {rel} contains raw experiment codes {raw_exp_hits[:5]} (translate to plain Chinese)"
+                        )
+
+            # v2.0+ Bestseller Book-Edition Guards (EN manifesto & chapters)
+            if rel.endswith(".en.md") and doc_versions.get(rel, 0) >= 2 and (
+                rel == "articles/01-manifesto.en.md" or rel.startswith("book/ch-")
+            ):
+                v2_book_docs.append(rel)
+                body = re.sub(r"^---\n.*?\n---\n", "", text, count=1, flags=re.S)
+                no_code = re.sub(r"```.*?```", "", body, flags=re.S)
+                for chrome in V2_EN_BANNED_DOC_CHROME:
+                    if chrome in no_code:
+                        errors.append(f"v2.0 EN banned tech-doc chrome {chrome!r} found in {rel}")
+                if "### Notes and Further Reading" not in no_code:
+                    errors.append(f"v2.0 EN book manuscript {rel} missing '### Notes and Further Reading' endnotes section")
+                else:
+                    main_part, endnotes_part = no_code.split("### Notes and Further Reading", 1)
+                    if re.search(r"\(S\d+[^)]*\)", main_part):
+                        errors.append(f"v2.0 EN book manuscript {rel} contains raw (Sn) citation tag in prose (use [1]..[n])")
+                    main_nolink = re.sub(r"\[[^\]]+\]\([^)]+\)", "", main_part)
+                    body_fns = sorted({int(x) for x in re.findall(r"\[(\d+)\]", main_nolink)})
+                    note_fns = sorted({int(x) for x in re.findall(r"^\[(\d+)\]", endnotes_part, re.M)})
+                    if body_fns != note_fns or (body_fns and body_fns != list(range(1, len(body_fns) + 1))):
+                        errors.append(
+                            f"v2.0 EN footnote mismatch in {rel}: body={body_fns} vs endnotes={note_fns}"
+                        )
+                    narr_lines = [
+                        ln.strip()
+                        for ln in main_part.splitlines()
+                        if ln.strip() and not ln.strip().startswith(("#", "|", ">", "---"))
+                    ]
+                    narr_text = "\n".join(narr_lines)
+                    raw_exp_hits = re.findall(r"`(?:B0|B1|B2|G1|C0|C1|C2|seq-test-[^`]+|exp-[a-z0-9-]+)`", narr_text)
+                    if raw_exp_hits:
+                        errors.append(
+                            f"v2.0 EN narrative prose in {rel} contains raw experiment codes {raw_exp_hits[:5]} (translate to plain English)"
                         )
 
     # Bilingual ZH <-> EN structural parity check ONLY when both share the same major version

@@ -4,7 +4,7 @@
 
 [中文](README.md) · [Book outline](book/README.en.md) · [Manifesto (reviewed)](articles/01-manifesto.en.md) · [Chapter 1](book/ch-01.en.md) · [Appendices A/B/C](book/appendix-a-glossary.en.md) · [18 Templates](templates/README.md) · [Empirical Suite](experiments/BENCHMARK_SUITE.en.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/Lucifer-Excelsior/ai-friendly-data-management/discussions) · [License](LICENSE.md)
 
-> **v1.0.0-rc1 Release Candidate (68 bilingual core documents Chief-Editor reviewed: 24 chapters + Manifesto + Appendices A/B/C + Suite Overview + 5 clean experiments).** Completed the full-book China Machine Press pre-publication overhaul (24 ZH chapters slimmed from 489,225 → ~434k chars, +26 runnable Python/SQL/Rego/Bash engineering code blocks, 10+ verified real industry cases, redundant RACI tables cut 22 → 3, 0 unread paid ISO/IEC standards) and the clean five-experiment empirical suite (**6,597 real local calls** / **6,891 archived JSONL evaluation rows** + **42 archived online LLM summaries** across `qwen3.6:35b-a3b`, `qwen2.5:7b`, and `bge-m3`, including fair-baseline `v2` reruns for `exp-context-04` and `exp-eval-05`), backed by **18 `v1.0` production starter templates**, a unified GB/T 7714-2015 bibliography, and Dual-Track Legal Boundary planning drafts (`LICENSE.md` v0.1 remains unchanged pending maintainer and publisher legal sign-off).
+> **v2.0.0-rc1 Bilingual Bestseller Book-Edition Release Candidate (100% ZH + EN parity across the Manifesto and all 24 chapters — 50 v2.0 book-edition manuscripts + 18 reviewed appendices & empirical reports = 68 reviewed docs).** Upgraded both the Chinese (~164k CJK chars) and English (~115k words) editions of the [Manifesto](articles/01-manifesto.en.md) and all **24 / 24 chapters** from technical-documentation format into narrative bestseller prose (*Agile-Manifesto-grade opening plaque + single running scenario per chapter + causal spine + dual-audience `[Engineering Note]` / `[Decision Notes for Leaders]` boxes + executive fast-track cues + `[1]..[n]` print-style endnotes*), passing all `v2.0` bilingual automated gates (0 errors, 0 EN docs pending sync) and full Python/SQL/JSON code verification. Backed by the clean five-experiment empirical suite (**6,597 real local calls** / **6,891 archived JSONL evaluation rows** + **42 archived online LLM summaries** across `qwen3.6:35b-a3b`, `qwen2.5:7b`, and `bge-m3`), three canonical Appendices (A/B/C, 0 unread paid ISO/IEC standards), **18 `v1.0` production starter templates**, 24 primary-source ledgers, and Dual-Track Legal Boundary planning drafts (`LICENSE.md` v0.1 remains unchanged pending maintainer and publisher legal sign-off).
 
 ## Purpose and audience
 
@@ -31,15 +31,15 @@ See the [full proposed outline](book/README.en.md). Organizations using off-the-
 
 ## Available materials
 
-- **Complete Reviewed Bilingual Manuscript (`v1.0.0-rc1`, 68/68 core files `status: reviewed`: 24 chapters + Manifesto + Appendices A/B/C + Suite Overview + 5 experiments × 2 languages)**:
+- **Complete Reviewed Bilingual Manuscript (`v2.0.0-rc1`, 68/68 core files `status: reviewed` — 50 ZH+EN bestseller book-edition manuscripts + 18 appendices & empirical reports)**:
   - [Book Outline (English)](book/README.en.md) · [中文目录](book/README.md)
-  - [Manifesto (English, v1.0.0-draft reviewed)](articles/01-manifesto.en.md) · [中文宣言](articles/01-manifesto.md)
-  - **Part I — Reviewed (`v1.0.0-draft`)**: [Ch. 01](book/ch-01.en.md) · [Ch. 02](book/ch-02.en.md) · [Ch. 03](book/ch-03.en.md) · [Ch. 04](book/ch-04.en.md)
-  - **Part II — Reviewed (`v1.0.0-draft`)**: [Ch. 05](book/ch-05.en.md) · [Ch. 06](book/ch-06.en.md) · [Ch. 07](book/ch-07.en.md) · [Ch. 08](book/ch-08.en.md)
-  - **Part III — Reviewed (`v1.0.0-draft`)**: [Ch. 09](book/ch-09.en.md) · [Ch. 10](book/ch-10.en.md) · [Ch. 11](book/ch-11.en.md) · [Ch. 12](book/ch-12.en.md)
-  - **Part IV — Reviewed (`v1.0.0-draft`)**: [Ch. 13](book/ch-13.en.md) · [Ch. 14](book/ch-14.en.md) · [Ch. 15](book/ch-15.en.md) · [Ch. 16](book/ch-16.en.md)
-  - **Part V — Reviewed (`v1.0.0-draft`)**: [Ch. 17](book/ch-17.en.md) · [Ch. 18](book/ch-18.en.md) · [Ch. 19](book/ch-19.en.md) · [Ch. 20](book/ch-20.en.md)
-  - **Part VI — Reviewed (`v1.0.0-draft`)**: [Ch. 21](book/ch-21.en.md) · [Ch. 22](book/ch-22.en.md) · [Ch. 23](book/ch-23.en.md) · [Ch. 24](book/ch-24.en.md)
+  - [Manifesto (English, v2.0.0-rc1 Bestseller Edition)](articles/01-manifesto.en.md) · [中文宣言](articles/01-manifesto.md)
+  - **Part I — Bestseller Edition (`v2.0.0-rc1`)**: [Ch. 01](book/ch-01.en.md) · [Ch. 02](book/ch-02.en.md) · [Ch. 03](book/ch-03.en.md) · [Ch. 04](book/ch-04.en.md)
+  - **Part II — Bestseller Edition (`v2.0.0-rc1`)**: [Ch. 05](book/ch-05.en.md) · [Ch. 06](book/ch-06.en.md) · [Ch. 07](book/ch-07.en.md) · [Ch. 08](book/ch-08.en.md)
+  - **Part III — Bestseller Edition (`v2.0.0-rc1`)**: [Ch. 09](book/ch-09.en.md) · [Ch. 10](book/ch-10.en.md) · [Ch. 11](book/ch-11.en.md) · [Ch. 12](book/ch-12.en.md)
+  - **Part IV — Bestseller Edition (`v2.0.0-rc1`)**: [Ch. 13](book/ch-13.en.md) · [Ch. 14](book/ch-14.en.md) · [Ch. 15](book/ch-15.en.md) · [Ch. 16](book/ch-16.en.md)
+  - **Part V — Bestseller Edition (`v2.0.0-rc1`)**: [Ch. 17](book/ch-17.en.md) · [Ch. 18](book/ch-18.en.md) · [Ch. 19](book/ch-19.en.md) · [Ch. 20](book/ch-20.en.md)
+  - **Part VI — Bestseller Edition (`v2.0.0-rc1`)**: [Ch. 21](book/ch-21.en.md) · [Ch. 22](book/ch-22.en.md) · [Ch. 23](book/ch-23.en.md) · [Ch. 24](book/ch-24.en.md)
   - **Canonical Appendices — Reviewed**: [Appendix A: Glossary](book/appendix-a-glossary.en.md) · [Appendix B: `BaseEnvelope` Metadata Contract](book/appendix-b-metadata-contract.en.md) · [Appendix C: GB/T 7714-2015 Bibliography & Open Standards](book/appendix-c-references.en.md)
   - **Clean Companion Empirical Benchmark Suite (5 Reviewed Zero-Dependency Suites, 6,597 Real Local Calls / 6,891 Archived JSONL Rows + 42 Online LLM Summaries across `qwen3.6:35b-a3b`, `qwen2.5:7b` & `bge-m3`)**:
     - [Suite Overview (English)](experiments/BENCHMARK_SUITE.en.md) · [中文总纲](experiments/BENCHMARK_SUITE.md)
@@ -60,4 +60,4 @@ This repository currently uses a **custom, noncommercial Learning and Contributi
 
 This is not an OSI-approved open-source license or a Creative Commons license. Contributors retain their rights, and third-party materials keep their own terms. Planning drafts prepared for future commercial print publication ([Publishing Bifurcation Plan](docs/PUBLISHING_BIFURCATION_PLAN.md), [CLA Draft](docs/CLA_DRAFT.md), [Cleanroom Checklist](docs/COPYRIGHT_CLEANROOM_CHECKLIST.md)) are **not yet active**—`LICENSE.md` and `CONTRIBUTING.md` remain completely unchanged pending maintainer and publisher legal sign-off. See [LICENSE.md](LICENSE.md) and [docs/USAGE.md](docs/USAGE.md). Citation metadata is in [CITATION.cff](CITATION.cff).
 
-Current release: **`v1.0.0-rc1`** ([CHANGELOG.md](CHANGELOG.md) · [CITATION.cff](CITATION.cff)). Maintained by [Lucifer-Excelsior](https://github.com/Lucifer-Excelsior).
+Current release: **`v2.0.0-rc1`** ([CHANGELOG.md](CHANGELOG.md) · [CITATION.cff](CITATION.cff)). Maintained by [Lucifer-Excelsior](https://github.com/Lucifer-Excelsior).
